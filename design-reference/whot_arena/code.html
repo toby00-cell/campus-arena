@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.neo-brutal-shadow {
+    box-shadow: 4px 4px 0 0 #191d19
+    }
+.neo-brutal-shadow-primary {
+    box-shadow: 4px 4px 0 0 #004328
+    }
+.neo-brutal-shadow-secondary {
+    box-shadow: 4px 4px 0 0 #835500
+    }
+.active-card {
+    transform: translatey(-24px) rotate(0deg) scale(1.1);
+    z-index: 50;
+    border-color: #004328;
+    box-shadow: 8px 8px 0 0 #004328
+    }
+@keyframes pulse-live {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        } 50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+        }
+    }
+.live-pulse {
+    animation: pulse-live 2s infinite ease-in-out
+    }
+.stadium-bg {
+    background-image: linear-gradient(rgba(247, 250, 245, 0.85), rgba(247, 250, 245, 0.95)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuDat39hWm49n-327K9oC5lrbT8FK77YWvpxKi9CO7C8Fe2vcmGRvrEk1-yylQKy7mGr4qYb_GEgoYGAa0XuGB13sDlm6eaMj3xFgmIOYscDnZ9isE_7UMZEz74Ohk4ZggaIVRcJ8pHQG2Xx-s2jR-szsgl_D9ztkiNyX_qKlPVvHeVGM1nDi5OJpHGO3Sf6A26ZZ3_0ALEIgiYoDnegH2Rl3ZWZ2CNJ8I9u6YuKyi-UYYJVeugPIV6Ll8I8WYAq6uFai7XFT0VxIzM7);
+    background-size: cover;
+    background-position: center
+    }</style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ecefe9",
+                        "on-primary-container": "#89d2a7",
+                        "on-surface": "#191d19",
+                        "on-primary-fixed": "#002111",
+                        "on-error": "#ffffff",
+                        "background": "#f7faf5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-bright": "#f7faf5",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-container-low": "#f1f4ef",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-secondary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8dd6ab",
+                        "secondary-fixed": "#ffddb4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191d19",
+                        "error-container": "#ffdad6",
+                        "secondary": "#835500",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-tint": "#206b47",
+                        "secondary-container": "#feae2c",
+                        "on-surface-variant": "#404942",
+                        "tertiary": "#632526",
+                        "surface-container-highest": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "on-secondary-container": "#6b4500",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "surface": "#f7faf5",
+                        "primary": "#004328",
+                        "surface-container-high": "#e6e9e4",
+                        "primary-container": "#0a5c3a",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-fixed": "#a8f3c5",
+                        "outline": "#707972",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden stadium-bg">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 bg-surface border-b-2 border-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+<span class="text-headline-md font-black text-primary tracking-tight">CampusArena</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-secondary-container px-3 py-1 border-2 border-on-surface neo-brutal-shadow">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="timer">timer</span>
+<span class="font-data-lg text-on-secondary-container">08:42</span>
+</div>
+<div class="w-10 h-10 border-2 border-[#F5A623] rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A detailed digital illustration of a young Nigerian male avatar with a confident expression, sporting a stylish fade haircut. The character is set against a minimalist light green background, framed by a thick, metallic gold border representing a professional esports rank. The visual style is crisp and modern with high-contrast lines and vibrant saturation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYDZFMUhvZelMkMyc-D-9uqqGhwcC9-s6s35v-LCCRqfxRVfWUkqvaBDzhn1k6sSsOp_2N-93Oz8GSztRew6jQKVCTwxnkl0dHSEzkTNwkG0wVzN9_KjZU8xxligRfJOL98wsmLHvgyB-WtD-DVtmT1MwkKS0zu4N2vdm6UqCMuTOozClA9zaARDkaYx246DE45YTxKulr0OcKkdSlaa1Neskm_I51CpsdAUxavC6uZKorHzGwGnPhBdKdxj0NKNe8ERPL8HPGJP27"/>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-32 h-screen flex flex-col px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Scoreboard / Players -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<!-- Player 1 -->
+<div class="bg-primary text-on-primary p-3 border-4 border-on-surface neo-brutal-shadow-primary relative overflow-hidden">
+<div class="absolute top-0 right-0 p-1 bg-secondary text-white font-label-caps text-[10px] uppercase">Your Turn</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 border-2 border-white rounded-lg bg-surface-container-highest shrink-0">
+<img alt="Chidi" class="w-full h-full" data-alt="A close-up portrait of a competitive gamer avatar named Chidi, featuring modern Nigerian fashion accents like a subtle dashiki pattern on the collar. The character has a determined look, lit by dramatic high-key lighting that emphasizes a clean, illustrative art style with bold black outlines and a professional collegiate sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoEwDyKokFYDljzytrK1pYHbRpXPZD3CupHSGiaAS-jJ0zUtX-hp_OkH8thS5_tmZoyUqF04I1F1gW8M2xywU-RKm3ltj5ENN0k-BHiVEE61nwiRRdz0ZLNktn0kvFbQNFthaVkcYaGwbIXpoN4LnPlq2gHumsYJjS89GNAvjTo7X4BgyH7uBA9hxqEkRjRXGIqJRCB4o70aaWrc_i_aleKLlKzvsXbkOSGHmjgjEYmQG5lxwiZIRgwBT8mo8pypfsg9mSevSKcjVb"/>
+</div>
+<div>
+<h2 class="font-headline-md text-white leading-none">Chidi</h2>
+<p class="font-data-sm opacity-80">Rank: Gold II</p>
+</div>
+<div class="ml-auto flex gap-1">
+<div class="w-4 h-6 bg-white border border-on-surface rounded-xs"></div>
+<div class="w-4 h-6 bg-white border border-on-surface rounded-xs"></div>
+<div class="w-4 h-6 bg-white border border-on-surface rounded-xs"></div>
+<span class="font-data-lg ml-2">7</span>
+</div>
+</div>
+</div>
+<!-- Player 2 -->
+<div class="bg-surface border-4 border-on-surface p-3 neo-brutal-shadow">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 border-2 border-on-surface-variant rounded-lg bg-surface-container shrink-0">
+<img alt="Tunde" class="w-full h-full" data-alt="A portrait of a rival player avatar named Tunde, depicted with a focused and strategic gaze. The lighting is slightly cooler, casting soft shadows that highlight the neo-brutalist character design. He is wearing a sleek collegiate jersey in deep green and white, reflecting a high-stakes competitive campus environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhlpU9lLmKOqLY-_h6-7hkdvkKH472u8LduxqH-mxBLrUkMMqryVPsppYm3mtrW4ESVBRG8bG0g-W2O6qZM_fhSCaIepFWVuBE2Rt3nc2XJYgYw5dt5zC4hn2ulvZS6_iiJhA_tCoYBseK-FIJbsXTqhsZ4B5UR-m6gBc3IO9YfTNpTzmpE8S01jZ7RD1aYGYU0uHnj8peZn5vMdwdtqtU4dS2sPoE4u4xzqUm4aRMYJp8eI53kQdq5aLu2nP2jLnmU2Z1O0Tg0y9h"/>
+</div>
+<div>
+<h2 class="font-headline-md text-on-surface leading-none">Tunde</h2>
+<p class="font-data-sm text-on-surface-variant">Rank: Silver I</p>
+</div>
+<div class="ml-auto flex gap-1">
+<div class="w-4 h-6 bg-primary-container border border-on-surface rounded-xs"></div>
+<div class="w-4 h-6 bg-primary-container border border-on-surface rounded-xs"></div>
+<span class="font-data-lg ml-2 text-primary font-bold">12</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Central Arena Layout -->
+<div class="flex-1 grid md:grid-cols-3 gap-8 items-center justify-center">
+<!-- Market Stack -->
+<div class="flex flex-col items-center gap-4 order-2 md:order-1">
+<div class="relative group cursor-pointer" onclick="goToMarket()">
+<div class="absolute -top-2 -right-2 bg-secondary text-on-secondary px-2 py-1 font-label-caps border-2 border-on-surface z-10">42 LEFT</div>
+<!-- Stack of cards effect -->
+<div class="w-32 h-48 bg-on-surface rounded-xl absolute top-2 left-2"></div>
+<div class="w-32 h-48 bg-surface-container-highest border-4 border-on-surface rounded-xl flex items-center justify-center relative hover:-translate-y-2 transition-transform">
+<div class="text-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-2" data-icon="shopping_bag">shopping_bag</span>
+<p class="font-label-caps text-on-surface-variant">MARKET</p>
+</div>
+</div>
+</div>
+<button class="w-full max-w-[160px] bg-secondary text-on-secondary font-headline-md py-3 border-2 border-on-surface neo-brutal-shadow-secondary active:translate-y-1 active:shadow-none transition-all uppercase tracking-widest text-sm">
+                    Pick Up
+                </button>
+</div>
+<!-- Current Play Area -->
+<div class="flex flex-col items-center order-1 md:order-2">
+<div class="relative w-48 h-64 flex items-center justify-center">
+<!-- Glow effect for current card -->
+<div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full live-pulse"></div>
+<!-- The Played Card -->
+<div class="w-40 h-56 bg-white border-4 border-on-surface rounded-xl neo-brutal-shadow flex flex-col p-4 relative transform -rotate-3">
+<div class="flex justify-between items-start">
+<span class="font-display-xl text-primary leading-none">14</span>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-7xl" data-icon="pentagon" style="font-variation-settings: 'FILL' 1;">pentagon</span>
+</div>
+<div class="flex justify-between items-end rotate-180">
+<span class="font-display-xl text-primary leading-none">14</span>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<div class="mt-4 bg-on-surface text-surface px-6 py-2 rounded-full font-label-caps tracking-widest flex items-center gap-2 border-2 border-primary">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                    LAST PLAYED: STAR 14
+                </div>
+</div>
+<!-- Match Ticker/Events -->
+<div class="hidden md:flex flex-col gap-3 order-3">
+<div class="bg-surface-container-highest border-2 border-on-surface p-4 neo-brutal-shadow">
+<h3 class="font-label-caps text-on-surface-variant mb-4 border-b border-outline-variant pb-2">ARENA FEED</h3>
+<div class="space-y-3 font-data-sm">
+<div class="flex gap-2 items-start">
+<span class="text-primary font-bold">14:02</span>
+<span class="text-on-surface">Tunde played <strong class="text-secondary">Triangle 5</strong></span>
+</div>
+<div class="flex gap-2 items-start">
+<span class="text-primary font-bold">14:04</span>
+<span class="text-on-surface">Chidi used <strong class="text-primary">WHOT! 20</strong></span>
+</div>
+<div class="bg-primary-container/20 p-2 border-l-4 border-primary">
+<span class="text-primary font-bold block mb-1">CHIDI SAYS:</span>
+<span class="text-on-surface font-headline-md italic">"I need 2!"</span>
+</div>
+<div class="flex gap-2 items-start opacity-50">
+<span class="text-primary font-bold">14:06</span>
+<span class="text-on-surface">Tunde is thinking...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Hand Overlay -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container dark:bg-inverse-surface border-t-4 border-on-surface pt-6 pb-24 md:pb-8 z-40">
+<div class="max-w-4xl mx-auto px-4">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-caps text-on-surface-variant">YOUR HAND (7 CARDS)</span>
+<button class="bg-primary text-on-primary px-4 py-1 border-2 border-on-surface font-headline-md text-sm neo-brutal-shadow-primary hover:translate-y-1 hover:shadow-none transition-all">
+                        PLAY SELECTED
+                    </button>
+</div>
+<!-- Horizontal scrolling hand of cards -->
+<div class="flex gap-2 md:gap-4 overflow-x-auto pb-6 px-2 no-scrollbar scroll-smooth">
+<!-- Card 1 -->
+<div class="min-w-[100px] md:min-w-[120px] h-36 md:h-44 bg-white border-2 border-on-surface rounded-lg p-2 flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-4 hover:border-primary active-card" onclick="selectCard(this)">
+<div class="flex justify-between items-start">
+<span class="font-headline-md text-on-surface leading-none">2</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="change_history" style="font-variation-settings: 'FILL' 1;">change_history</span>
+</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-4xl" data-icon="change_history" style="font-variation-settings: 'FILL' 1;">change_history</span>
+</div>
+<div class="flex justify-between items-end rotate-180">
+<span class="font-headline-md text-on-surface leading-none">2</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="change_history" style="font-variation-settings: 'FILL' 1;">change_history</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[100px] md:min-w-[120px] h-36 md:h-44 bg-white border-2 border-on-surface rounded-lg p-2 flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-4" onclick="selectCard(this)">
+<div class="flex justify-between items-start">
+<span class="font-headline-md text-on-surface leading-none">8</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="square" style="font-variation-settings: 'FILL' 1;">square</span>
+</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-4xl" data-icon="square" style="font-variation-settings: 'FILL' 1;">square</span>
+</div>
+<div class="flex justify-between items-end rotate-180">
+<span class="font-headline-md text-on-surface leading-none">8</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="square" style="font-variation-settings: 'FILL' 1;">square</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[100px] md:min-w-[120px] h-36 md:h-44 bg-white border-2 border-on-surface rounded-lg p-2 flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-4" onclick="selectCard(this)">
+<div class="flex justify-between items-start text-primary">
+<span class="font-headline-md leading-none">20</span>
+<span class="material-symbols-outlined text-xl" data-icon="ifl" style="font-variation-settings: 'FILL' 1;">ifl</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center">
+<span class="font-black text-2xl text-primary italic">WHOT!</span>
+</div>
+<div class="flex justify-between items-end rotate-180 text-primary">
+<span class="font-headline-md leading-none">20</span>
+<span class="material-symbols-outlined text-xl" data-icon="ifl" style="font-variation-settings: 'FILL' 1;">ifl</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="min-w-[100px] md:min-w-[120px] h-36 md:h-44 bg-white border-2 border-on-surface rounded-lg p-2 flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-4" onclick="selectCard(this)">
+<div class="flex justify-between items-start">
+<span class="font-headline-md text-on-surface leading-none">1</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="circle" style="font-variation-settings: 'FILL' 1;">circle</span>
+</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-4xl" data-icon="circle" style="font-variation-settings: 'FILL' 1;">circle</span>
+</div>
+<div class="flex justify-between items-end rotate-180">
+<span class="font-headline-md text-on-surface leading-none">1</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="circle" style="font-variation-settings: 'FILL' 1;">circle</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="min-w-[100px] md:min-w-[120px] h-36 md:h-44 bg-white border-2 border-on-surface rounded-lg p-2 flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-4" onclick="selectCard(this)">
+<div class="flex justify-between items-start">
+<span class="font-headline-md text-on-surface leading-none">5</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex-1 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-4xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex justify-between items-end rotate-180">
+<span class="font-headline-md text-on-surface leading-none">5</span>
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Only for Main Navigation Hubs, suppressed here for game focus as per mandate, but included BottomNavBar structure for context as it's part of the Shell) -->
+<!-- The BottomNavBar is hidden on mobile here because this is a "task-focused" game screen, but let's implement the style if it were visible -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container dark:bg-inverse-surface border-t-2 border-on-surface">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-2 border-2 border-on-surface translate-y-1" href="#">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="text-label-caps font-label-caps">Arenas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-label-caps font-label-caps">Squads</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+<span class="text-label-caps font-label-caps">Leagues</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="text-label-caps font-label-caps">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Mobile Ticker Overlay (Bottom Floating) -->
+<div class="md:hidden fixed bottom-32 left-margin-mobile right-margin-mobile z-50 pointer-events-none">
+<div class="bg-on-surface/90 text-surface p-3 border-2 border-primary neo-brutal-shadow flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-ping"></span>
+<p class="font-data-sm">Match Ticker: <span class="text-secondary-container">Chidi said "I need 2!"</span></p>
+</div>
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</div>
+</div>
+<script>
+        function selectCard(element) {
+            // Remove active class from all cards
+            const allCards = document.querySelectorAll('.min-w-\\[100px\\]');
+            allCards.forEach(card => card.classList.remove('active-card'));
+            
+            // Add active class to clicked card
+            element.classList.add('active-card');
+        }
+
+        function goToMarket() {
+            // Micro-interaction simulation
+            const market = document.querySelector('[onclick="goToMarket()"]');
+            market.style.transform = "scale(0.95)";
+            setTimeout(() => {
+                market.style.transform = "scale(1)";
+                alert("Market accessed! You picked up a Triangle 12.");
+            }, 150);
+        }
+    </script>
+</body></html>

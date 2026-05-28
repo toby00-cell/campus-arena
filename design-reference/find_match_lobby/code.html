@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes radar-pulse {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; border-color: #feae2c; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+        .animate-radar {
+            animation: radar-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #191d19;
+        }
+        .neo-shadow-sm {
+            box-shadow: 2px 2px 0px 0px #191d19;
+        }
+        .neo-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #004328;
+        }
+        .active-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #191d19;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3de",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "background": "#f7faf5",
+                        "surface-dim": "#d8dbd6",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-primary-container": "#89d2a7",
+                        "secondary-fixed-dim": "#ffb955",
+                        "secondary-container": "#feae2c",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#404942",
+                        "tertiary": "#632526",
+                        "surface-container-low": "#f1f4ef",
+                        "on-secondary-fixed": "#291800",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3de",
+                        "on-primary-fixed": "#002111",
+                        "on-background": "#191d19",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "surface-bright": "#f7faf5",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "outline": "#707972",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "inverse-on-surface": "#eff2ec",
+                        "primary-fixed": "#a8f3c5",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-tint": "#206b47",
+                        "primary": "#004328",
+                        "tertiary-container": "#803b3b",
+                        "inverse-primary": "#8dd6ab",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-secondary-container": "#6b4500",
+                        "surface-container-high": "#e6e9e4",
+                        "surface-container": "#ecefe9",
+                        "surface": "#f7faf5",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#0a5c3a",
+                        "on-surface": "#191d19",
+                        "secondary": "#835500",
+                        "secondary-fixed": "#ffddb4",
+                        "on-tertiary-fixed": "#3c070b",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "gutter": "20px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-secondary-container">
+<!-- Top Navigation Bar -->
+<header class="bg-surface w-full top-0 sticky border-b-4 border-on-background shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base z-50">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-headline-md">sports_esports</span>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary uppercase tracking-tighter">CampusArena</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container p-2 rounded-full transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">notifications</button>
+<div class="hidden md:flex gap-md font-label-caps text-label-caps">
+<a class="text-primary border-b-2 border-primary py-1" href="#">Lobby</a>
+<a class="text-on-surface-variant hover:text-primary py-1" href="#">Tournaments</a>
+<a class="text-on-surface-variant hover:text-primary py-1" href="#">Leaderboard</a>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-md pb-32">
+<!-- Matchmaking Status Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-md mb-lg">
+<!-- Searching Status Card -->
+<div class="lg:col-span-5 bg-surface border-4 border-on-background neo-shadow p-md flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden">
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#191d19 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="z-10 text-center">
+<div class="w-48 h-48 rounded-full border-4 border-primary flex items-center justify-center mb-md animate-radar mx-auto relative">
+<div class="absolute inset-0 rounded-full border-2 border-secondary animate-ping opacity-50"></div>
+<span class="material-symbols-outlined text-primary text-[80px]" style="font-variation-settings: 'FILL' 1;">radar</span>
+</div>
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight text-on-background mb-xs">Searching for Opponent</h2>
+<div class="flex items-center justify-center gap-xs font-data-sm text-data-sm text-outline mb-md">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+                        ELAPSED TIME: <span class="font-bold text-on-background" id="timer">00:42</span>
+</div>
+<div class="bg-primary-container/10 border-2 border-primary p-sm mb-md neo-shadow-sm">
+<p class="font-label-caps text-label-caps text-primary uppercase">Current Match Range</p>
+<p class="font-data-lg text-data-lg text-on-primary-container">1,400 — 1,550 <span class="text-on-surface-variant text-sm font-normal">ELO</span></p>
+</div>
+<button class="bg-error text-on-error border-2 border-on-background px-lg py-sm font-label-caps text-label-caps uppercase neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:scale-95">
+                        Cancel Search
+                    </button>
+</div>
+</div>
+<!-- User Stats Sidebar -->
+<div class="lg:col-span-7 space-y-md">
+<div class="bg-surface border-4 border-on-background neo-shadow p-md h-full">
+<div class="flex justify-between items-end mb-md border-b-4 border-on-background pb-sm">
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-primary">Your Profile</h3>
+<p class="font-label-caps text-label-caps text-outline">Lagos State University • Beta Squad</p>
+</div>
+<div class="text-right">
+<span class="font-data-lg text-data-lg text-secondary">GOLD TIER</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="bg-surface-container border-2 border-on-background p-sm">
+<p class="font-label-caps text-label-caps text-outline uppercase">Global Rank</p>
+<p class="font-data-lg text-data-lg text-on-background">#1,248</p>
+</div>
+<div class="bg-surface-container border-2 border-on-background p-sm">
+<p class="font-label-caps text-label-caps text-outline uppercase">Win Rate</p>
+<p class="font-data-lg text-data-lg text-on-background">68.4%</p>
+</div>
+<div class="bg-surface-container border-2 border-on-background p-sm">
+<p class="font-label-caps text-label-caps text-outline uppercase">Current ELO</p>
+<p class="font-data-lg text-data-lg text-primary">1,482</p>
+</div>
+</div>
+<div class="mt-md">
+<h4 class="font-label-caps text-label-caps text-outline uppercase mb-sm">Recent Match Trends</h4>
+<div class="flex gap-xs">
+<div class="flex-1 h-12 bg-primary flex items-center justify-center border border-on-background font-data-sm text-on-primary">W</div>
+<div class="flex-1 h-12 bg-primary flex items-center justify-center border border-on-background font-data-sm text-on-primary">W</div>
+<div class="flex-1 h-12 bg-error flex items-center justify-center border border-on-background font-data-sm text-on-error">L</div>
+<div class="flex-1 h-12 bg-primary flex items-center justify-center border border-on-background font-data-sm text-on-primary">W</div>
+<div class="flex-1 h-12 bg-surface-variant flex items-center justify-center border border-on-background font-data-sm text-outline">-</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Public Lobby Section -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<h2 class="font-headline-md text-headline-md uppercase">Public Rooms</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 border border-on-background font-data-sm text-data-sm">12 ONLINE</span>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border-2 border-on-background px-sm py-xs font-label-caps text-label-caps flex items-center gap-xs hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+                    </button>
+<button class="bg-surface border-2 border-on-background px-sm py-xs font-label-caps text-label-caps flex items-center gap-xs hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined text-sm">refresh</span> Refresh
+                    </button>
+</div>
+</div>
+<!-- Scoreboard Room List -->
+<div class="bg-on-background border-4 border-on-background neo-shadow overflow-hidden">
+<!-- Header Row -->
+<div class="grid grid-cols-12 gap-gutter px-md py-sm bg-primary text-on-primary font-label-caps text-label-caps uppercase border-b-2 border-on-background">
+<div class="col-span-4">Room Name / Host</div>
+<div class="col-span-2 text-center">Avg. ELO</div>
+<div class="col-span-2 text-center">Ping</div>
+<div class="col-span-2 text-center">Players</div>
+<div class="col-span-2"></div>
+</div>
+<!-- Room Items -->
+<div class="divide-y-2 divide-on-background">
+<!-- Room 1 -->
+<div class="grid grid-cols-12 gap-gutter px-md py-md bg-surface hover:bg-surface-container transition-colors items-center group">
+<div class="col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A gritty, cinematic profile portrait of a professional eSports player in a dark room illuminated by neon green backlighting. The aesthetic is sharp, high-contrast, and neo-brutalist, capturing a sense of intense focus and competitive drive. The character has a determined expression and is wearing modern gaming headphones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC204WpemfRJyvbTo8R6ZR1N6gQ4bjtYnDQ89xXDyRjZu4KZdV1-eE3-kuvzFrXEPDPTMtoGSwhZB5qBXi8sx8lW2MRJfbEBkvUlGqZ_XWkJZbgqWVtkhaQ37fs4Huxq7qmUMpkC8NyZFkThzisQHGQR96Pnvh3Z27RzpVkeuNHKX4cwddl4-vto2GILCrqUqG_VXMXviZzRcabOJbllUioA8JJzEQNUsrLA7eI55y24mjjy7G2BSxI4fdTkRu2bxy3UGsTP08hurxB"/>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-bold">UNILAG ELITES #4</p>
+<p class="text-xs text-outline font-data-sm uppercase">Host: Ade_Gamer</p>
+</div>
+</div>
+<div class="col-span-2 text-center font-data-lg">1,520</div>
+<div class="col-span-2 text-center flex items-center justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-data-sm">18ms</span>
+</div>
+<div class="col-span-2 text-center font-data-sm text-on-surface-variant">3 / 4</div>
+<div class="col-span-2 text-right">
+<button class="bg-secondary-container text-on-secondary-container border-2 border-on-background px-md py-xs font-label-caps text-label-caps uppercase active-press neo-shadow-sm group-hover:neo-shadow transition-all">Join</button>
+</div>
+</div>
+<!-- Room 2 -->
+<div class="grid grid-cols-12 gap-gutter px-md py-md bg-surface-container-low hover:bg-surface-container transition-colors items-center group">
+<div class="col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 border-2 border-secondary overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized portrait of a digital athlete against a vibrant backdrop of school colors, gold and black. The lighting is dramatic and sculptural, emphasizing the sharp lines of a neo-brutalist art style. The mood is triumphant and prestigious, reflecting a high-stakes collegiate gaming environment in Nigeria." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2NKrNksJc2j-6aMkexzfwAlLhM0Z7DtBsiH4EHjMLRD6IaiA7OXVnyXOT-JrURnea82ivrKDTOGmT1HMhwqFy7-WL_cmF2peLEAtqVwr6aDqpPxfFw7R5zx7oD4CJU-Amh84sH9HjyYxR07GDDQnRsJ52gUATRCmedt8x2dwxUMiY1Qw4DkflWMJTjfpXv1zSH0UU9UAbHBcwyAImbwJdPqeqMono4DgqJGfsdswZWV3-Lqlu4MTSc4J4IOTZXkh9EeuujFlm1YzN"/>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-bold">ABUJA WARRIORS LOBBY</p>
+<p class="text-xs text-outline font-data-sm uppercase">Host: Queen_Of_Arena</p>
+</div>
+</div>
+<div class="col-span-2 text-center font-data-lg">1,410</div>
+<div class="col-span-2 text-center flex items-center justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-data-sm">42ms</span>
+</div>
+<div class="col-span-2 text-center font-data-sm text-on-surface-variant">1 / 2</div>
+<div class="col-span-2 text-right">
+<button class="bg-secondary-container text-on-secondary-container border-2 border-on-background px-md py-xs font-label-caps text-label-caps uppercase active-press neo-shadow-sm group-hover:neo-shadow transition-all">Join</button>
+</div>
+</div>
+<!-- Room 3 -->
+<div class="grid grid-cols-12 gap-gutter px-md py-md bg-surface hover:bg-surface-container transition-colors items-center group">
+<div class="col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A high-contrast digital avatar featuring a tech-wear aesthetic in deep black and vibrant emerald green. The visual style is inspired by modern stadium scoreboards and futuristic sports branding. The lighting is harsh and direct, creating deep shadows and bright highlights that emphasize a professional, competitive atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfrtEFJHdoNwk3YZTtxaighr0SdE7eHEOMxdb1SZlK4NZ8MFeWxyo5bp6z69VN_JennlqpSNFhcQt_ec0Zdif8Xc5Y4d15ynXogWGVN2rw_rZuv-mT_kJWe_ZW8yUdJzlwvtCFlAnWMpXb66zYPVPquwQQ1zKkJMx_qw65X_eOPofoWrNPpa8HoH-vakSIxGv8wNhwy7dWnzldhr5dkNMq0q6in4Kf4lQpvCu4oCXK7WlXVXIAITYV3oBCLeUv9IF_nOTuodScDgLb"/>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-bold">CUSTOM 1V1 SWEATS</p>
+<p class="text-xs text-outline font-data-sm uppercase">Host: Lex_Luthor</p>
+</div>
+</div>
+<div class="col-span-2 text-center font-data-lg">1,605</div>
+<div class="col-span-2 text-center flex items-center justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-data-sm">12ms</span>
+</div>
+<div class="col-span-2 text-center font-data-sm text-on-surface-variant">1 / 2</div>
+<div class="col-span-2 text-right">
+<button class="bg-secondary-container text-on-secondary-container border-2 border-on-background px-md py-xs font-label-caps text-label-caps uppercase active-press neo-shadow-sm group-hover:neo-shadow transition-all">Join</button>
+</div>
+</div>
+<!-- Room 4 (Locked) -->
+<div class="grid grid-cols-12 gap-gutter px-md py-md bg-surface-container-low hover:bg-surface-container transition-colors items-center group opacity-80">
+<div class="col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 border-2 border-on-background flex items-center justify-center bg-surface-dim">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<div>
+<p class="font-headline-md text-body-lg font-bold">BETA SQUAD PRIVATE</p>
+<p class="text-xs text-outline font-data-sm uppercase">Host: Captain_Beta</p>
+</div>
+</div>
+<div class="col-span-2 text-center font-data-lg text-outline">????</div>
+<div class="col-span-2 text-center flex items-center justify-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-data-sm">25ms</span>
+</div>
+<div class="col-span-2 text-center font-data-sm text-on-surface-variant">2 / 2</div>
+<div class="col-span-2 text-right">
+<button class="bg-surface-dim text-outline border-2 border-outline px-md py-xs font-label-caps text-label-caps uppercase cursor-not-allowed">Full</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="font-label-caps text-[10px] uppercase">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-[10px] uppercase">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-[10px] uppercase">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple matchmaking timer simulation
+        let seconds = 42;
+        const timerElement = document.getElementById('timer');
+        
+        setInterval(() => {
+            seconds++;
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            // Randomized "finding" logic for immersion
+            if (seconds % 15 === 0) {
+                const rangeLabel = timerElement.closest('.z-10').querySelector('.font-data-lg');
+                const low = 1400 - Math.floor(Math.random() * 50);
+                const high = 1550 + Math.floor(Math.random() * 50);
+                rangeLabel.innerHTML = `${low.toLocaleString()} — ${high.toLocaleString()} <span class="text-on-surface-variant text-sm font-normal">ELO</span>`;
+            }
+        }, 1000);
+
+        // Interaction micro-animations
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 100);
+            });
+        });
+    </script>
+</body></html>

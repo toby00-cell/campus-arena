@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusArena | Battle Royale Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #191d19;
+        }
+        .neo-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #004328;
+        }
+        .neo-shadow-gold {
+            box-shadow: 4px 4px 0px 0px #835500;
+        }
+        .active-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #191d19;
+        }
+        .pulse-live {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { border-color: #ba1a1a; }
+            50% { border-color: #ffdad6; }
+            100% { border-color: #ba1a1a; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ecefe9",
+                        "on-primary-container": "#89d2a7",
+                        "on-surface": "#191d19",
+                        "on-primary-fixed": "#002111",
+                        "on-error": "#ffffff",
+                        "background": "#f7faf5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-bright": "#f7faf5",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-container-low": "#f1f4ef",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-secondary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8dd6ab",
+                        "secondary-fixed": "#ffddb4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191d19",
+                        "error-container": "#ffdad6",
+                        "secondary": "#835500",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-tint": "#206b47",
+                        "secondary-container": "#feae2c",
+                        "on-surface-variant": "#404942",
+                        "tertiary": "#632526",
+                        "surface-container-highest": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "on-secondary-container": "#6b4500",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "surface": "#f7faf5",
+                        "primary": "#004328",
+                        "surface-container-high": "#e6e9e4",
+                        "primary-container": "#0a5c3a",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-fixed": "#a8f3c5",
+                        "outline": "#707972",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 bg-surface border-b-2 border-on-surface sticky top-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<span class="text-headline-md font-headline-md font-black text-primary">CampusArena</span>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-primary font-bold text-label-caps" href="#">Arenas</a>
+<a class="text-on-surface-variant text-label-caps hover:text-primary" href="#">Squads</a>
+<a class="text-on-surface-variant text-label-caps hover:text-primary" href="#">Leagues</a>
+</nav>
+<div class="relative">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-secondary" data-alt="A professional gaming profile avatar of a young Nigerian male player. He is wearing high-end esports jersey with green and white accents. The image is framed by a glowing gold border representing a legendary rank. The background is a blurred stadium lighting effect. The style is sharp, high-contrast, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3KxYuSWOXu2uRH6nWyTiH6LMptlQMFuu4r_J7yjEmsK_-PsGXASE1VfgafkcXeeueSd7Jev-xKEnnoVd4SezrjgGGli1tEpZWJRglpb11Ryf8Gan-23w58FtyL3cCzYranRnzG_eLDNDGI1a4TlHkYj8swYiw8Q5hXyxwcVMF92aLLZ2KdAYddFBe7PFRjjQsxXJEQZQ6pkZdwHxWYzL-8LZ1MI7Mg78eemz2LSalrUHbkS9gtVoRppTJbdTTUE3HqcVw_RMWMGy-"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-on-secondary text-[10px] px-1 font-bold rounded border border-on-surface">LVL 42</div>
+</div>
+</div>
+</header>
+<main class="min-h-screen pb-32">
+<!-- Hero Section / Arena Selector -->
+<section class="relative w-full h-[300px] md:h-[400px] overflow-hidden bg-on-surface flex items-end px-margin-mobile md:px-margin-desktop pb-12">
+<div class="absolute inset-0 opacity-40 mix-blend-overlay">
+<img class="w-full h-full object-cover" data-alt="A cinematic wide shot of a futuristic esports arena battlefield in the style of Erangel from PUBG. The landscape features rolling hills, abandoned military structures, and a vibrant green toxic gas circle closing in. The lighting is high-contrast with neon green accents cutting through dark, moody shadows. Atmospheric smoke and energy pulses fill the air, creating a high-stakes competitive mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvBghFN1wCyd89wMgqmcTQahTrs4phpl9HNxrTvi89xXCyNwnfUW5LwlGWbC_vEozl0aiKPb2DpNoXu0AiGwhv3oZDiRbWtxslexTC9QddwyDQXX6xN43isd5YoUGBqqrIIiTlZBPWDzvAxODwHiJoUHYd9JDEq2rsdFd6gO9Q6PYf5dLGPVBonhkZkutkv3uuopnbKETrsXaRVEir4T75UNF2KJO1c4GjYX6rOcbnUrCO7GC6vU4N_qxNwoby1pW9W7o9lCRbXOVS"/>
+</div>
+<div class="z-10 w-full max-w-4xl">
+<div class="inline-flex items-center gap-2 bg-primary text-on-primary px-3 py-1 mb-4 border-2 border-on-surface neo-shadow">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Live Arena: Lagos Server</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-surface-container-lowest leading-none mb-2">BATTLE ROYALE HUB</h1>
+<p class="text-surface-variant font-body-lg max-w-xl">Dominate Erangel, Bermuda, and Isolated. Coordinate your squad and rise the ranks of the University League.</p>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop mt-[-40px] z-20 relative">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Squad Status Card (Span 8) -->
+<div class="md:col-span-8 bg-surface border-2 border-on-surface neo-shadow p-6">
+<div class="flex justify-between items-center mb-6 border-b-2 border-surface-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">groups</span>
+                            Squad Status
+                        </h2>
+<span class="font-data-sm text-data-sm text-on-surface-variant">3 / 4 PLAYERS READY</span>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Player 1 (Filled - Self) -->
+<div class="bg-surface-container border-2 border-on-surface p-4 flex flex-col items-center group transition-transform hover:-translate-y-1">
+<div class="w-16 h-16 rounded-full border-4 border-[#9333EA] mb-3 relative">
+<img class="w-full h-full rounded-full" data-alt="Close up avatar of an elite esports player. Sharp features, modern gaming headset, purple glowing trim on the jersey. The style is neo-brutalist with thick outlines and high saturation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVRRQw3SNH5dXzI63AgTqc18TM_AnCM55nQOwGyPnFnR-p5s9XL4hYTuaL2Q8bIwZpuhzcsE7jhAv6K4pWB213u-N795pUz1ZmrYWi9RIy-4htDITxvjPkMwu1K9hkzYwcVRtXBMb1-t15xIil-gcIfSteO7YWWK-2pHTNtsjSX81Li6FJ1qIjOjTc-9MxiGblE-4rULhYY2kqgPHB40Co_rgbxcIqUu9VIQekUelwCxq4xm32ixFQEdzHR3YfY1bExsyjL5FgR6rs"/>
+<span class="absolute -bottom-1 right-0 bg-[#9333EA] text-white text-[10px] px-1 rounded">LEGEND</span>
+</div>
+<span class="font-headline-md text-sm text-on-surface">You</span>
+<span class="font-data-sm text-[12px] text-primary">READY</span>
+</div>
+<!-- Player 2 (Filled) -->
+<div class="bg-surface-container border-2 border-on-surface p-4 flex flex-col items-center transition-transform hover:-translate-y-1">
+<div class="w-16 h-16 rounded-full border-4 border-[#F5A623] mb-3 relative">
+<img class="w-full h-full rounded-full" data-alt="Profile photo of a competitive mobile gamer. Professional esports team jersey with yellow and black colors. Golden border around the circle profile. Clean white background with subtle digital artifacts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Ji5c8Hru3PgaGdCmCqNCorlJ99P3Im8zNzQbTXpYt9cZpaMrWe0Iozid_jkywRDLBOtDCSi-r8ztMf69jrWmht2Jm36lIh59z6dDg1eYtxmW-6wcqE4RL0nW_pp0h4Wt3fK3fVCOsMs5ipy2Ltj7cMwR8tbUewfpr0rnHRrJukAVLN-RFYt8cPE34Y_8JMMG833FXjTQnHt82Fzm29sTVp7f9yg-rtVISKeTjxH_OSt-4ldEkpwWsBRCxm8KMoalhpEqV2ZVVM66"/>
+<span class="absolute -bottom-1 right-0 bg-[#F5A623] text-white text-[10px] px-1 rounded font-bold">GOLD III</span>
+</div>
+<span class="font-headline-md text-sm text-on-surface">Tunde_Gamer</span>
+<span class="font-data-sm text-[12px] text-primary">READY</span>
+</div>
+<!-- Player 3 (Filled) -->
+<div class="bg-surface-container border-2 border-on-surface p-4 flex flex-col items-center transition-transform hover:-translate-y-1">
+<div class="w-16 h-16 rounded-full border-4 border-[#C0C0C0] mb-3 relative">
+<img class="w-full h-full rounded-full" data-alt="Stylized portrait of a female Nigerian gamer. Silver crown icon on the jersey. Modern tech-inspired background with soft geometric patterns. High contrast and vibrant silver-toned border." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApRmbTmBb1rXMvcivXBF0BWrujGheNNKguedeGAnjPStm6nk9k4hZ3Tbi-5Iln422JfNC6W-PksfWqkInzKzOqGUsUlutZyldeZNCOOnFjdw9mBZjfYApq9sHwnzWgT-EJTz9fvXvjxfJi16XT8yoo0MMW1ddnd8S3c5y29hxJ3fqTcaF0khcvIOh3WI8r36Ibn8r7kIqe6uLcBFnOmgllURI5QtnuQ8JIZgzlJPaBBUKi6mWaVd6DxpaCjBw7FsomCxuXkt534Y1N"/>
+<span class="absolute -bottom-1 right-0 bg-[#C0C0C0] text-on-surface text-[10px] px-1 rounded font-bold">SILVER I</span>
+</div>
+<span class="font-headline-md text-sm text-on-surface">Nneka.X</span>
+<span class="font-data-sm text-[12px] text-primary">READY</span>
+</div>
+<!-- Player 4 (Inviting) -->
+<button class="border-2 border-dashed border-outline-variant bg-surface-container-low p-4 flex flex-col items-center justify-center group hover:border-primary hover:bg-primary-container transition-all cursor-pointer">
+<div class="w-12 h-12 rounded-full border-2 border-dashed border-outline flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-on-primary">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant group-hover:text-primary">INVITE FRIEND</span>
+</button>
+</div>
+<div class="mt-8">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps">SQUAD SYNERGY</span>
+<span class="font-data-lg text-secondary">85%</span>
+</div>
+<div class="w-full h-4 bg-surface-container-highest border-2 border-on-surface overflow-hidden">
+<div class="h-full bg-secondary-container" style="width: 85%"></div>
+</div>
+<p class="text-[12px] text-on-surface-variant mt-2 italic font-body-md">Boost synergy by playing 2 more matches with the same squad.</p>
+</div>
+</div>
+<!-- Live Map Rotation (Span 4) -->
+<div class="md:col-span-4 bg-on-surface border-2 border-on-surface neo-shadow p-6 text-surface">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-headline-md text-primary-fixed">Live Map</h2>
+<div class="flex items-center gap-1 text-error">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-caps text-xs">LIVE</span>
+</div>
+</div>
+<div class="relative group cursor-pointer border-2 border-primary-container overflow-hidden h-48 mb-6">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A tactical top-down view of a gaming map inspired by Erangel. It shows a coastal town with rusted warehouses and industrial cranes under a dramatic orange sunset sky. The image has a grainy, professional broadcast quality. Overlay of subtle digital scan lines and coordinate markers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPqCUt6yvqH3TwCO520O8jP_ya_mkpMGqfNcRNi1pHpExhjSlr6H68k6_bWqWBkLl3RvKfkGvRLkH3e-oAeXA1QH_X48hTcIYeKpnPc-QW1Nh59j5JwMq8RNaHGjMIx2MLd_VWtaIPzXFIZTDzruLeF7Ev_37NghDkerZsuCoxCkLIPANCp4kpvYQGfiWZyy5P49OSbnuxs0lucesL7fGEnu5feiXmZ3k6kBIesNWNmbrW6uLzjfa1C8RAHu_7m2ci6-2Zqd4OWaLW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-4 left-4">
+<h3 class="font-headline-md text-lg">Erangel</h3>
+<div class="flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-data-sm text-sm">5m 24s LEFT</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-surface-variant/10 p-3 border border-outline-variant">
+<div>
+<p class="font-label-caps text-[10px] text-outline-variant">UP NEXT</p>
+<p class="font-headline-md text-sm text-surface">Bermuda (Free Fire)</p>
+</div>
+<span class="font-data-sm text-on-primary-fixed-variant">15:00</span>
+</div>
+<div class="flex justify-between items-center bg-surface-variant/10 p-3 border border-outline-variant opacity-60">
+<div>
+<p class="font-label-caps text-[10px] text-outline-variant">FOLLOWING</p>
+<p class="font-headline-md text-sm text-surface">Isolated (CoDM)</p>
+</div>
+<span class="font-data-sm text-on-primary-fixed-variant">15:45</span>
+</div>
+</div>
+</div>
+<!-- Game Selector Section -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- CoDM -->
+<div class="bg-surface border-2 border-on-surface neo-shadow-primary p-4 cursor-pointer hover:bg-surface-container transition-colors border-l-8 border-l-primary">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">CoD Mobile</h3>
+<p class="text-on-surface-variant font-label-caps text-[10px]">CURRENT RANK: MASTER III</p>
+</div>
+<span class="material-symbols-outlined text-primary">sports_esports</span>
+</div>
+</div>
+<!-- Free Fire -->
+<div class="bg-surface border-2 border-on-surface neo-shadow p-4 cursor-pointer hover:bg-surface-container transition-colors opacity-70">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">Free Fire</h3>
+<p class="text-on-surface-variant font-label-caps text-[10px]">CURRENT RANK: DIAMOND I</p>
+</div>
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+<!-- PUBG -->
+<div class="bg-surface border-2 border-on-surface neo-shadow p-4 cursor-pointer hover:bg-surface-container transition-colors opacity-70">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">PUBG Mobile</h3>
+<p class="text-on-surface-variant font-label-caps text-[10px]">CURRENT RANK: ACE</p>
+</div>
+<span class="material-symbols-outlined">military_tech</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Big CTA Button -->
+<div class="mt-12 flex flex-col items-center">
+<button class="bg-secondary-container text-on-secondary-container border-4 border-on-surface py-6 px-16 font-display-xl text-2xl md:text-4xl uppercase tracking-tighter neo-shadow-gold active-press transition-all flex items-center gap-4 group">
+                    ENTER THE ZONE
+                    <span class="material-symbols-outlined text-3xl group-hover:translate-x-2 transition-transform">trending_flat</span>
+</button>
+<div class="mt-4 flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">wifi</span>
+<span class="font-data-sm text-sm">Ping: 24ms (Lagos)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">military_tech</span>
+<span class="font-data-sm text-sm">2x ELO Boost Active</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container border-t-2 border-on-surface shadow-[0_-4px_0_0_rgba(0,0,0,1)]">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-2 border-2 border-on-surface translate-y-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="text-label-caps font-label-caps text-[10px]">Arenas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-label-caps font-label-caps text-[10px]">Squads</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-label-caps font-label-caps text-[10px]">Leagues</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-caps font-label-caps text-[10px]">Store</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps text-[10px]">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for entering the zone
+        const enterZoneBtn = document.querySelector('button.bg-secondary-container');
+        enterZoneBtn.addEventListener('click', () => {
+            enterZoneBtn.innerHTML = 'PREPARING DROP...';
+            enterZoneBtn.classList.add('animate-pulse');
+            setTimeout(() => {
+                enterZoneBtn.innerHTML = 'READY FOR COMBAT';
+                enterZoneBtn.classList.remove('animate-pulse');
+            }, 2000);
+        });
+
+        // Simple Timer for Map Rotation
+        let totalSeconds = 324; // 5m 24s
+        const timerDisplay = document.querySelector('.font-data-sm.text-sm');
+        
+        setInterval(() => {
+            if (totalSeconds > 0) {
+                totalSeconds--;
+                const mins = Math.floor(totalSeconds / 60);
+                const secs = totalSeconds % 60;
+                timerDisplay.innerText = `${mins}m ${secs.toString().padStart(2, '0')}s LEFT`;
+            }
+        }, 1000);
+    </script>
+</body></html>

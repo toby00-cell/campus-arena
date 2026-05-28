@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusArena | Campus Wordle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e3de",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#ecefe9",
+                    "on-primary-container": "#89d2a7",
+                    "on-surface": "#191d19",
+                    "on-primary-fixed": "#002111",
+                    "on-error": "#ffffff",
+                    "background": "#f7faf5",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#3c070b",
+                    "surface-bright": "#f7faf5",
+                    "tertiary-fixed": "#ffdad8",
+                    "on-tertiary-container": "#ffaeab",
+                    "surface-container-low": "#f1f4ef",
+                    "on-primary-fixed-variant": "#005232",
+                    "on-secondary-fixed": "#291800",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#8dd6ab",
+                    "secondary-fixed": "#ffddb4",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191d19",
+                    "error-container": "#ffdad6",
+                    "secondary": "#835500",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "inverse-on-surface": "#eff2ec",
+                    "surface-tint": "#206b47",
+                    "secondary-container": "#feae2c",
+                    "on-surface-variant": "#404942",
+                    "tertiary": "#632526",
+                    "surface-container-highest": "#e0e3de",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "on-secondary-container": "#6b4500",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "surface": "#f7faf5",
+                    "primary": "#004328",
+                    "surface-container-high": "#e6e9e4",
+                    "primary-container": "#0a5c3a",
+                    "tertiary-container": "#803b3b",
+                    "surface-dim": "#d8dbd6",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb955",
+                    "primary-fixed": "#a8f3c5",
+                    "outline": "#707972",
+                    "inverse-surface": "#2d312e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "md": "24px",
+                    "margin-desktop": "40px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "data-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .active-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .wordle-grid {
+            display: grid;
+            grid-template-rows: repeat(6, 1fr);
+            gap: 8px;
+        }
+        .wordle-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed-dim border-b-2 border-on-surface dark:border-on-surface-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 fixed top-0 left-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer text-headline-md font-headline-md">menu</span>
+<h1 class="text-headline-md font-headline-md font-black text-primary dark:text-primary-fixed">CampusArena</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container p-2 rounded transition-all" href="#">ARENAS</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-label-caps text-label-caps hover:bg-primary-container hover:text-on-primary-container p-2 rounded transition-all" href="#">SQUADS</a>
+<a class="text-primary dark:text-primary-fixed font-bold font-label-caps text-label-caps border-b-2 border-primary" href="#">PUZZLES</a>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-[#F5A623] overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A stylized digital avatar of a young adult with a confident expression, set against a vibrant yellow background. The character has a modern aesthetic with crisp line art, representing a high-ranked player in a collegiate esports community. The profile is framed by a thick gold border indicating elite status within the CampusArena ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk2AUIs7wqL7no0sZu_lWvmmzVLUYRncFyKyrBhoS58EKiIJdfNBiidx2vpA0gjwTfazhWLJWGsUUuJxPFkp0bMr21xCDCMTDhOn35q5sFGDt8r98ILJirgGZsCdhslwhB6YFaDoIIDlzFt9zkfcU_bRQ-dMZ8h4p2cf9YvjtJS1d4kVnNGYhFkulzME6r00jr4TXVX5ES_PqdNvZG_-Aeo9OxfFhx3qhL5nsCFQgSUOYccxE0-ojibaGnPBIfrcZvyMEQ-I3Zj6RD"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto min-h-screen">
+<!-- Stats Dashboard -->
+<section class="grid grid-cols-2 gap-gutter mb-lg">
+<div class="bg-surface-container border-2 border-on-surface p-md neo-shadow-sm flex flex-col items-center justify-center text-center">
+<span class="text-label-caps font-label-caps text-on-surface-variant mb-1">CURRENT STREAK</span>
+<div class="flex items-baseline gap-2">
+<span class="text-display-xl font-display-xl text-primary">12</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="bg-surface-container border-2 border-on-surface p-md neo-shadow-sm flex flex-col items-center justify-center text-center">
+<span class="text-label-caps font-label-caps text-on-surface-variant mb-1">UNIVERSITY RANK</span>
+<div class="flex items-baseline gap-2">
+<span class="text-data-lg font-data-lg text-secondary">#42</span>
+<span class="text-label-caps font-label-caps bg-secondary-container px-2 py-1 border border-on-surface">GOLD III</span>
+</div>
+</div>
+</section>
+<!-- Game Canvas -->
+<div class="flex flex-col items-center gap-lg">
+<!-- Wordle Grid -->
+<div class="wordle-grid w-full max-w-[350px]">
+<!-- Row 1: Correct letters -->
+<div class="wordle-row">
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-primary text-on-primary text-headline-md font-headline-md neo-shadow-sm">G</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-secondary-container text-on-secondary-container text-headline-md font-headline-md neo-shadow-sm">A</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-primary text-on-primary text-headline-md font-headline-md neo-shadow-sm">M</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-surface-variant text-on-surface-variant text-headline-md font-headline-md neo-shadow-sm">E</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-primary text-on-primary text-headline-md font-headline-md neo-shadow-sm">R</div>
+</div>
+<!-- Row 2: Current input progress -->
+<div class="wordle-row">
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-surface text-on-surface text-headline-md font-headline-md neo-shadow-sm">P</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-surface text-on-surface text-headline-md font-headline-md neo-shadow-sm">L</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-surface text-on-surface text-headline-md font-headline-md neo-shadow-sm">A</div>
+<div class="aspect-square flex items-center justify-center border-2 border-on-surface bg-surface-container-highest animate-pulse"></div>
+<div class="aspect-square flex items-center justify-center border-2 border-outline-variant bg-surface-container-low"></div>
+</div>
+<!-- Row 3-6: Empty -->
+<div class="wordle-row">
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+</div>
+<div class="wordle-row">
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+</div>
+<div class="wordle-row">
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+</div>
+<div class="wordle-row">
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+<div class="aspect-square border-2 border-outline-variant bg-surface-container-low"></div>
+</div>
+</div>
+<!-- Virtual Keyboard -->
+<div class="w-full max-w-lg flex flex-col gap-2">
+<div class="flex justify-center gap-1.5">
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">Q</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">W</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface-variant border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm text-on-surface-variant">E</button>
+<button class="flex-1 max-w-[40px] h-12 bg-primary border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm text-on-primary">R</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">T</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">Y</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">U</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">I</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">O</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">P</button>
+</div>
+<div class="flex justify-center gap-1.5">
+<div class="flex-0.5 w-4"></div>
+<button class="flex-1 max-w-[40px] h-12 bg-secondary-container border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">A</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">S</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">D</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">F</button>
+<button class="flex-1 max-w-[40px] h-12 bg-primary border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm text-on-primary">G</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">H</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">J</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">K</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">L</button>
+<div class="flex-0.5 w-4"></div>
+</div>
+<div class="flex justify-center gap-1.5">
+<button class="flex-grow max-w-[65px] h-12 bg-surface-variant border-2 border-on-surface neo-shadow-sm active-press font-label-caps text-label-caps">ENTER</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">Z</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">X</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">C</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">V</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">B</button>
+<button class="flex-1 max-w-[40px] h-12 bg-surface border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm">N</button>
+<button class="flex-1 max-w-[40px] h-12 bg-primary border-2 border-on-surface neo-shadow-sm active-press font-data-sm text-data-sm text-on-primary">M</button>
+<button class="flex-grow max-w-[65px] h-12 bg-surface-variant border-2 border-on-surface neo-shadow-sm active-press flex items-center justify-center">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+</div>
+</div>
+<!-- Action Area -->
+<div class="w-full flex justify-center mt-md">
+<button class="bg-secondary-container text-on-secondary-container px-lg py-sm border-2 border-on-surface neo-shadow font-headline-md text-headline-md flex items-center gap-2 active-press">
+                    SHARE RESULT
+                    <span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container dark:bg-inverse-surface border-t-2 border-on-surface dark:border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)] dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="text-label-caps font-label-caps">Arenas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-label-caps font-label-caps">Squads</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-2 border-2 border-on-surface translate-y-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+<span class="text-label-caps font-label-caps">Leagues</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-caps font-label-caps">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</a>
+</nav>
+<!-- Success Feedback (Floating Toast) -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 bg-primary text-on-primary border-2 border-on-surface px-md py-sm neo-shadow z-[60] opacity-0 pointer-events-none transition-all duration-300" id="toast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-headline-md">GREAT GUESS!</span>
+</div>
+</div>
+<script>
+        // Micro-interaction for keyboard keys
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Flash effect or similar logic could go here
+                if(btn.textContent === 'ENTER') {
+                    const toast = document.getElementById('toast');
+                    toast.classList.remove('opacity-0', 'pointer-events-none');
+                    toast.classList.add('opacity-100');
+                    setTimeout(() => {
+                        toast.classList.add('opacity-0', 'pointer-events-none');
+                        toast.classList.remove('opacity-100');
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body></html>

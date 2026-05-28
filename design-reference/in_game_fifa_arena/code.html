@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutalist-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neobrutalist-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .active-button-press {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        .live-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        .ticker-scroll {
+            display: flex;
+            white-space: nowrap;
+            animation: scroll 20s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#3c070b",
+                        "tertiary-container": "#803b3b",
+                        "surface-container": "#ecefe9",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404942",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#632526",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#a8f3c5",
+                        "on-primary-fixed": "#002111",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-bright": "#f7faf5",
+                        "outline-variant": "#bfc9c0",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "inverse-on-surface": "#eff2ec",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-tint": "#206b47",
+                        "surface-container-low": "#f1f4ef",
+                        "surface-variant": "#e0e3de",
+                        "on-surface": "#191d19",
+                        "on-primary-container": "#89d2a7",
+                        "inverse-primary": "#8dd6ab",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#feae2c",
+                        "on-secondary-fixed": "#291800",
+                        "secondary-fixed": "#ffddb4",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "background": "#f7faf5",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3de",
+                        "surface": "#f7faf5",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-container": "#0a5c3a",
+                        "secondary": "#835500",
+                        "primary": "#004328",
+                        "outline": "#707972",
+                        "surface-container-high": "#e6e9e4",
+                        "on-background": "#191d19",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-surface": "#2d312e",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#6b4500",
+                        "on-primary-fixed-variant": "#005232",
+                        "surface-dim": "#d8dbd6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "lg": "48px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "base": "8px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "data-lg": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "data-sm": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-surface text-on-primary-container font-body-md overflow-hidden h-screen w-screen selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Background Simulation -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover brightness-[0.4] blur-sm" data-alt="A cinematic, low-angle view of a professional football match under bright stadium floodlights at night. The lush green pitch is slightly blurred in the foreground, with the massive, crowded arena seating appearing as a textured bokeh in the background. The lighting is dramatic, casting long shadows across the grass, reflecting the vibrant energy of a high-stakes collegiate esports tournament in Nigeria." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpAKU_e0NVMmDoOuXx3CE1JFrrdW56c6fO6e9rXvmRKLTm1Br7yW2B6UggESCdxsCyhThU-3o5hNqb0QK3FwV6xsoz9xdLjbfwazKWI5SbdM_eFu78f7oSwVkIvtpRz0gZV95pa0qmpY2aVKwIoEctajiuOsZBSYp8RTEJGCG1H1owsqiFKnMcDnaAXRTRp2xdn4pCsSZwbmKWieMGjfJkoH8Lj87K2GSi8abcBtZtSzbLx-xx74kSQpkv_k7_DbhYLg1seJ43Vxdl"/>
+</div>
+<!-- Interface Canvas -->
+<div class="relative z-10 h-full w-full flex flex-col p-margin-mobile md:p-margin-desktop">
+<!-- Header: Scoreboard & Exit -->
+<header class="flex justify-between items-start w-full">
+<!-- Exit Action -->
+<button class="bg-error border-2 border-on-surface text-on-error font-label-caps px-4 py-2 neobrutalist-shadow hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">close</span>
+                EXIT ARENA
+            </button>
+<!-- Stadium Scoreboard -->
+<div class="flex flex-col items-center">
+<div class="bg-surface border-4 border-on-surface p-1 neobrutalist-shadow flex items-center">
+<div class="bg-primary px-6 py-2 border-2 border-on-surface">
+<span class="text-white font-headline-lg font-extrabold tracking-tighter">UNILAG</span>
+</div>
+<div class="bg-on-surface px-4 py-2 flex items-center gap-4">
+<span class="text-secondary-container font-data-lg text-[40px] leading-none">2</span>
+<span class="text-surface-variant font-data-sm opacity-50">-</span>
+<span class="text-secondary-container font-data-lg text-[40px] leading-none">1</span>
+</div>
+<div class="bg-surface-variant px-6 py-2 border-2 border-on-surface">
+<span class="text-on-surface font-headline-lg font-extrabold tracking-tighter">UNIBEN</span>
+</div>
+</div>
+<!-- Timer Badge -->
+<div class="bg-secondary-container border-x-4 border-b-4 border-on-surface px-6 py-1 neobrutalist-shadow">
+<span class="text-on-secondary-container font-data-lg">75:24</span>
+</div>
+</div>
+<!-- Match Status -->
+<div class="flex flex-col items-end gap-2">
+<div class="bg-primary-container border-2 border-on-surface px-3 py-1 flex items-center gap-2 live-pulse">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-label-caps text-on-primary-container">LIVE BROADCAST</span>
+</div>
+<div class="bg-surface border-2 border-on-surface px-3 py-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">visibility</span>
+<span class="font-data-sm text-on-surface">12.4K</span>
+</div>
+</div>
+</header>
+<!-- Main Gameplay Viewport (Stats & HUD) -->
+<main class="flex-grow grid grid-cols-12 gap-gutter mt-lg">
+<!-- Left: Live Stats Panel -->
+<aside class="col-span-12 md:col-span-3 flex flex-col gap-md">
+<div class="bg-surface border-4 border-on-surface p-4 neobrutalist-shadow flex flex-col gap-4">
+<div class="border-b-4 border-primary pb-2">
+<h2 class="font-headline-md text-on-surface uppercase">Match Stats</h2>
+</div>
+<!-- Stat Row: Possession -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-caps text-on-surface-variant">
+<span>POSSESSION</span>
+</div>
+<div class="h-8 border-2 border-on-surface flex overflow-hidden">
+<div class="bg-primary h-full flex items-center px-2" style="width: 58%;">
+<span class="text-white font-data-sm">58%</span>
+</div>
+<div class="bg-surface-variant h-full flex items-center justify-end px-2" style="width: 42%;">
+<span class="text-on-surface font-data-sm">42%</span>
+</div>
+</div>
+</div>
+<!-- Stat Row: Shots -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-caps text-on-surface-variant">
+<span>SHOTS ON TARGET</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-data-lg text-primary">12</span>
+<span class="font-label-caps opacity-50">SHOTS</span>
+<span class="font-data-lg text-on-surface">8</span>
+</div>
+</div>
+<!-- Stat Row: Passing -->
+<div class="space-y-1">
+<div class="flex justify-between font-label-caps text-on-surface-variant">
+<span>PASS ACCURACY</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-data-lg text-primary">89%</span>
+<span class="font-label-caps opacity-50">ACC</span>
+<span class="font-data-lg text-on-surface">76%</span>
+</div>
+</div>
+<!-- Player Ratings -->
+<div class="mt-4 border-t-2 border-on-surface pt-4">
+<h3 class="font-label-caps text-primary mb-2">TOP PERFORMER</h3>
+<div class="flex items-center gap-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full border-[3px] border-secondary object-cover" data-alt="A portrait of a young Nigerian male esports athlete with a determined expression. He has short hair and is wearing a green team jersey. The lighting is professional studio quality with a subtle green rim light, emphasizing his competitive focus. The image is framed with a thick gold border representing a legendary tier rating." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq_Qux9iwybCJs4njkHaAShhVEefhtAD-t5slwhoc1onUFmjtWk-hdjowa-Hjl9Gp0GSex3XClqnVi1La_EgyLYd3grO9iD-GP448JxjlliHCM8NbfJ3HQwrQfOUF-mgFfQrz9ru6mOM5QZp3bG9kuV-Zvnu6FY4Obt0RQYFNSV9uFqKSYZigTeU_SmLIkaq9_0_lAZ04lh-XoKKqRVsEP3kh2GzRlK_8EUm1_jQZI_KFRJPKoiOL3oesg-DrnNsAjTCsJFViOZePw"/>
+<div class="absolute -bottom-1 -right-1 bg-secondary text-on-secondary px-1 text-[10px] font-bold border border-on-surface">9.2</div>
+</div>
+<div>
+<p class="font-headline-md text-on-surface leading-none text-sm">CHIDI_GOAL</p>
+<p class="font-label-caps text-on-surface-variant text-[10px]">ST • UNILAG</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Event Log Mini -->
+<div class="bg-on-surface/80 border-2 border-surface-variant p-3 backdrop-blur-md">
+<p class="font-label-caps text-primary mb-2">LAST EVENT</p>
+<div class="flex gap-2 items-center">
+<span class="material-symbols-outlined text-secondary-container">sports_soccer</span>
+<p class="text-white font-body-md text-sm"><span class="font-bold text-secondary-container">GOAL!</span> 72' - Chidi scores from outside the box.</p>
+</div>
+</div>
+</aside>
+<!-- Center/Right: Gameplay Focus (Controller Overlay) -->
+<div class="col-span-12 md:col-span-9 flex flex-col justify-end pb-lg">
+<!-- Controller Overlay -->
+<div class="max-w-xl mx-auto w-full bg-surface/10 backdrop-blur-xl border-4 border-white/20 p-8 rounded-[4rem] flex justify-between items-center opacity-80 hover:opacity-100 transition-opacity">
+<!-- Left Stick -->
+<div class="relative w-32 h-32 rounded-full bg-on-surface/40 border-4 border-white/30 flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 border-2 border-white/40 translate-x-4 -translate-y-2"></div>
+<div class="absolute top-0 w-full flex justify-center -mt-6"><span class="material-symbols-outlined text-white/50">expand_less</span></div>
+<div class="absolute bottom-0 w-full flex justify-center -mb-6"><span class="material-symbols-outlined text-white/50">expand_more</span></div>
+</div>
+<!-- Center Branding -->
+<div class="flex flex-col items-center">
+<span class="font-display-xl text-white/20 italic tracking-widest text-[32px]">ARENA</span>
+<div class="flex gap-2">
+<div class="w-3 h-1 bg-primary"></div>
+<div class="w-3 h-1 bg-secondary"></div>
+<div class="w-3 h-1 bg-white"></div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="relative w-32 h-32 grid grid-cols-3 grid-rows-3 gap-2">
+<div class="col-start-2 row-start-1 w-10 h-10 rounded-full border-2 border-secondary-container flex items-center justify-center bg-secondary-container/20 group cursor-pointer active:scale-90 transition-all">
+<span class="text-secondary-container font-bold text-xs">Y</span>
+</div>
+<div class="col-start-1 row-start-2 w-10 h-10 rounded-full border-2 border-primary-fixed-dim flex items-center justify-center bg-primary-fixed-dim/20 group cursor-pointer active:scale-90 transition-all">
+<span class="text-primary-fixed-dim font-bold text-xs">X</span>
+</div>
+<div class="col-start-3 row-start-2 w-10 h-10 rounded-full border-2 border-error flex items-center justify-center bg-error/40 active-button-press group cursor-pointer transition-all">
+<span class="text-white font-bold text-xs">B</span>
+</div>
+<div class="col-start-2 row-start-3 w-10 h-10 rounded-full border-2 border-primary flex items-center justify-center bg-primary/20 group cursor-pointer active:scale-90 transition-all">
+<span class="text-primary font-bold text-xs">A</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer: News Ticker -->
+<footer class="fixed bottom-0 left-0 w-full bg-on-surface border-t-4 border-secondary overflow-hidden h-14 flex items-center">
+<div class="bg-secondary px-6 h-full flex items-center z-20 relative border-r-4 border-on-surface">
+<span class="font-label-caps text-on-secondary-fixed whitespace-nowrap">LATEST EVENTS</span>
+</div>
+<div class="ticker-scroll flex items-center gap-12 text-white font-body-md uppercase text-sm tracking-wider">
+<span class="flex items-center gap-2">
+<span class="text-secondary">72'</span> GOAL BY UNILAG (CHIDI_GOAL) 
+                    <span class="material-symbols-outlined text-primary text-xs">check_circle</span>
+</span>
+<span class="flex items-center gap-2">
+<span class="text-secondary">68'</span> YELLOW CARD - UNIBEN (EMME_DX)
+                    <span class="material-symbols-outlined text-secondary-container text-xs">warning</span>
+</span>
+<span class="flex items-center gap-2">
+<span class="text-secondary">55'</span> SUBSTITUTION - UNILAG (OUT: TUNDE, IN: KELVIN)
+                    <span class="material-symbols-outlined text-primary text-xs">sync</span>
+</span>
+<span class="flex items-center gap-2">
+<span class="text-secondary">45'</span> HALFTIME STATS: POSSESSION 51% - 49%
+                </span>
+<span class="flex items-center gap-2">
+<span class="text-secondary">72'</span> GOAL BY UNILAG (CHIDI_GOAL) 
+                    <span class="material-symbols-outlined text-primary text-xs">check_circle</span>
+</span>
+</div>
+</footer>
+</div>
+<script>
+        // Micro-interaction for active controller button simulation
+        document.addEventListener('keydown', (e) => {
+            // Mapping keys to visual "presses" - just for atmospheric effect
+            const buttons = {
+                'a': 3, // B key example mapping
+                's': 1, // X key example mapping
+            };
+            // Add visual classes if keys match gameplay intents
+        });
+
+        // Ticker cloning for seamless loop
+        const ticker = document.querySelector('.ticker-scroll');
+        const clone = ticker.innerHTML;
+        ticker.innerHTML += clone;
+
+        // Random stat flux for realism
+        setInterval(() => {
+            const timerElement = document.querySelector('.bg-secondary-container span');
+            let [min, sec] = timerElement.innerText.split(':').map(Number);
+            sec++;
+            if(sec >= 60) {
+                sec = 0;
+                min++;
+            }
+            timerElement.innerText = `${min}:${sec.toString().padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body></html>

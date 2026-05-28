@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-active {
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .stadium-gradient {
+            background: linear-gradient(135deg, #004328 0%, #0a5c3a 100%);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "surface-tint": "#206b47",
+                    "primary": "#004328",
+                    "on-surface": "#191d19",
+                    "on-primary": "#ffffff",
+                    "background": "#f7faf5",
+                    "tertiary-container": "#803b3b",
+                    "surface-bright": "#f7faf5",
+                    "on-secondary-fixed": "#291800",
+                    "tertiary-fixed": "#ffdad8",
+                    "inverse-surface": "#2d312e",
+                    "inverse-on-surface": "#eff2ec",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "primary-fixed": "#a8f3c5",
+                    "surface-container-high": "#e6e9e4",
+                    "outline": "#707972",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "secondary-fixed": "#ffddb4",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#ffb955",
+                    "inverse-primary": "#8dd6ab",
+                    "surface": "#f7faf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3de",
+                    "on-surface-variant": "#404942",
+                    "surface-dim": "#d8dbd6",
+                    "surface-container": "#ecefe9",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#835500",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "on-primary-container": "#89d2a7",
+                    "surface-container-low": "#f1f4ef",
+                    "on-background": "#191d19",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed": "#3c070b",
+                    "on-tertiary-container": "#ffaeab",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#0a5c3a",
+                    "on-secondary-container": "#6b4500",
+                    "on-primary-fixed": "#002111",
+                    "surface-variant": "#e0e3de",
+                    "secondary-container": "#feae2c",
+                    "on-primary-fixed-variant": "#005232",
+                    "tertiary": "#632526"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "data-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center justify-between">
+<!-- Top Navigation Bar (Contextual Suppression: Suppressed for Transactional Onboarding Flow but Brand Present) -->
+<header class="w-full bg-primary flex justify-between items-center px-margin-mobile py-base sticky top-0 z-50 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-b-4 border-on-surface">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-secondary-container border-2 border-on-surface flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-secondary-container">school</span>
+</div>
+<h1 class="font-display-xl text-headline-md text-on-primary tracking-tighter uppercase">CampusArena</h1>
+</div>
+<button class="font-label-caps text-label-caps text-on-primary bg-secondary px-4 py-2 border-2 border-on-surface neo-shadow active:translate-y-1 active:shadow-none transition-all">
+            SKIP
+        </button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-2xl mx-auto px-margin-mobile flex flex-col items-center justify-center py-lg text-center">
+<!-- Progress Indicator -->
+<div class="w-full max-w-xs flex justify-between gap-2 mb-lg">
+<div class="h-3 flex-grow bg-secondary-container border-2 border-on-surface rounded-full"></div>
+<div class="h-3 flex-grow bg-surface-container-highest border-2 border-on-surface rounded-full"></div>
+<div class="h-3 flex-grow bg-surface-container-highest border-2 border-on-surface rounded-full"></div>
+<div class="h-3 flex-grow bg-surface-container-highest border-2 border-on-surface rounded-full"></div>
+</div>
+<!-- Illustration Section -->
+<div class="relative w-full aspect-square max-h-[360px] mb-lg bg-surface-container-low border-4 border-on-surface neo-shadow flex items-center justify-center overflow-hidden stadium-gradient">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10 p-8 flex flex-col items-center">
+<!-- Nigerian Campus Landmark Stylization -->
+<div class="relative">
+<img alt="Nigerian Campus Landmark" class="w-64 h-64 object-cover border-4 border-on-surface rounded-xl neo-shadow grayscale contrast-125 mix-blend-multiply opacity-40" data-alt="A bold neo-brutalist graphic illustration of a prominent Nigerian university clocktower and administrative building. The structure is rendered in high-contrast greens and golds, framed by a thick 4px black outline. In the foreground, a sleek modern gaming controller floats with glowing primary green LEDs, symbolizing the fusion of academic heritage and competitive esports. The lighting is dramatic, suggesting a stadium atmosphere at dusk with vibrant lens flares." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6NU0QXv8_bDK6QWraEPx6kw7QKD01Bsr0SDXPY6dsBeAK8NxAAdUsc936_bnAa8p1U-1glZagrh6-X_4lxnSrmb7TLIjjuWA2sLGlHZFFzga8EkytF9q58y03qkoPXFyPK2M3EhzTw87ZEneVUmQhO11XXwC1AQRDcIiDABAsKo28XtMmISkKF0GlJKhUUJuAvO0VgRPbkza-C7UFENy-zmU5v9y8yJYEE842Qyvx2ioc_zyRz-JZuQVNeKV6pBa4D4KomPW31Lu_"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[120px] text-secondary-container drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+</div>
+</div>
+</div>
+<!-- Badge Overlay -->
+<div class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 border-2 border-on-surface font-label-caps text-label-caps neo-shadow rotate-12">
+                STEP 1 / 4
+            </div>
+</div>
+<!-- Text Content -->
+<section class="space-y-md">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary uppercase tracking-tight">
+                Represent Your <span class="text-secondary">Campus</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+                Compete for your university and climb the national leaderboard. Earn prestige, glory, and academic honors in the arena.
+            </p>
+</section>
+<!-- Selection Placeholder (Bento Style) -->
+<div class="w-full mt-lg grid grid-cols-1 gap-sm">
+<div class="bg-surface-container border-2 border-on-surface p-md flex items-center gap-md hover:bg-primary-fixed transition-colors cursor-pointer group active:translate-y-1">
+<div class="w-12 h-12 bg-on-surface flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+</div>
+<div class="text-left">
+<p class="font-label-caps text-label-caps text-secondary-container uppercase">Search Institution</p>
+<p class="font-data-lg text-data-lg">Select University</p>
+</div>
+<div class="ml-auto">
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Navigation Footer -->
+<footer class="w-full p-margin-mobile bg-surface-container-lowest border-t-4 border-on-surface sticky bottom-0 z-50">
+<div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-md items-center justify-between">
+<button class="w-full md:w-auto font-label-caps text-label-caps text-on-surface-variant py-2 px-8 hover:text-primary transition-colors">
+                I'LL DO THIS LATER
+            </button>
+<button class="w-full md:w-64 bg-secondary text-on-secondary font-display-xl text-headline-md py-4 px-8 border-4 border-on-surface neo-shadow hover:neo-shadow-active hover:translate-x-[2px] hover:translate-y-[2px] transition-all flex items-center justify-center gap-2 group" onclick="handleNext()">
+                NEXT STEP
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</footer>
+<script>
+        function handleNext() {
+            // Animation for transition
+            const main = document.querySelector('main');
+            main.style.opacity = '0';
+            main.style.transform = 'translateX(-20px)';
+            main.style.transition = 'all 0.3s ease-in-out';
+            
+            setTimeout(() => {
+                console.log('Navigating to step 2...');
+                // In a real app: window.location.href = '/onboarding/step-2';
+                main.style.opacity = '1';
+                main.style.transform = 'translateX(0)';
+            }, 300);
+        }
+
+        // Add subtle hover effect to hard shadows
+        document.querySelectorAll('.neo-shadow').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('neo-shadow-active');
+                el.style.transform = 'translate(2px, 2px)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('neo-shadow-active');
+                el.style.transform = 'translate(0px, 0px)';
+            });
+        });
+    </script>
+</body></html>

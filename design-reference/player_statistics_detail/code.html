@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Player Performance | CampusArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .neo-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #004328;
+        }
+        .neo-shadow-secondary {
+            box-shadow: 4px 4px 0px 0px #feae2c;
+        }
+        .press-effect:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .skill-bar-animate {
+            transition: width 1s ease-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-variant": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "surface": "#f7faf5",
+                        "outline": "#707972",
+                        "on-secondary-fixed": "#291800",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eff2ec",
+                        "primary-fixed": "#a8f3c5",
+                        "surface-container-low": "#f1f4ef",
+                        "on-background": "#191d19",
+                        "on-primary-container": "#89d2a7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#6b4500",
+                        "surface-container-high": "#e6e9e4",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "error": "#ba1a1a",
+                        "tertiary": "#632526",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "secondary": "#835500",
+                        "tertiary-fixed": "#ffdad8",
+                        "secondary-fixed": "#ffddb4",
+                        "primary-container": "#0a5c3a",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-primary-fixed": "#002111",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-surface-variant": "#404942",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#feae2c",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-primary": "#8dd6ab",
+                        "on-surface": "#191d19",
+                        "surface-tint": "#206b47",
+                        "surface-container-highest": "#e0e3de",
+                        "secondary-fixed-dim": "#ffb955",
+                        "background": "#f7faf5",
+                        "inverse-surface": "#2d312e",
+                        "surface-bright": "#f7faf5",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-container": "#ecefe9",
+                        "primary": "#004328"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "margin-desktop": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-xl">
+<!-- Top Navigation -->
+<header class="w-full top-0 sticky bg-surface dark:bg-background border-b-4 border-on-background z-50 flex justify-between items-center px-margin-mobile py-base shadow-[4px_4px_0px_0px_rgba(25,29,25,1)]">
+<button class="press-effect p-base flex items-center justify-center bg-surface-container-high rounded-lg border-2 border-on-background">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary uppercase tracking-tighter">PLAYER PERFORMANCE</h1>
+<button class="press-effect p-base flex items-center justify-center bg-surface-container-high rounded-lg border-2 border-on-background">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop py-md max-w-7xl mx-auto space-y-md">
+<!-- Hero Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-md items-stretch">
+<!-- Player Profile -->
+<div class="md:col-span-7 bg-surface-container border-4 border-on-background p-md neo-shadow-primary flex flex-col md:flex-row items-center gap-md">
+<div class="relative w-48 h-48 flex-shrink-0">
+<img alt="Tunde Headshot" class="w-full h-full object-cover border-4 border-on-background rounded-none" data-alt="A focused young Nigerian esports player with a sharp, professional headshot. He wears a sleek green and white jersey representing his university team. The lighting is cinematic with high contrast, set against a modern studio background with neon green accents, matching the bold Nigerian-pride athletic aesthetic of the CampusArena platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVJkpfpl9TiTcksfuef3ldkNpaXx5sjXfa1aJKj-ePYxeZ5B5VtIC-ypKNfjDaWufeuEvAjcfl_wbXhiA4z8L-4W4sWjHecmP7YN351xpdUkbxnfn46FFH3dCjSvcDzJyAG-xsc3WUBPGrKuXpNCnP8XLALCjl-Q_Nyiv-r-b-u6mijQHH74YT7YeaXtwdaibm2K9d8JpPSoS69BNkzqChWm_jMYfcbbxeAb6gTz_Tg8v25lQ7K4c9b6_KTiBlAHuh59NWAeco4rFw"/>
+<div class="absolute -bottom-2 -right-2 bg-[#9333EA] text-white font-data-sm text-data-sm px-3 py-1 border-2 border-on-background flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                        LEGEND
+                    </div>
+</div>
+<div class="text-center md:text-left space-y-sm">
+<h2 class="font-display-xl text-display-xl uppercase leading-none">TUNDE_G0D</h2>
+<div class="flex flex-wrap justify-center md:justify-start gap-sm items-center">
+<div class="bg-primary text-on-primary px-sm py-xs border-2 border-on-background flex items-center gap-base">
+<img alt="UI SPARTANS Crest" class="w-6 h-6 object-contain" data-alt="A bold university crest for UI SPARTANS, featuring a stylized gladiator helmet and Nigerian eagle motifs. The design uses a deep forest green and vibrant gold palette with thick black outlines in a neobrutalist graphic style, suitable for a prestigious collegiate esports league." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx2Ii_DezIpZsoW_QTxrEiu3tFpNscumazPCBE26YjJbLJL9McmvkoqrENKiZMR7sYEVeN8QYu7rN44cQMGsJepZAW5gtL46tGn-si_CjGwZqv_Cr1ubR3ij0Oo-BVESo7G0gMJ1R5TEIQl5tBTQIR8oMWxpQFL-fegjJReJvr0vij5nhM1WMjWL-s-B_XAbjXgXxh1DM0QSPMlYCXRsRB4ktgE4rQrodS-lGq0uoYYJCA4x0g9CURH33gP9qoyzchfhWqV7SLL_nK"/>
+<span class="font-label-caps text-label-caps">UI SPARTANS</span>
+</div>
+<span class="font-body-md text-on-surface-variant">Computer Science | Year 3</span>
+</div>
+</div>
+</div>
+<!-- Ranking Highlight -->
+<div class="md:col-span-5 bg-secondary-container border-4 border-on-background p-md neo-shadow flex flex-col justify-center items-center text-on-secondary-container text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-on-secondary-container opacity-20"></div>
+<span class="font-label-caps text-label-caps opacity-80 mb-xs">GLOBAL RANKING</span>
+<span class="font-display-xl text-display-xl leading-none">#04</span>
+<div class="mt-sm flex items-center gap-xs font-data-lg text-data-lg">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">trending_up</span>
+<span>+12 ELO</span>
+</div>
+</div>
+</section>
+<!-- Core Stats Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- K/D Ratio -->
+<div class="bg-surface border-4 border-on-background p-md neo-shadow-primary flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-base">K/D RATIO</span>
+<span class="font-data-lg text-headline-lg text-primary">2.0</span>
+<div class="w-full h-1 bg-outline-variant mt-sm">
+<div class="h-full bg-primary" style="width: 75%"></div>
+</div>
+</div>
+<!-- Total Kills -->
+<div class="bg-surface border-4 border-on-background p-md neo-shadow-primary flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-base">TOTAL KILLS</span>
+<span class="font-data-lg text-headline-lg text-primary">24</span>
+<span class="font-data-sm text-data-sm text-outline mt-sm">LAST MATCH</span>
+</div>
+<!-- Accuracy -->
+<div class="bg-surface border-4 border-on-background p-md neo-shadow-primary flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-base">ACCURACY</span>
+<span class="font-data-lg text-headline-lg text-primary">42%</span>
+<span class="font-data-sm text-data-sm text-on-primary-fixed-variant mt-sm">TOP 5%</span>
+</div>
+<!-- Damage Dealt -->
+<div class="bg-surface border-4 border-on-background p-md neo-shadow-primary flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-base">DAMAGE DEALT</span>
+<span class="font-data-lg text-headline-lg text-primary">2,450</span>
+<span class="font-data-sm text-data-sm text-outline mt-sm">PER MATCH</span>
+</div>
+</section>
+<!-- Skill Breakdown & History -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+<!-- Skill Breakdown (Bar Style) -->
+<div class="bg-surface-container-highest border-4 border-on-background p-md neo-shadow">
+<div class="flex justify-between items-center mb-md border-b-2 border-on-background pb-sm">
+<h3 class="font-headline-md text-headline-md uppercase">SKILL PROFILE</h3>
+<span class="material-symbols-outlined">insights</span>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span>AIM</span>
+<span class="font-data-sm">92%</span>
+</div>
+<div class="h-6 bg-surface-container-low border-2 border-on-background overflow-hidden">
+<div class="h-full bg-primary skill-bar-animate" style="width: 92%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span>POSITIONING</span>
+<span class="font-data-sm">85%</span>
+</div>
+<div class="h-6 bg-surface-container-low border-2 border-on-background overflow-hidden">
+<div class="h-full bg-secondary-container skill-bar-animate" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span>GAME SENSE</span>
+<span class="font-data-sm">78%</span>
+</div>
+<div class="h-6 bg-surface-container-low border-2 border-on-background overflow-hidden">
+<div class="h-full bg-primary skill-bar-animate" style="width: 78%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span>AGGRESSION</span>
+<span class="font-data-sm">95%</span>
+</div>
+<div class="h-6 bg-surface-container-low border-2 border-on-background overflow-hidden">
+<div class="h-full bg-error-container border-r-2 border-on-background skill-bar-animate" style="width: 95%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span>SUPPORT</span>
+<span class="font-data-sm">45%</span>
+</div>
+<div class="h-6 bg-surface-container-low border-2 border-on-background overflow-hidden">
+<div class="h-full bg-outline skill-bar-animate" style="width: 45%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Match History -->
+<div class="bg-surface-container-highest border-4 border-on-background p-md neo-shadow">
+<div class="flex justify-between items-center mb-md border-b-2 border-on-background pb-sm">
+<h3 class="font-headline-md text-headline-md uppercase">MATCH HISTORY</h3>
+<span class="font-label-caps text-label-caps text-primary">LAST 3 MATCHES</span>
+</div>
+<div class="space-y-sm">
+<!-- Match 1 -->
+<div class="flex items-center justify-between p-sm bg-surface border-2 border-on-background hover:bg-primary-container group transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-data-lg">W</div>
+<div>
+<p class="font-label-caps text-label-caps">vs UNILAG MARINES</p>
+<p class="font-body-md text-on-surface-variant group-hover:text-on-primary-container">CODM Championship Qualifiers</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-primary group-hover:text-on-primary-container">12 / 2 / 8</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-on-primary-container">K / D / A</p>
+</div>
+</div>
+<!-- Match 2 -->
+<div class="flex items-center justify-between p-sm bg-surface border-2 border-on-background hover:bg-primary-container group transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-error text-on-error flex items-center justify-center font-data-lg">L</div>
+<div>
+<p class="font-label-caps text-label-caps">vs UNIBEN ROYALS</p>
+<p class="font-body-md text-on-surface-variant group-hover:text-on-primary-container">Lagos Invitational</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-primary group-hover:text-on-primary-container">8 / 9 / 4</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-on-primary-container">K / D / A</p>
+</div>
+</div>
+<!-- Match 3 -->
+<div class="flex items-center justify-between p-sm bg-surface border-2 border-on-background hover:bg-primary-container group transition-all cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-data-lg">W</div>
+<div>
+<p class="font-label-caps text-label-caps">vs LASU KINGS</p>
+<p class="font-body-md text-on-surface-variant group-hover:text-on-primary-container">CODM Championship Qualifiers</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-primary group-hover:text-on-primary-container">15 / 1 / 10</p>
+<p class="font-label-caps text-[10px] text-outline group-hover:text-on-primary-container">K / D / A</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-sm bg-secondary-container text-on-secondary-container font-label-caps text-label-caps border-2 border-on-background neo-shadow-secondary press-effect">
+                    VIEW FULL MATCH LOGS
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-background py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Atmospheric Micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate skill bars on load
+            const bars = document.querySelectorAll('.skill-bar-animate');
+            bars.forEach(bar => {
+                const finalWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = finalWidth;
+                }, 100);
+            });
+
+            // Pulse effect for Legend badge
+            const legendBadge = document.querySelector('.workspace_premium');
+            if (legendBadge) {
+                setInterval(() => {
+                    legendBadge.parentElement.classList.toggle('scale-105');
+                    legendBadge.parentElement.classList.toggle('bg-purple-600');
+                }, 2000);
+            }
+        });
+    </script>
+</body></html>

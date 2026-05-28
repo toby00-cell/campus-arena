@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "surface-tint": "#206b47",
+                    "primary": "#004328",
+                    "on-surface": "#191d19",
+                    "on-primary": "#ffffff",
+                    "background": "#f7faf5",
+                    "tertiary-container": "#803b3b",
+                    "surface-bright": "#f7faf5",
+                    "on-secondary-fixed": "#291800",
+                    "tertiary-fixed": "#ffdad8",
+                    "inverse-surface": "#2d312e",
+                    "inverse-on-surface": "#eff2ec",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "primary-fixed": "#a8f3c5",
+                    "surface-container-high": "#e6e9e4",
+                    "outline": "#707972",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "secondary-fixed": "#ffddb4",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#ffb955",
+                    "inverse-primary": "#8dd6ab",
+                    "surface": "#f7faf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3de",
+                    "on-surface-variant": "#404942",
+                    "surface-dim": "#d8dbd6",
+                    "surface-container": "#ecefe9",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#835500",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "on-primary-container": "#89d2a7",
+                    "surface-container-low": "#f1f4ef",
+                    "on-background": "#191d19",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed": "#3c070b",
+                    "on-tertiary-container": "#ffaeab",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#0a5c3a",
+                    "on-secondary-container": "#6b4500",
+                    "on-primary-fixed": "#002111",
+                    "surface-variant": "#e0e3de",
+                    "secondary-container": "#feae2c",
+                    "on-primary-fixed-variant": "#005232",
+                    "tertiary": "#632526"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "data-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Neo-Brutalism Grid Pattern */
+        .stadium-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+        }
+
+        .splash-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .tap-animation {
+            animation: bounce-slight 1.5s infinite;
+        }
+
+        @keyframes bounce-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .diagonal-texture {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.03),
+                rgba(255, 255, 255, 0.03) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary-container text-on-primary-container min-h-screen overflow-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- Splash Screen Container -->
+<main class="relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-primary-container">
+<!-- Background Textures -->
+<div class="absolute inset-0 stadium-grid opacity-30"></div>
+<div class="absolute inset-0 diagonal-texture"></div>
+<!-- Top Visual Accent (Abstract Arena Lights) -->
+<div class="w-full flex justify-around opacity-20 pt-10">
+<div class="h-1 w-1/4 bg-on-primary-container blur-sm"></div>
+<div class="h-1 w-1/4 bg-on-primary-container blur-sm"></div>
+<div class="h-1 w-1/4 bg-on-primary-container blur-sm"></div>
+</div>
+<!-- Hero Content Section -->
+<div class="relative z-10 flex flex-col items-center justify-center flex-grow text-center px-margin-mobile">
+<!-- Branding Badge -->
+<div class="mb-md p-4 bg-on-primary-container text-primary-container border-4 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] -rotate-2 transform hover:rotate-0 transition-transform duration-300">
+<span class="font-label-caps text-label-caps uppercase tracking-widest">Official Collegiate League</span>
+</div>
+<!-- Main Logo -->
+<div class="splash-pulse">
+<h1 class="font-display-xl text-[64px] md:text-[80px] text-secondary-container leading-none uppercase tracking-tighter drop-shadow-[4px_4px_0px_#191d19]">
+                    CampusArena
+                </h1>
+</div>
+<!-- Tagline -->
+<div class="mt-base flex items-center gap-sm">
+<div class="h-[2px] w-8 bg-secondary"></div>
+<p class="font-headline-md text-on-primary-container italic uppercase tracking-wider">
+                    Your Campus. Your Glory.
+                </p>
+<div class="h-[2px] w-8 bg-secondary"></div>
+</div>
+<!-- Nigerian Collegiate Imagery (Visual Anchor) -->
+<div class="mt-lg relative">
+<div class="absolute -inset-2 border-4 border-on-surface bg-secondary rotate-3 z-0"></div>
+<div class="relative z-10 bg-surface-container-highest border-4 border-on-surface p-base w-[280px] md:w-[400px]">
+<img alt="Campus Esports Arena" class="grayscale contrast-125 mix-blend-multiply opacity-90 w-full aspect-video object-cover" data-alt="A high-contrast cinematic shot of a crowded Nigerian university campus esports arena, filled with energetic students cheering in a dark stadium setting. The atmosphere is electrified by neon green and gold spotlights reflecting off professional gaming monitors. The composition uses dramatic low-angle lighting and a grainy film texture to emphasize the high-stakes competitive energy of collegiate gaming culture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2JsHQdoh3bYnbFSXNaDPNQ2vTjunrXQTfrktpcLcFkoAmn7fiXsI5zkMtgaZFIMZ7F8SGZCfic1AmHigt1VRZWCU9kovjFoItMw8bzTy-qQhgiKk5CLKxMbhVBRc-ozGRVesWX2lQoAiYw5R49J95ipr-FSvKlC4VewbFuTjrK4jfksHPvyb9aPgXDNyR1JzbWppCTZd1V40Tt-NW4G6BvYpuZnU6rSkfbP0ZBeiXEpEUxZpdgbwUt0o3hprMzB4fANUKu3BqJ5AP"/>
+</div>
+</div>
+</div>
+<!-- Footer / Interaction Area -->
+<div class="relative z-10 w-full px-margin-mobile pb-xl flex flex-col items-center">
+<!-- Animated Loading Progress (Indeterminate State) -->
+<div class="w-full max-w-[200px] h-3 bg-primary border-2 border-on-surface mb-md relative overflow-hidden">
+<div class="absolute h-full bg-secondary-container w-1/3 left-[-33%] transition-all duration-[2000ms] ease-linear" id="loading-bar"></div>
+</div>
+<!-- Interactive Entry Button -->
+<button class="tap-animation group relative inline-flex items-center gap-sm bg-secondary-container text-on-secondary-container px-lg py-md border-4 border-on-surface shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] active:translate-y-1 active:shadow-none transition-all" onclick="enterArena()">
+<span class="font-label-caps text-label-caps uppercase">Enter The Arena</span>
+<span class="material-symbols-outlined font-bold" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Copyright/Partners Info -->
+<div class="mt-lg flex flex-wrap justify-center gap-md opacity-60">
+<span class="font-data-sm text-data-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+                    NUC ACCREDITED
+                </span>
+<span class="font-data-sm text-data-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="stadium">stadium</span>
+                    LAGOS REGION 01
+                </span>
+</div>
+</div>
+<!-- Corner Decorative Accents -->
+<div class="absolute top-0 left-0 p-base border-r-4 border-b-4 border-on-surface bg-secondary-fixed text-on-secondary-fixed font-data-sm">
+            V 2.0.4-BETA
+        </div>
+<div class="absolute bottom-10 right-0 p-base border-l-4 border-t-4 border-on-surface bg-tertiary-fixed text-on-tertiary-fixed font-data-sm rotate-90 origin-bottom-right">
+            NIGERIA ESPORTS
+        </div>
+</main>
+<script>
+        // Simple loading bar animation logic
+        const bar = document.getElementById('loading-bar');
+        function animateLoading() {
+            let pos = -33;
+            setInterval(() => {
+                pos += 1;
+                if (pos > 100) pos = -33;
+                bar.style.left = pos + '%';
+            }, 10);
+        }
+        animateLoading();
+
+        // Entry interaction
+        function enterArena() {
+            const main = document.querySelector('main');
+            main.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+            main.style.opacity = '0';
+            main.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                alert('Redirecting to Dashboard...');
+                // In a real app: window.location.href = '/dashboard';
+                main.style.opacity = '1';
+                main.style.transform = 'scale(1)';
+            }, 600);
+        }
+
+        // Handle Material Symbols weighting
+        document.querySelectorAll('.material-symbols-outlined').forEach(span => {
+            const iconName = span.getAttribute('data-icon');
+            if(iconName) {
+                span.innerText = iconName;
+            }
+        });
+    </script>
+</body></html>

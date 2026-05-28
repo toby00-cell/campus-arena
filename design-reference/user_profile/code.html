@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#707972",
+                        "surface-variant": "#e0e3de",
+                        "secondary-container": "#feae2c",
+                        "surface-tint": "#206b47",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "primary-container": "#0a5c3a",
+                        "tertiary-container": "#803b3b",
+                        "surface-container-high": "#e6e9e4",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-primary-fixed": "#002111",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-container-low": "#f1f4ef",
+                        "surface": "#f7faf5",
+                        "on-surface-variant": "#404942",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8dd6ab",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffaeab",
+                        "on-secondary-fixed": "#291800",
+                        "on-error": "#ffffff",
+                        "primary": "#004328",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#6b4500",
+                        "background": "#f7faf5",
+                        "outline-variant": "#bfc9c0",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "inverse-surface": "#2d312e",
+                        "on-surface": "#191d19",
+                        "secondary": "#835500",
+                        "primary-fixed": "#a8f3c5",
+                        "surface-container-highest": "#e0e3de",
+                        "surface-container": "#ecefe9",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-bright": "#f7faf5",
+                        "inverse-on-surface": "#eff2ec",
+                        "secondary-fixed": "#ffddb4",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#632526",
+                        "on-background": "#191d19",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-primary-container": "#89d2a7",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#ffb955",
+                        "surface-dim": "#d8dbd6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "margin-desktop": "40px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-active {
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .stadium-border {
+            border: 3px solid #191d19;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-margin-mobile py-base w-full sticky top-0 z-50 bg-primary dark:bg-primary-container text-secondary dark:text-secondary-fixed shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-b-4 border-on-surface dark:border-outline">
+<div class="flex items-center gap-xs">
+<img alt="UNILAG Crest" class="w-10 h-10 object-contain rounded-full border-2 border-on-surface" data-alt="A prestigious academic university crest emblem for the University of Lagos, featuring a blue and yellow circular shield with traditional Nigerian motifs. The design is rendered in a sharp, modern vector style with high-contrast outlines and a professional, collegiate athletic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtNSyQCHva2IbYH6xNhNqQ1fnGQwiJJJh4I7XcoaEE0JZxFGdjNG6qJk0RZXpSqyNrEBsQINB7pDe9RER2nR3K0LRcO0kGfVPtVpT3g8NoDJJu5E_iu6BB_xqmHpT1Gft4HIpgrNuRX2We8VsECDIgt5RRmzLhNFLzmWLOcnuDV747ozRKEt9OjFEcIjqRWD_yOMLw8jTNwsv0_6URjrG26ZLEt07FNqi3Skr74uNS4vU6Et2LcJ4ZHU0R8VI-1_TYj2Pn9ecsHMVU"/>
+<span class="font-display-xl text-headline-md text-on-primary dark:text-on-primary-container tracking-tighter uppercase">CampusArena</span>
+</div>
+<button class="material-symbols-outlined text-on-primary p-xs active:translate-y-1 active:shadow-none transition-all" data-icon="notifications">notifications</button>
+</header>
+<main class="px-margin-mobile mt-gutter space-y-gutter">
+<!-- Profile Header Section -->
+<section class="stadium-border neo-shadow bg-surface-container overflow-hidden rounded-lg">
+<div class="bg-primary p-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-sm">
+<span class="bg-secondary-container text-on-secondary-container font-data-lg text-data-lg px-sm py-xs border-2 border-on-surface neo-shadow rounded-sm">2,480 ELO</span>
+</div>
+<div class="flex flex-col items-center gap-sm">
+<div class="relative">
+<div class="w-24 h-24 rounded-full border-[3px] border-[#9333EA] p-1 bg-surface">
+<img alt="Oluwaseun Avatar" class="w-full h-full rounded-full object-cover" data-alt="A professional close-up portrait of a young Nigerian male gamer with a confident expression. He has short hair and a modern aesthetic, wearing a dark green athletic team jersey. The lighting is dramatic and high-contrast, typical of a professional esports player profile photo, set against a vibrant purple and green geometric background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdwDui_SawbgMDf5i8pBE52Iu4fuV3130XetoOLQn0x8ElcrZ3J4TZ5vpL6qO3Ao1rxZiN_-az9mKTEtFF5x5tDmqfPjp6TWAEpfJlpbRjoVP2zwc42vpM9UIkKBJwKnem68wg8oDngztKH4u9gIIlkBuQfvEFgm0T2XQlTZNiABRCUM7N4VHEIZC8XAzAnItpG6jq6epgKK1SUDgGGKO5UG3MGjCXx2sb29YSQD37Er5M_QOOFzHAZclTrleMbCTQBzLjIzEmwsZ_"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-on-surface text-on-primary px-xs rounded text-[10px] font-bold uppercase tracking-widest border border-primary">Legend</div>
+</div>
+<div class="text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary">Oluwaseun.eth</h1>
+<p class="font-label-caps text-label-caps text-on-primary-container opacity-90">UNILAG Marines • Season 4 Pro</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 bg-on-surface">
+<button class="bg-secondary text-on-secondary py-sm font-label-caps text-label-caps border-r-2 border-surface-variant hover:bg-on-secondary hover:text-secondary transition-colors uppercase">Edit Profile</button>
+<button class="bg-primary-container text-on-primary-container py-sm font-label-caps text-label-caps hover:bg-on-primary hover:text-primary transition-colors uppercase">Share Stats</button>
+</div>
+</section>
+<!-- Stadium Scoreboard Grid -->
+<section class="grid grid-cols-3 gap-xs">
+<div class="stadium-border bg-surface-container-high p-sm flex flex-col items-center text-center neo-shadow">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-xs">National Rank</span>
+<span class="font-data-lg text-data-lg text-primary">#142</span>
+<div class="flex items-center text-green-600 mt-xs">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_drop_up">arrow_drop_up</span>
+<span class="font-data-sm text-data-sm">14</span>
+</div>
+</div>
+<div class="stadium-border bg-surface-container-high p-sm flex flex-col items-center text-center neo-shadow">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-xs">Uni Rank</span>
+<span class="font-data-lg text-data-lg text-secondary">#12</span>
+<div class="flex items-center text-red-600 mt-xs">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_drop_down">arrow_drop_down</span>
+<span class="font-data-sm text-data-sm">2</span>
+</div>
+</div>
+<div class="stadium-border bg-surface-container-high p-sm flex flex-col items-center text-center neo-shadow">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-xs">Tourney Wins</span>
+<span class="font-data-lg text-data-lg text-tertiary">4</span>
+<span class="material-symbols-outlined text-secondary mt-xs" data-icon="emoji_events">emoji_events</span>
+</div>
+</section>
+<!-- Current Squad -->
+<section class="stadium-border bg-primary-container text-on-primary-container p-md flex items-center justify-between rounded-xl neo-shadow">
+<div class="flex items-center gap-sm">
+<div class="w-14 h-14 bg-surface rounded-lg border-2 border-on-surface flex items-center justify-center">
+<img alt="UNILAG Marines Logo" class="w-12 h-12" data-alt="A fierce and modern sports logo for the UNILAG Marines, featuring a stylized trident and ocean waves in a minimalist green and white color palette. The design has thick, bold strokes and a neo-brutalist feel, suitable for a professional collegiate esports organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg4p8Omce-aWY_-Jn6ibhbtwQJjUp61g6d_uSSdP3Q7RbnxxiuYj2y5PxJIP5xDaJQpMmXAE_c2YyEphtpwXvKVZXekZ06u3EEhhgKFz4GWFrBnKRbFAWje3zCrMC24NwaxV6McadHShm-i29BncIfW8Eij1eT2ubiKe1iHMNMHtlgbPIxm4mc8sJtY5ptIZnrgjEhg8STffWuR-gNvkVnAHA2MtDdAVbgMsWOFGzMfF4C_m1hLkt9TvpHqz3w_lB7n6ZDI8Qdiuz8"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md leading-tight">UNILAG Marines</h3>
+<p class="font-label-caps text-label-caps text-on-primary opacity-80">Official Academic Squad</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="shield">shield</span>
+</section>
+<!-- Achievement Badges -->
+<section class="space-y-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight">Achievements</h2>
+<button class="text-primary font-label-caps text-label-caps">View All</button>
+</div>
+<div class="flex gap-sm overflow-x-auto hide-scrollbar pb-xs">
+<div class="flex-shrink-0 w-28 stadium-border bg-surface p-sm flex flex-col items-center text-center rounded-lg neo-shadow">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-xs border-2 border-on-surface">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="grid_view">grid_view</span>
+</div>
+<span class="font-label-caps text-[10px] uppercase font-extrabold leading-tight">Checkmate King</span>
+</div>
+<div class="flex-shrink-0 w-28 stadium-border bg-surface p-sm flex flex-col items-center text-center rounded-lg neo-shadow">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-xs border-2 border-on-surface">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="playing_cards">playing_cards</span>
+</div>
+<span class="font-label-caps text-[10px] uppercase font-extrabold leading-tight">Whot! Master</span>
+</div>
+<div class="flex-shrink-0 w-28 stadium-border bg-surface p-sm flex flex-col items-center text-center rounded-lg neo-shadow">
+<div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center mb-xs border-2 border-on-surface">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="schedule">schedule</span>
+</div>
+<span class="font-label-caps text-[10px] uppercase font-extrabold leading-tight">Early Bird S4</span>
+</div>
+</div>
+</section>
+<!-- Match History -->
+<section class="space-y-sm">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight">Recent Matches</h2>
+<div class="stadium-border divide-y-2 divide-on-surface neo-shadow bg-surface overflow-hidden">
+<div class="flex items-center justify-between p-sm bg-primary-container/10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<p class="font-headline-md text-[16px] leading-none">Chess Duel</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">vs. AkokaKnight_24</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-green-600">+12</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">2h ago</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-red-600" data-icon="cancel" data-weight="fill">cancel</span>
+<div>
+<p class="font-headline-md text-[16px] leading-none">Whot! Championship</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Final Table</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-red-600">-8</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Yesterday</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-sm bg-primary-container/10">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-green-600" data-icon="check_circle" data-weight="fill">check_circle</span>
+<div>
+<p class="font-headline-md text-[16px] leading-none">FIFA Ultimate Cup</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">vs. UI_Warrior</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-data-lg text-data-lg text-green-600">+24</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant">2 days ago</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container-highest border-t-4 border-on-surface dark:border-outline">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-label-caps uppercase">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-caps text-label-caps uppercase">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="emoji_events">emoji_events</span>
+<span class="font-label-caps text-label-caps uppercase">Events</span>
+</a>
+<!-- Active: Profile -->
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container rounded-full px-4 py-1 border-2 border-on-surface active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                if(el.classList.contains('neo-shadow')) {
+                    el.classList.replace('neo-shadow', 'neo-shadow-active');
+                    el.classList.add('translate-y-1', 'translate-x-1');
+                }
+            });
+            el.addEventListener('mouseup', () => {
+                if(el.classList.contains('neo-shadow-active')) {
+                    el.classList.replace('neo-shadow-active', 'neo-shadow');
+                    el.classList.remove('translate-y-1', 'translate-x-1');
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                if(el.classList.contains('neo-shadow-active')) {
+                    el.classList.replace('neo-shadow-active', 'neo-shadow');
+                    el.classList.remove('translate-y-1', 'translate-x-1');
+                }
+            });
+        });
+    </script>
+</body></html>

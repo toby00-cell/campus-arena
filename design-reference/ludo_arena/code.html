@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>CampusArena - Ludo Royale</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ecefe9",
+                        "on-primary-container": "#89d2a7",
+                        "on-surface": "#191d19",
+                        "on-primary-fixed": "#002111",
+                        "on-error": "#ffffff",
+                        "background": "#f7faf5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-bright": "#f7faf5",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-container-low": "#f1f4ef",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-secondary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8dd6ab",
+                        "secondary-fixed": "#ffddb4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191d19",
+                        "error-container": "#ffdad6",
+                        "secondary": "#835500",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-tint": "#206b47",
+                        "secondary-container": "#feae2c",
+                        "on-surface-variant": "#404942",
+                        "tertiary": "#632526",
+                        "surface-container-highest": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "on-secondary-container": "#6b4500",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "surface": "#f7faf5",
+                        "primary": "#004328",
+                        "surface-container-high": "#e6e9e4",
+                        "primary-container": "#0a5c3a",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-fixed": "#a8f3c5",
+                        "outline": "#707972",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutalist-border {
+            border: 2px solid #191d19;
+        }
+        .neobrutalist-shadow {
+            box-shadow: 4px 4px 0px 0px #191d19;
+        }
+        .neobrutalist-shadow-active {
+            box-shadow: 0px 0px 0px 0px #191d19;
+            transform: translate(4px, 4px);
+        }
+        .ludo-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            aspect-ratio: 1/1;
+            width: 100%;
+            max-width: 600px;
+        }
+        .pawn-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .dice-roll {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            50% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top App Bar (Shared Component) -->
+<header class="bg-surface dark:bg-surface-dim flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 border-b-2 border-on-surface dark:border-on-surface-variant sticky top-0">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-2 hover:bg-primary-container transition-colors rounded-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-black text-primary dark:text-primary-fixed tracking-tight">CampusArena</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6">
+<span class="text-label-caps font-label-caps text-primary dark:text-primary-fixed font-bold">LIVE: LAGOS VS IBADAN</span>
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary-container neobrutalist-border rounded-full">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">payments</span>
+<span class="font-data-sm text-on-secondary-container">12,450 XP</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A stylized professional gamer profile photo of a young Nigerian student wearing a university jersey. The character has a confident expression, set against a vibrant background of neon green and gold patterns. High-contrast lighting and sharp neo-brutalist outlines define the character's features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzwxStfPb8_3CUNqAgqeZ9m_xaSIB9HVweAC_XpQu3YQA7oP_JGmcGUip7ZIiSU7jZSSDz94bO9fr1KUz4AFSQWu6g8VGoppT9My1OZOf3Vb33uvNMEf8CCgUProhNvbnb-seJHhv9fCQX_X4gIOkTiEB50TCeir57RZ5n5IscwQzz0z8ZFyrn68xxBpROyNmTBiP10uP02M884CBxKlZd2ISyNRxiJ5YQx4I9cVaxL3XykpxckVojRmXyq42GOQTa0WQwPsnjLUo"/>
+</div>
+</div>
+</header>
+<main class="min-h-screen pb-32 pt-6 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto flex flex-col items-center">
+<!-- Game Stats Header -->
+<div class="w-full mb-8 flex justify-between items-end">
+<div class="flex flex-col gap-1">
+<span class="text-label-caps font-label-caps text-on-surface-variant">CURRENT MATCH</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg">UNILAG ELITE BOARD</h2>
+</div>
+<div class="flex gap-2">
+<div class="neobrutalist-border bg-error px-4 py-2 flex items-center gap-2 animate-pulse">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<span class="text-label-caps font-label-caps text-white">LIVE SPECTATORS: 1.2K</span>
+</div>
+</div>
+</div>
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Side: Players 1 & 3 -->
+<div class="hidden lg:flex lg:col-span-2 flex-col gap-32 pt-12">
+<!-- Player 1: Green (Engineering) -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<div class="w-20 h-20 neobrutalist-border border-[3px] border-[#206b47] rounded-xl overflow-hidden neobrutalist-shadow">
+<img class="w-full h-full object-cover" data-alt="Close up avatar of a young player with a focused expression, bordered by a thick forest green frame representing the Engineering department. Neo-brutalist artistic style with bold black outlines and bright, flat lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe992nCbTNn8wrYGdDogTYindVjZu85xb7r-wFOUZnrBwlfuuURzy_Vjp3WCCK5cbFzAgKAfPjr9mlUZK0CmN1SzjcN-sBZ9A40Qcaan0IYKAnPJJGDIpfi4e7dXvwFF1EIXb7OACLozZ-UYu8Jsp-ipBzpjHqLHNkQyad2fCB4ZYGa_ysnY193h4scxj46ntbiL9TMp4PZOx_u3-4ZrMrx9sVX76Sqo8eou58-xAGaEcc279Yg-1UKThkzhvIpzE-_gcNKM2ltUYw"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary text-white px-2 py-0.5 neobrutalist-border text-[10px] font-bold">P1</div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">Engr_Tunde</p>
+<p class="text-xs text-on-surface-variant font-data-sm">RANK: #12</p>
+</div>
+</div>
+<!-- Player 3: Maroon (Arts) -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative opacity-60">
+<div class="w-20 h-20 neobrutalist-border border-[3px] border-[#632526] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar of a player representing the Arts faculty, with a deep maroon border. The character looks slightly discouraged, reflecting their inactive or losing state in the game. Stylized neobrutalist design with heavy strokes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkCQ6bOuDac4SQUgh4I8aTNV0eE_I8q9j7hb-364o42h_iDhBBMLQmzFT8hFAJkx6oGwNH_rDQX-xSGW4QOvQMUd5xk6WiAqzgVrywMw_CEJCgxsmfOt-v0d73iU4vaqysqb6caz-leyuj7ircIYtXcFJA0KYs30OcnHeXnU0yuaay6KhXhpTGbnJY6xB1h3DWeqRkDH49d3674t3gGu6V39lW5UtuQIw8YoMsc984dOA9UNOIMMM3qsUkGVUYbEbpb89lWYUfN0dU"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-tertiary text-white px-2 py-0.5 neobrutalist-border text-[10px] font-bold">P3</div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">Artiste_Chi</p>
+<p class="text-xs text-on-surface-variant font-data-sm">KICKED OUT</p>
+</div>
+</div>
+</div>
+<!-- Center: Ludo Board -->
+<div class="col-span-1 lg:col-span-8 flex flex-col items-center gap-8">
+<div class="ludo-grid neobrutalist-border bg-white neobrutalist-shadow relative overflow-hidden">
+<!-- Top Left Home (Green) -->
+<div class="col-span-6 row-span-6 bg-[#206b47]/20 neobrutalist-border m-2 p-4 grid grid-cols-2 gap-4">
+<div class="neobrutalist-border bg-[#206b47] rounded-full aspect-square flex items-center justify-center p-2">
+<span class="material-symbols-outlined text-white text-4xl">hexagon</span>
+</div>
+<div class="neobrutalist-border bg-[#206b47] rounded-full aspect-square flex items-center justify-center p-2 pawn-bounce">
+<span class="material-symbols-outlined text-white text-4xl">hexagon</span>
+</div>
+<div class="neobrutalist-border bg-white rounded-full aspect-square border-dashed border-2 border-[#206b47]"></div>
+<div class="neobrutalist-border bg-white rounded-full aspect-square border-dashed border-2 border-[#206b47]"></div>
+</div>
+<!-- Top Path -->
+<div class="col-span-3 row-span-6 grid grid-cols-3 grid-rows-6 border-x-2 border-on-surface">
+<!-- Path squares would go here -->
+<div class="col-span-3 row-span-6 bg-surface-container-low grid grid-cols-3 grid-rows-6">
+<div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-secondary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-secondary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-secondary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-secondary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-secondary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+</div>
+</div>
+<!-- Top Right Home (Gold) -->
+<div class="col-span-6 row-span-6 bg-secondary-container/20 neobrutalist-border m-2 p-4 grid grid-cols-2 gap-4">
+<div class="neobrutalist-border bg-secondary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-secondary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-secondary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-secondary rounded-full aspect-square"></div>
+</div>
+<!-- Left Path -->
+<div class="col-span-6 row-span-3 grid grid-cols-6 grid-rows-3 border-y-2 border-on-surface">
+<div class="col-span-6 row-span-3 bg-surface-container-low grid grid-cols-6 grid-rows-3">
+<div class="border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div><div class="bg-[#206b47]/40 border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+</div>
+</div>
+<!-- Center Finish Square -->
+<div class="col-span-3 row-span-3 neobrutalist-border bg-on-surface flex items-center justify-center p-4">
+<div class="w-full h-full bg-white neobrutalist-border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95" id="dice-container" onclick="rollDice()">
+<span class="material-symbols-outlined text-4xl text-primary" id="dice-icon" style="font-variation-settings: 'FILL' 1;">casino</span>
+</div>
+</div>
+<!-- Right Path -->
+<div class="col-span-6 row-span-3 grid grid-cols-6 grid-rows-3 border-y-2 border-on-surface">
+<div class="col-span-6 row-span-3 bg-surface-container-low grid grid-cols-6 grid-rows-3">
+<div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="bg-blue-600/40 border border-on-surface/10"></div><div class="bg-blue-600/40 border border-on-surface/10"></div><div class="bg-blue-600/40 border border-on-surface/10"></div><div class="bg-blue-600/40 border border-on-surface/10"></div><div class="bg-blue-600/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="bg-blue-600/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+</div>
+</div>
+<!-- Bottom Left Home (Maroon) -->
+<div class="col-span-6 row-span-6 bg-tertiary-container/20 neobrutalist-border m-2 p-4 grid grid-cols-2 gap-4">
+<div class="neobrutalist-border bg-tertiary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-tertiary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-tertiary rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-tertiary rounded-full aspect-square"></div>
+</div>
+<!-- Bottom Path -->
+<div class="col-span-3 row-span-6 grid grid-cols-3 grid-rows-6 border-x-2 border-on-surface">
+<div class="col-span-3 row-span-6 bg-surface-container-low grid grid-cols-3 grid-rows-6">
+<div class="border border-on-surface/10"></div><div class="bg-tertiary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-tertiary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-tertiary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-tertiary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="bg-tertiary/40 border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+<div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div><div class="border border-on-surface/10"></div>
+</div>
+</div>
+<!-- Bottom Right Home (Blue) -->
+<div class="col-span-6 row-span-6 bg-blue-600/20 neobrutalist-border m-2 p-4 grid grid-cols-2 gap-4">
+<div class="neobrutalist-border bg-blue-600 rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-blue-600 rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-blue-600 rounded-full aspect-square"></div>
+<div class="neobrutalist-border bg-blue-600 rounded-full aspect-square"></div>
+</div>
+</div>
+<!-- Dice Rolling Controls -->
+<div class="flex flex-col items-center gap-4">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-white neobrutalist-border neobrutalist-shadow flex items-center justify-center font-data-lg text-3xl" id="dice-result">6</div>
+<button class="bg-secondary-container text-on-secondary-container font-headline-md px-10 py-4 neobrutalist-border neobrutalist-shadow hover:neobrutalist-shadow-active active:translate-y-1 transition-all" onclick="rollDice()">
+                            ROLL DICE
+                        </button>
+</div>
+<p class="text-on-surface-variant font-label-caps">YOUR TURN: <span class="text-primary font-bold">ENGR_TUNDE</span></p>
+</div>
+</div>
+<!-- Right Side: Players 2 & 4 -->
+<div class="hidden lg:flex lg:col-span-2 flex-col gap-32 pt-12">
+<!-- Player 2: Gold (Business) -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<div class="w-20 h-20 neobrutalist-border border-[3px] border-[#835500] rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A confident young woman player with a gold tier border. She's wearing a yellow jersey, set against a background of campus-inspired geometric motifs. Neo-brutalist high-contrast portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADaEXV0LrmUJ54RjtnIlsYzvVCI8zSTd_8-5vh94rQSNQbNO9EsLqlw072Z4WuHyjcCg9nuQ5HSwY9nL5vjq2wHI8bb-Gpdeb8-ecqIfp1JO3Ekl0RsKrVp9TzPwLcIx2o_RyVJ0nh9Z4_MySdQCcoWxDVhiyBbKDm743kBonAWX1ZLYMoQwAk_lM8pdQVbGFA-ObpeRNGV3qLprVqlFu9qqxmKPtEfOOBq5VK872_F6bSK1ZwcvGyc2JVkVYCaVWbu4TdffzpZoD9"/>
+</div>
+<div class="absolute -bottom-2 -left-2 bg-secondary text-white px-2 py-0.5 neobrutalist-border text-[10px] font-bold">P2</div>
+<div class="absolute -top-2 -right-2 bg-error text-white text-[8px] p-1 rounded-full animate-ping"></div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">Biz_Bolu</p>
+<p class="text-xs text-on-surface-variant font-data-sm">THINKING...</p>
+</div>
+</div>
+<!-- Player 4: Blue (Science) -->
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<div class="w-20 h-20 neobrutalist-border border-[3px] border-blue-600 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar of a male player with a vibrant blue border representing the Science faculty. He has a cool, calculated expression, rendered in sharp lines and flat colors typical of the neo-brutalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtZfGH5R-5y9TKj9ogHJ_RJo8wlNTh0pe6TJO_pU6coqB-IIjoGfyTFu1JnOMo8DsYwJXfKLV_zetsQ03t0TAtUjRD4ZWZqIhy_z-nUAfXb2hs6V4saXQGkiBmv2XRx-pMu0BAp_W4rRlpI39CLJJ-EW8cfSEG8BI9hqw43SvAigeEgJOJVnBSZLKaGNrwVMftYDh1dqvbDpEtQJ441HIOMKDL4VYmFdEeItjDUJXqme2U1fQzvmLJM8D80WBRezqX9tKjdKfv2h_0"/>
+</div>
+<div class="absolute -bottom-2 -left-2 bg-blue-600 text-white px-2 py-0.5 neobrutalist-border text-[10px] font-bold">P4</div>
+</div>
+<div class="text-center">
+<p class="font-bold text-sm">Sci_Nosa</p>
+<p class="text-xs text-on-surface-variant font-data-sm">RANK: #45</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Player View (Visible only on mobile) -->
+<div class="lg:hidden w-full mt-12 grid grid-cols-4 gap-4">
+<div class="flex flex-col items-center border-t-4 border-[#206b47] pt-2">
+<img alt="P1" class="w-10 h-10 rounded-lg neobrutalist-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP_cC6fL0TfHx9jEbxvTkk2BmNwnJ6mIVuXVtdF4CgeZoJ-QTUvlYxQPh6IHz5IqWRf543wWFAkc7BEn5xIHiR9Kiei1T2H1y75cuav-aRa9niAXR5fiFPOAfNWyQ0K2EU5GT7U7UrIjF78VICbJI00WfBLB_BYt7G2B016BS8coTHJEW7U4KVBbsroYgdi8u_V2mzjGA2hLcv5oJGu83lKPtMlh4jjKTZKyuROysfvciZhixOY44Ww421D3z8zSQ305-VID7nvhJ6"/>
+<span class="text-[10px] font-bold mt-1">TUNDE</span>
+</div>
+<div class="flex flex-col items-center border-t-4 border-secondary pt-2">
+<img alt="P2" class="w-10 h-10 rounded-lg neobrutalist-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG1yCzes_JmlXpPdw_XvZ9DlWWjMJ3BTiEaXm9KFXxxJpik1C-f6N-gwTFq4QtVlOHNS7Zf1OXnMBYITj0eEwAMOYnHaPIAzSGmnjP33LoQnxWixrsmrJIU97Tkw4s4zlzj-Tfc23VwaGA-NOWZAYsYzFyob4vHPVnbwemGoNQC7DcSGh1TWSXbUYHdS7AX3Qirz99wyf5B6-WGIeUbHULUIb2trWCPV-Dctg4WyDkoKfeclxVR4RYKB4zUEqXpyt1DK9xyN2KLm0H"/>
+<span class="text-[10px] font-bold mt-1">BOLU</span>
+</div>
+<div class="flex flex-col items-center border-t-4 border-tertiary opacity-50 pt-2">
+<img alt="P3" class="w-10 h-10 rounded-lg neobrutalist-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_72O8fPSytFSFM5E6dQVSDc1jftlB8w7DQvLmwY3HBvMAssfqOoribVjntwspwfJsIEVU6xnOt5uUOyGxEcCacPdB2mnPe2FDBQTqldBZk93ViO6Lx82HvUiFyJy_zbg1Ue-iJM97mZQTdbbO3c3lutjAixrUs-UyAD_pvdYGdjpflf8yJCRUkToL7IWZF5b2dhGjOJ5r0_Cm9W0SZzouCLLJJSOOC7o0slyxIeRITGXJ0TS0QFTy-wCuIxUXa05jcVyT0H7lXkIa"/>
+<span class="text-[10px] font-bold mt-1">CHI</span>
+</div>
+<div class="flex flex-col items-center border-t-4 border-blue-600 pt-2">
+<img alt="P4" class="w-10 h-10 rounded-lg neobrutalist-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8zmicSWh-BQFq49a1TYTfs7vMgcz68GGL9RNDiP43mAn4DpcPe8ghVu48JGeDpQmbJsnPHxiHWO-FtNRzs2lv7qI_6zL_HvyDGZ75Yn51lh8LXXla0S5nlO8eh7kejo2BpPSu0OOYoGZnyxMmFwfsh3-xh4eWYpI59XhM_tXP010Gk4JQWnRikODM5lrvwN_Du57t5hIHoSHhTjzZ2b8RtKxs9RxIvpb16Y1SbF2D2DuEH9OuUCPSJdWAidNva0xDNXunOQfLuJpM"/>
+<span class="text-[10px] font-bold mt-1">NOSA</span>
+</div>
+</div>
+</main>
+<!-- Bottom Trash Talk Ticker & Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<!-- Trash Talk Ticker -->
+<div class="bg-on-surface text-white py-2 px-4 overflow-hidden whitespace-nowrap border-t-2 border-white">
+<div class="flex gap-12 animate-[scroll_20s_linear_infinite] w-max">
+<span class="text-label-caps font-label-caps"><span class="text-secondary">Biz_Bolu:</span> "Omo, Engr_Tunde you're finished!"</span>
+<span class="text-label-caps font-label-caps"><span class="text-blue-500">Sci_Nosa:</span> "Wait for me at the junction..."</span>
+<span class="text-label-caps font-label-caps"><span class="text-primary-fixed">Engr_Tunde:</span> "Calculated risk, boys. Engineering!"</span>
+<span class="text-label-caps font-label-caps"><span class="text-secondary">Biz_Bolu:</span> "Which calculation? You're playing luck!"</span>
+</div>
+</div>
+<!-- Bottom Nav Bar Cluster -->
+<nav class="bg-surface-container dark:bg-inverse-surface border-t-2 border-on-surface dark:border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)] flex justify-around items-center px-4 py-3 pb-safe">
+<!-- Quick Chat Actions -->
+<div class="flex gap-2 items-center w-full max-w-lg">
+<button class="bg-surface-container-high neobrutalist-border px-3 py-2 text-xs font-bold hover:bg-primary-container">"LOL"</button>
+<button class="bg-surface-container-high neobrutalist-border px-3 py-2 text-xs font-bold hover:bg-primary-container">"GG"</button>
+<button class="bg-surface-container-high neobrutalist-border px-3 py-2 text-xs font-bold hover:bg-primary-container">"CHAI!"</button>
+<div class="flex-grow">
+<input class="w-full bg-white neobrutalist-border px-4 py-2 text-sm focus:ring-0 focus:border-primary" placeholder="Trash talk here..." type="text"/>
+</div>
+<button class="bg-primary text-white p-2 neobrutalist-border">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</nav>
+</div>
+<style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+<script>
+        function rollDice() {
+            const diceContainer = document.getElementById('dice-container');
+            const diceResult = document.getElementById('dice-result');
+            const diceIcon = document.getElementById('dice-icon');
+            
+            diceContainer.classList.add('dice-roll');
+            diceResult.innerText = "...";
+            
+            setTimeout(() => {
+                const roll = Math.floor(Math.random() * 6) + 1;
+                diceResult.innerText = roll;
+                diceContainer.classList.remove('dice-roll');
+                
+                // Visual feedback for high roll
+                if(roll === 6) {
+                    diceResult.classList.add('bg-secondary-container');
+                    setTimeout(() => diceResult.classList.remove('bg-secondary-container'), 500);
+                }
+            }, 600);
+        }
+
+        // Simulating live chat updates
+        const ticker = document.querySelector('.animate-\\[scroll_20s_linear_infinite\\]');
+        setInterval(() => {
+            const players = [
+                {name: "Biz_Bolu", color: "text-secondary"},
+                {name: "Sci_Nosa", color: "text-blue-500"},
+                {name: "Engr_Tunde", color: "text-primary-fixed"}
+            ];
+            const phrases = [
+                "Stop shaking!", "I'm coming for you.", "Nigeria factor active!", "Wait first.", "Easy win."
+            ];
+            const p = players[Math.floor(Math.random() * players.length)];
+            const text = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            const span = document.createElement('span');
+            span.className = "text-label-caps font-label-caps";
+            span.innerHTML = `<span class="${p.color}">${p.name}:</span> "${text}"`;
+            ticker.appendChild(span);
+        }, 8000);
+    </script>
+</body></html>

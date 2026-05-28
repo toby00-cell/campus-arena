@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UI Spartans - Team Roster</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-variant": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "surface": "#f7faf5",
+                        "outline": "#707972",
+                        "on-secondary-fixed": "#291800",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#eff2ec",
+                        "primary-fixed": "#a8f3c5",
+                        "surface-container-low": "#f1f4ef",
+                        "on-background": "#191d19",
+                        "on-primary-container": "#89d2a7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#6b4500",
+                        "surface-container-high": "#e6e9e4",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "error": "#ba1a1a",
+                        "tertiary": "#632526",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "secondary": "#835500",
+                        "tertiary-fixed": "#ffdad8",
+                        "secondary-fixed": "#ffddb4",
+                        "primary-container": "#0a5c3a",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-primary-fixed": "#002111",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-surface-variant": "#404942",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#feae2c",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-primary": "#8dd6ab",
+                        "on-surface": "#191d19",
+                        "surface-tint": "#206b47",
+                        "surface-container": "#ecefe9",
+                        "primary": "#004328"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "margin-desktop": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-brutalism-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .neo-brutalism-shadow-hover:active {
+            box-shadow: 0px 0px 0px 0px rgba(25, 29, 25, 1);
+            transform: translate(4px, 4px);
+        }
+        .scoreboard-gradient {
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 67, 40, 0.05) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky bg-surface z-50 border-b-4 border-on-background shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] flex justify-between items-center px-margin-mobile py-base md:px-margin-desktop">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center border-2 border-on-background hover:bg-primary-container hover:text-on-primary-container transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary uppercase tracking-tighter">TEAM ROSTER</h1>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<div class="hidden md:block font-label-caps text-label-caps bg-secondary-container text-on-secondary-container px-base py-xs border-2 border-on-background">VALORANT DIV.</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-md space-y-lg">
+<!-- Team Profile Hero -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-md items-stretch">
+<div class="md:col-span-8 bg-surface border-4 border-on-background p-md neo-brutalism-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-white px-md py-xs font-label-caps text-label-caps border-l-4 border-b-4 border-on-background uppercase">Institutional Pride</div>
+<div class="flex flex-col md:flex-row items-center gap-md">
+<div class="w-32 h-32 md:w-40 md:h-40 border-4 border-on-background p-sm bg-white shrink-0">
+<img class="w-full h-full object-contain" data-alt="A bold, heraldic university crest for the University of Ibadan, featuring a palm tree, an open book, and traditional Nigerian symbols. The style is clean, modern vector art with a heavy black outline, using a palette of deep forest green and vibrant metallic gold on a stark white background to convey institutional prestige and collegiate excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYtVwnQRZLBC9H4KdY5GbUFhyJ6ca739Bz3EWNZhSvveLgmAnpdV7NtvkH1gwozvb3UOsrt_h4xtXICB303-UFtBEvhPi45vAkUQyKSVJaZmaUwVwxmyoTfqaSMQqnoZVKjzZ8nWvBzxNdaorRYFUgb_T9_Jxztg6c6Z-70XgCF2uPBZIGdaaxcZHJ3m1IXajDwYggkVkAZzIk9EI9N3lOyEvOXLmZU2Ie4Xd4qJWQNAvHap1rqQWJi6HDzk0TpNArmqM1GsUwT49Q"/>
+</div>
+<div class="space-y-sm text-center md:text-left">
+<h2 class="font-display-xl text-display-xl uppercase tracking-tighter leading-none">UI SPARTANS</h2>
+<p class="font-body-lg text-body-lg font-bold text-secondary italic">"The First and The Best"</p>
+<div class="flex flex-wrap gap-sm justify-center md:justify-start pt-base">
+<div class="bg-on-background text-surface px-sm py-xs border-2 border-on-background flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">public</span>
+<span class="font-data-sm text-data-sm">NIGERIA</span>
+</div>
+<div class="bg-primary-container text-on-primary-container px-sm py-xs border-2 border-on-background flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">school</span>
+<span class="font-data-sm text-data-sm">IBADAN, OYO</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Module -->
+<div class="md:col-span-4 grid grid-cols-2 gap-md">
+<div class="bg-secondary-container border-4 border-on-background p-sm neo-brutalism-shadow flex flex-col justify-center items-center text-center">
+<span class="font-label-caps text-label-caps uppercase text-on-secondary-container">National Rank</span>
+<span class="font-display-xl text-display-xl text-on-background">#2</span>
+</div>
+<div class="bg-white border-4 border-on-background p-sm neo-brutalism-shadow flex flex-col justify-center items-center text-center">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Total Wins</span>
+<span class="font-display-xl text-display-xl text-primary">15</span>
+</div>
+<div class="col-span-2 bg-primary text-white border-4 border-on-background p-md neo-brutalism-shadow flex justify-between items-center">
+<div>
+<span class="font-label-caps text-label-caps uppercase opacity-80 block">Season Win Rate</span>
+<span class="font-display-xl text-display-xl leading-none">78%</span>
+</div>
+<span class="material-symbols-outlined text-5xl opacity-30">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Main Roster Section -->
+<section class="space-y-md">
+<div class="flex items-end justify-between border-b-4 border-on-background pb-base">
+<h3 class="font-headline-lg text-headline-lg uppercase tracking-tighter">ACTIVE ROSTER</h3>
+<span class="font-label-caps text-label-caps text-secondary font-extrabold">5 PLAYERS • VALORANT SQUAD</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-5 gap-md">
+<!-- Player 1: Captain/Legend -->
+<div class="group relative bg-surface border-4 border-on-background neo-brutalism-shadow hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(25,29,25,1)] transition-all cursor-pointer">
+<div class="absolute -top-3 -right-3 z-10 bg-on-background text-surface px-base py-1 font-label-caps text-label-caps border-2 border-on-background rotate-3">MVP</div>
+<div class="aspect-square bg-surface-container overflow-hidden border-b-4 border-on-background">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A professional portrait of a confident Nigerian esports player with a sharp fade haircut and intense focus, wearing a premium forest green and gold team jersey. The lighting is cinematic, high-contrast, with a subtle rim light in gold against a dark background, reflecting a high-stakes competitive arena atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtsUTBj-AG3J59aKzQZ8zNkfMZV_TcpKSUwM7-S4Yt1AhftkQkxqyltUEqhm0uQGwbhl39U_DHEHYigVuPSac2orRoxBcHlRso9zUiFyuWHaaTcdSMpJwrL08CidOyt4cVMch3olxcY06J31LPmgb3KzxiEnI8AryKwnx-fjDNxw4WMSBRWZzz8fnB0hrEBkmPyh2K2Hf86a5AAVfUm03ea78VRlIg3MzC15iKbLUkP5mhtDFlCUcb8BkU3SymXFVsxCVE5UVXOufk"/>
+</div>
+<div class="p-base space-y-xs bg-white">
+<div class="flex items-center justify-between">
+<span class="font-data-lg text-data-lg uppercase truncate">Tunde_Headshot</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">IGL / Duelist</span>
+</div>
+<div class="pt-base border-t-2 border-surface-variant mt-base flex justify-between">
+<span class="font-data-sm text-data-sm">KD 1.45</span>
+<span class="material-symbols-outlined text-sm text-[#9333EA]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</div>
+<div class="h-2 w-full bg-[#9333EA]"></div> <!-- Legend Tier -->
+</div>
+<!-- Player 2 -->
+<div class="group relative bg-surface border-4 border-on-background neo-brutalism-shadow hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(25,29,25,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container overflow-hidden border-b-4 border-on-background">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="Portrait of a focused female gamer from Nigeria with braided hair, wearing a sleek green esports jersey. High-contrast studio lighting, neutral background with a forest green color cast. The image exudes professional determination and collegiate gaming spirit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlR1VHXmSDCyRonb1ySRGM2ba3_uzLkArvXPhebzHV33Z8alHCbFc65qRnfyJYj3ZMX5V2z5XSdn2HDgisJe3NK04MAw8dfMXjn-B_7d48UfkMCnti4sYF8HltIEYbdsihWaFXDwJw9-RYuwXlEYAkTRUWbkJY4isw7v296PSqbV-JI5e4531mk3Lupog6xDxsOLvb1bLQem-mpiWRt56SHOH3RUVJPS-EPnok2lriP5W5Yoo34bj3MvajXMqrqdFhIiKfPukgq--T"/>
+</div>
+<div class="p-base space-y-xs bg-white">
+<span class="font-data-lg text-data-lg uppercase truncate">Chidi_Ace</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Entry Fragger</span>
+</div>
+<div class="pt-base border-t-2 border-surface-variant mt-base flex justify-between">
+<span class="font-data-sm text-data-sm">KD 1.28</span>
+<span class="material-symbols-outlined text-sm text-[#F5A623]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<div class="h-2 w-full bg-[#F5A623]"></div> <!-- Gold Tier -->
+</div>
+<!-- Player 3 -->
+<div class="group relative bg-surface border-4 border-on-background neo-brutalism-shadow hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(25,29,25,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container overflow-hidden border-b-4 border-on-background">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A male gamer with spectacles, focused expression, wearing the UI Spartans team jersey. The style is a high-contrast digital photograph, utilizing a green and gold color palette, typical of professional sports profile photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAgr1y_ifW8SV_MI8VfTSW7X-4FLloSiWxsO5LxsOzt0AVU0zV4DuLpKOf3Oq7bfhH-YO_sr-f8vyVIzzBM3ECIdUjhKKsqzkKcApQXHD7EeU28TM99RXMdrBUzoE9Pk9mfSIH8TmtllseWMQ0skifHhPLvmgjlY5IC00VPNx326j4NzE6HfTahOVo26ogIyOq7IbavqefRoZklAnQFBrH-cBVdDho1jaquUMm1NeppNED7ER1J7jPLDm6R3BGdz6Hfygc6dRMqWZx"/>
+</div>
+<div class="p-base space-y-xs bg-white">
+<span class="font-data-lg text-data-lg uppercase truncate">Funke_Wall</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Sentinel</span>
+</div>
+<div class="pt-base border-t-2 border-surface-variant mt-base flex justify-between">
+<span class="font-data-sm text-data-sm">KD 1.10</span>
+<span class="material-symbols-outlined text-sm text-[#C0C0C0]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<div class="h-2 w-full bg-[#C0C0C0]"></div> <!-- Silver Tier -->
+</div>
+<!-- Player 4 -->
+<div class="group relative bg-surface border-4 border-on-background neo-brutalism-shadow hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(25,29,25,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container overflow-hidden border-b-4 border-on-background">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A portrait of a male collegiate player with a determined gaze, wearing a forest green and gold team polo shirt. The lighting is dramatic and moody, emphasizing a stadium-ready atmosphere with green neon accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvZJcJavagcwws8HyE_ok2zrwXvRWuZRQidaqIWmLRaZybDOmDFptcEsn45KZ5GcCyYVr-GCwEvh0VMKDu04ZnRyo5aHXLsLKT64IpbYpATSgZrI7aK78asQkULGrci2q-f2w15C9hUYlIguQClFuPpeQQCXYTe52nayshBax1iRJ8B-n2c1f8e3UjOiAsHJ5gMB9_cWAAMzZtc7wqBSGAKhoA-5_mrN7jfVXTmnOIUbda1nk9rUEJmW14xMZLMPvdmRd17A8ZpXvc"/>
+</div>
+<div class="p-base space-y-xs bg-white">
+<span class="font-data-lg text-data-lg uppercase truncate">Wale_The_Wizard</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Controller</span>
+</div>
+<div class="pt-base border-t-2 border-surface-variant mt-base flex justify-between">
+<span class="font-data-sm text-data-sm">KD 0.98</span>
+<span class="material-symbols-outlined text-sm text-[#F5A623]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<div class="h-2 w-full bg-[#F5A623]"></div> <!-- Gold Tier -->
+</div>
+<!-- Player 5 -->
+<div class="group relative bg-surface border-4 border-on-background neo-brutalism-shadow hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[8px_8px_0px_0px_rgba(25,29,25,1)] transition-all cursor-pointer">
+<div class="aspect-square bg-surface-container overflow-hidden border-b-4 border-on-background">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A young Nigerian male esports player looking sideways with a smirk, wearing a high-performance team jersey in university colors. The image is rendered with high-contrast, bold shadows, and a vibrant stadium light glow in gold and green." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw4abyKj_WfDK8TSZCW6VKMJzJvva0PF74i6-2JgxINX-wdRTLldeS4_JLvJzHlAFIGTzR2p01JFIjLQjiCMmJa2bp1N5ct0Aa5Al6n4nvDm5C5QaofuWloq4kKWiZ6Y-yVX7E8tElefEX6_j249fEwwu4qQYRTYjC9fWrIwzizAfq-Su8CAGhIu0aYD87Vz4VLxc_dyhgLqNl1RqzKeya5as0o_DM066tWlHA7SprTwcWBBmPaJV1rcZjN9_kIbjmISrdpLRKnXNJ"/>
+</div>
+<div class="p-base space-y-xs bg-white">
+<span class="font-data-lg text-data-lg uppercase truncate">Yemi_Smoke</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Initiator</span>
+</div>
+<div class="pt-base border-t-2 border-surface-variant mt-base flex justify-between">
+<span class="font-data-sm text-data-sm">KD 1.15</span>
+<span class="material-symbols-outlined text-sm text-[#CD7F32]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="h-2 w-full bg-[#CD7F32]"></div> <!-- Bronze Tier -->
+</div>
+</div>
+</section>
+<!-- Secondary Stats & Insights -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="bg-surface border-4 border-on-background p-md neo-brutalism-shadow">
+<div class="flex items-center gap-sm mb-base">
+<span class="material-symbols-outlined text-primary">map</span>
+<h4 class="font-label-caps text-label-caps uppercase text-on-surface-variant">Most Played Map</h4>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md uppercase">BIND</span>
+<span class="font-data-lg text-data-lg text-primary">12-3 Record</span>
+</div>
+<div class="w-full h-2 bg-surface-container mt-sm">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+</div>
+<div class="bg-surface border-4 border-on-background p-md neo-brutalism-shadow">
+<div class="flex items-center gap-sm mb-base">
+<span class="material-symbols-outlined text-primary">timer</span>
+<h4 class="font-label-caps text-label-caps uppercase text-on-surface-variant">Avg. Match Duration</h4>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md uppercase">38:42</span>
+<span class="font-data-lg text-data-lg text-secondary">+2.5m Over Avg</span>
+</div>
+<div class="w-full h-2 bg-surface-container mt-sm">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+</div>
+<div class="bg-primary text-white border-4 border-on-background p-md neo-brutalism-shadow flex flex-col justify-center">
+<button class="w-full py-base bg-secondary-container text-on-secondary-container font-headline-md text-headline-md uppercase tracking-tighter border-2 border-on-background neo-brutalism-shadow-hover transition-all">
+                    SCHEDULE MATCH
+                </button>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="font-label-caps text-label-caps uppercase">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps uppercase">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps uppercase">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for more complex JS animations
+            });
+        });
+
+        // Live pulse for ranking if needed
+        const pulseAnim = () => {
+            const el = document.querySelector('.live-pulse');
+            if(el) {
+                el.style.opacity = el.style.opacity === '1' ? '0.5' : '1';
+            }
+        };
+        setInterval(pulseAnim, 800);
+    </script>
+</body></html>

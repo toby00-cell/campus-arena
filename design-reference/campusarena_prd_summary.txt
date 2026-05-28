@@ -1,0 +1,31 @@
+CampusArena — Master Product Requirements Document (PRD)
+Multi-Campus Gaming & Leaderboard Platform for Nigerian Universities
+Version: 1.0.0 | Status: Production-Ready Blueprint | Scope: MVP + Expansion Roadmap
+
+## Executive Summary
+CampusArena is a competitive multi-campus gaming platform built specifically for Nigerian university students. It enables players to compete in Chess, online card games, word games, and puzzle challenges — both casually and in structured tournaments — while earning points that feed into real-time leaderboards at the individual, departmental, faculty, university, and national levels.
+
+## Visual Identity & Design System
+- **Colors:** #0A5C3A (Nigerian Green), #F5A623 (Campus Gold), #0D1117 (Dark Mode Base), #FFF8EC (Cream Background)
+- **Typography:** 
+  - Display: Clash Display (Bold, architectural)
+  - Body: Plus Jakarta Sans (Clean, African-tech feel)
+  - Numbers: JetBrains Mono (Stats/ELO)
+- **Aesthetic:** Bold, energetic, Nigerian-pride, stadium scoreboard meets university pride board.
+
+## MVP Screen Inventory
+1. Splash
+2. Onboarding (1-4)
+3. Register / Login
+4. Home / Dashboard
+5. Game Lobby
+6. In-Game (Chess)
+7. Post-Game
+8. Leaderboard (Global/National/My Uni)
+9. University Hub
+10. Tournament List
+11. Tournament Bracket
+12. Profile
+13. Notifications
+14. Settings
+15. Admin Dashboard

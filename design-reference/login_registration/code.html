@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusArena | Enter the Arena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "surface-tint": "#206b47",
+                    "primary": "#004328",
+                    "on-surface": "#191d19",
+                    "on-primary": "#ffffff",
+                    "background": "#f7faf5",
+                    "tertiary-container": "#803b3b",
+                    "surface-bright": "#f7faf5",
+                    "on-secondary-fixed": "#291800",
+                    "tertiary-fixed": "#ffdad8",
+                    "inverse-surface": "#2d312e",
+                    "inverse-on-surface": "#eff2ec",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "primary-fixed": "#a8f3c5",
+                    "surface-container-high": "#e6e9e4",
+                    "outline": "#707972",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "secondary-fixed": "#ffddb4",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#ffb955",
+                    "inverse-primary": "#8dd6ab",
+                    "surface": "#f7faf5",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e0e3de",
+                    "on-surface-variant": "#404942",
+                    "surface-dim": "#d8dbd6",
+                    "surface-container": "#ecefe9",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#835500",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "on-primary-container": "#89d2a7",
+                    "surface-container-low": "#f1f4ef",
+                    "on-background": "#191d19",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed": "#3c070b",
+                    "on-tertiary-container": "#ffaeab",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#0a5c3a",
+                    "on-secondary-container": "#6b4500",
+                    "on-primary-fixed": "#002111",
+                    "surface-variant": "#e0e3de",
+                    "secondary-container": "#feae2c",
+                    "on-primary-fixed-variant": "#005232",
+                    "tertiary": "#632526"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "gutter": "20px"
+            },
+            "fontFamily": {
+                    "data-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .neo-shadow {
+            box-shadow: 6px 6px 0px 0px #191d19;
+        }
+        .neo-shadow-sm {
+            box-shadow: 4px 4px 0px 0px #191d19;
+        }
+        .active-tab {
+            box-shadow: 4px 4px 0px 0px #191d19;
+            transform: translate(-2px, -2px);
+        }
+        input:focus {
+            box-shadow: 4px 4px 0px 0px #004328;
+            outline: none;
+        }
+        .stadium-header {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 95% 100%, 0 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- Auth Layout Wrapper -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile py-lg md:py-xl">
+<div class="w-full max-w-[480px]">
+<!-- Branding / Logo Area -->
+<div class="text-center mb-lg">
+<h1 class="font-display-xl text-display-xl text-primary tracking-tighter uppercase mb-2">
+                    CampusArena
+                </h1>
+<p class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">
+                    Nigerian Collegiate Esports League
+                </p>
+</div>
+<!-- Main Auth Card -->
+<div class="bg-surface-container-lowest border-4 border-on-surface neo-shadow overflow-hidden">
+<!-- Tab Headers -->
+<div class="flex border-b-4 border-on-surface">
+<button class="flex-1 py-md font-label-caps text-label-caps uppercase bg-primary text-on-primary border-r-4 border-on-surface transition-all active:bg-primary-container" id="tab-signin" onclick="switchTab('signin')">
+                        Sign In
+                    </button>
+<button class="flex-1 py-md font-label-caps text-label-caps uppercase bg-surface-container-high text-on-surface-variant transition-all hover:bg-surface-container-highest" id="tab-register" onclick="switchTab('register')">
+                        Create Account
+                    </button>
+</div>
+<div class="p-md md:p-lg">
+<!-- Sign In View -->
+<div class="space-y-md" id="view-signin">
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">University Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">alternate_email</span>
+<input class="w-full pl-12 pr-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="student@unilag.edu.ng" type="email"/>
+</div>
+</div>
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">lock</span>
+<input class="w-full pl-12 pr-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-caps text-label-caps py-4 border-2 border-on-surface neo-shadow-sm active:translate-y-1 active:shadow-none transition-all uppercase">
+                            Enter the Arena
+                        </button>
+<div class="relative flex py-4 items-center">
+<div class="flex-grow border-t-2 border-outline-variant"></div>
+<span class="flex-shrink mx-4 font-label-caps text-label-caps text-outline uppercase">Or</span>
+<div class="flex-grow border-t-2 border-outline-variant"></div>
+</div>
+<button class="w-full bg-white text-on-surface font-label-caps text-label-caps py-4 border-2 border-on-surface flex items-center justify-center gap-3 hover:bg-surface-container-low transition-colors uppercase">
+<img alt="Google Logo" class="w-5 h-5" data-alt="A clean, high-resolution graphic of the Google multi-colored G logo isolated on a transparent background. The logo features its signature bold primary colors—red, yellow, green, and blue—rendered with sharp vectors and clean edges. It conveys a modern, familiar, and professional tech aesthetic suitable for a high-contrast collegiate UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqZeB3wHEVB8GasZmKxl7marrcL9L6fO9yjEbzvpsuidvZtM-5uSbtFMnc87_puv6h84kd-fRSmMuCKg6coWlOoWYLfVoDfowYFrvUuE43zLdvEIGSKBp4anMiOEbJOG3DYQL1f6qYFbVB3a-CLR7lnXvXIe4_Zn2Ycta2BQrz7Hq5hjhjpGxiKq-UlknNwZpUn1wzKwdFcc98eKEx67Y5XqBNPrhHfNcuzaIuk4QtIRd_OM-RSKxgXcPFeHgIPVSODA-crm91a71i"/>
+                            Sign in with Google
+                        </button>
+</div>
+<!-- Register View (Hidden by default) -->
+<div class="hidden space-y-md" id="view-register">
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">Full Name</label>
+<input class="w-full px-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="Chinedu Okafor" type="text"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">University Email (.edu.ng)</label>
+<input class="w-full px-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="name@uniben.edu.ng" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">Password</label>
+<input class="w-full px-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="••••••••" type="password"/>
+</div>
+<div class="space-y-sm">
+<label class="font-label-caps text-label-caps text-on-surface block uppercase">Confirm</label>
+<input class="w-full px-4 py-4 border-2 border-on-surface font-data-sm text-data-sm rounded-none bg-surface" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-caps text-label-caps py-4 border-2 border-on-surface neo-shadow-sm active:translate-y-1 active:shadow-none transition-all uppercase">
+                            Create Soldier Profile
+                        </button>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="mt-md flex flex-col sm:flex-row justify-between items-center gap-sm">
+<a class="font-label-caps text-label-caps text-secondary underline decoration-2 underline-offset-4 hover:text-on-secondary-fixed-variant transition-colors uppercase" href="#">
+                    Forgot Password?
+                </a>
+<a class="font-label-caps text-label-caps text-outline hover:text-on-surface transition-colors uppercase" href="#">
+                    Terms of Service
+                </a>
+</div>
+<!-- Aesthetic Accent: Dynamic Player Count -->
+<div class="mt-xl flex items-center justify-center gap-4 opacity-70">
+<div class="h-[2px] w-12 bg-outline-variant"></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-data-sm text-data-sm uppercase tracking-tighter">1,248 Players Online Now</span>
+</div>
+<div class="h-[2px] w-12 bg-outline-variant"></div>
+</div>
+</div>
+</main>
+<!-- Visual Background Elements -->
+<div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden opacity-5">
+<div class="absolute -top-20 -left-20 w-96 h-96 border-8 border-primary rounded-full"></div>
+<div class="absolute top-1/2 -right-20 w-80 h-80 border-8 border-secondary rotate-45"></div>
+<div class="absolute bottom-10 left-1/4 w-40 h-40 border-4 border-on-surface"></div>
+</div>
+<script>
+        function switchTab(view) {
+            const signinBtn = document.getElementById('tab-signin');
+            const registerBtn = document.getElementById('tab-register');
+            const signinView = document.getElementById('view-signin');
+            const registerView = document.getElementById('view-register');
+
+            if (view === 'signin') {
+                signinBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                signinBtn.classList.add('bg-primary', 'text-on-primary');
+                registerBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                registerBtn.classList.remove('bg-primary', 'text-on-primary');
+                
+                signinView.classList.remove('hidden');
+                registerView.classList.add('hidden');
+            } else {
+                registerBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+                registerBtn.classList.add('bg-primary', 'text-on-primary');
+                signinBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+                signinBtn.classList.remove('bg-primary', 'text-on-primary');
+                
+                registerView.classList.remove('hidden');
+                signinView.classList.add('hidden');
+            }
+        }
+
+        // Ripple Effect on Main Buttons
+        document.querySelectorAll('.neo-shadow-sm').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'translate(2px, 2px)';
+                button.style.boxShadow = '2px 2px 0px 0px #191d19';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'translate(0px, 0px)';
+                button.style.boxShadow = '4px 4px 0px 0px #191d19';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0px, 0px)';
+                button.style.boxShadow = '4px 4px 0px 0px #191d19';
+            });
+        });
+    </script>
+</body></html>

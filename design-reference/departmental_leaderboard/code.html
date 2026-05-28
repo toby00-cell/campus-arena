@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Departmental Leaderboard | CampusArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-sm {
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        /* Custom scrollbar for horizontal chips */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#707972",
+                      "on-tertiary-fixed-variant": "#743232",
+                      "on-surface-variant": "#404942",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#191d19",
+                      "on-primary-fixed-variant": "#005232",
+                      "tertiary-fixed": "#ffdad8",
+                      "surface-container": "#ecefe9",
+                      "surface-container-high": "#e6e9e4",
+                      "tertiary": "#632526",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191d19",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb3b1",
+                      "surface-container-low": "#f1f4ef",
+                      "surface-tint": "#206b47",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#633f00",
+                      "primary-fixed-dim": "#8dd6ab",
+                      "secondary-fixed": "#ffddb4",
+                      "on-tertiary-container": "#ffaeab",
+                      "secondary-container": "#feae2c",
+                      "secondary-fixed-dim": "#ffb955",
+                      "outline-variant": "#bfc9c0",
+                      "primary-fixed": "#a8f3c5",
+                      "on-primary-container": "#89d2a7",
+                      "surface-container-highest": "#e0e3de",
+                      "primary-container": "#0a5c3a",
+                      "on-secondary-fixed": "#291800",
+                      "inverse-primary": "#8dd6ab",
+                      "surface": "#f7faf5",
+                      "surface-variant": "#e0e3de",
+                      "tertiary-container": "#803b3b",
+                      "surface-bright": "#f7faf5",
+                      "on-secondary-container": "#6b4500",
+                      "surface-dim": "#d8dbd6",
+                      "on-tertiary-fixed": "#3c070b",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eff2ec",
+                      "primary": "#004328",
+                      "inverse-surface": "#2d312e",
+                      "background": "#f7faf5",
+                      "secondary": "#835500",
+                      "on-primary-fixed": "#002111"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "xs": "4px",
+                      "margin-desktop": "40px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "margin-mobile": "16px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "data-lg": ["JetBrains Mono"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "data-sm": ["JetBrains Mono"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-primary border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-on-primary text-headline-lg-mobile md:text-headline-lg">sports_esports</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-extrabold text-secondary">CampusArena</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="hidden md:flex gap-md items-center">
+<a class="font-label-caps text-label-caps text-on-primary hover:text-secondary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-on-primary hover:text-secondary-fixed transition-colors" href="#">Games</a>
+<a class="font-label-caps text-label-caps text-secondary-fixed" href="#">Ranking</a>
+<a class="font-label-caps text-label-caps text-on-primary hover:text-secondary-fixed transition-colors" href="#">Events</a>
+</div>
+<div class="w-10 h-10 border-2 border-on-surface bg-secondary-fixed flex items-center justify-center overflow-hidden">
+<img alt="University Crest" class="w-full h-full object-cover" data-alt="A stylized heraldic crest for the University of Lagos, featuring traditional Nigerian academic symbols and local motifs. The design uses a high-contrast palette of deep green and warm gold, rendered in a crisp vector style with bold black outlines typical of a collegiate sports emblem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJOF-ZCFobZVX-g7FNDxhaOuQpvjngG-br6koDgZ8bKBz9Ed43ZVsxmad9874JpcVza4PPzHYcWDoFKOFTHV5XtPXaBe2GjhC-yXYMH3uaUBZZFnNmWoc2FMdDT5C6cJoaBNG9-6eHliRPJV_MkWMNM2i75BgMKIxNoxKBJzgxhyoMgjuh8oz_V6Vb_v7lcVLNgml49M98U7el8He_gqCvZ1st9ePuifCB3qloz4ZWJDJfVEqatATMHDDvD_PyKg5aWgNzbh0K6VPu"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Hero Header -->
+<div class="mb-lg">
+<div class="inline-block bg-secondary border-2 border-on-surface px-4 py-1 mb-base neo-shadow-sm">
+<span class="font-label-caps text-label-caps text-white">UNILAG • SEASON 4</span>
+</div>
+<h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl uppercase italic tracking-tighter text-on-surface">Departmental Battle</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mt-base">The ultimate ranking of academic departments. Based on tournament wins, active player participation, and community engagement scores.</p>
+</div>
+<!-- Faculty Switcher -->
+<div class="flex items-center gap-sm overflow-x-auto hide-scrollbar pb-base mb-lg">
+<button class="flex-shrink-0 bg-primary text-on-primary border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps neo-shadow-sm neo-press">ENGINEERING</button>
+<button class="flex-shrink-0 bg-surface border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">SCIENCES</button>
+<button class="flex-shrink-0 bg-surface border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">ARTS</button>
+<button class="flex-shrink-0 bg-surface border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">LAW</button>
+<button class="flex-shrink-0 bg-surface border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">BUSINESS</button>
+<button class="flex-shrink-0 bg-surface border-2 border-on-surface px-6 py-2 font-label-caps text-label-caps hover:bg-surface-container-high transition-colors">MEDICINE</button>
+</div>
+<!-- The Podium -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl items-end">
+<!-- 2nd Place -->
+<div class="order-2 md:order-1">
+<div class="bg-surface border-4 border-on-surface p-base neo-shadow flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-outline px-4 py-1 border-l-4 border-b-4 border-on-surface font-data-lg text-white">#2</div>
+<div class="w-20 h-20 border-4 border-on-surface bg-surface-container-high rotate-3 my-md">
+<img alt="EE Dept" class="w-full h-full object-cover" data-alt="A minimalist tech-themed logo for the Electrical Engineering department, featuring lightning bolt symbols and circuit patterns. The style is bold and neobrutalist with heavy black lines and a bright silver and white color scheme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEtvEpmmBkq-EkBZKI8SDrE8T6pbWsA7TDhFfO5DylK_8kFhbFCmZc2OwRQDfqHgbBAFXKi0_8R-zq6apUgjfLeqJRsmngquqYHjCcvp9tr86ad6fKXBQd9ZfhyMpRcqOzZDdYC-vcMGeWK8V70jjYgqX-cWcLx7ApLHEdpPlP-JnTI7pJTSEL4naSqQIAC6ioY-jg9TS6TeuYZrM8l5KfNzrky_V5WBn0Sk9ClFyjbztyveQSS2u3SxPRQkV_H8vh-M9BxPglw9ES"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase leading-none">ELECTRICAL ENG.</h3>
+<div class="mt-md bg-on-surface text-surface w-full py-2">
+<span class="font-data-lg text-data-lg">12,450 PTS</span>
+</div>
+</div>
+</div>
+<!-- 1st Place -->
+<div class="order-1 md:order-2 h-full">
+<div class="bg-secondary-container border-4 border-on-surface p-base neo-shadow flex flex-col items-center text-center relative overflow-hidden scale-105 z-10">
+<div class="absolute top-0 right-0 bg-secondary px-6 py-2 border-l-4 border-b-4 border-on-surface font-data-lg text-white">#1</div>
+<div class="w-24 h-24 border-4 border-on-surface bg-secondary rotate-[-3deg] my-md ring-4 ring-on-secondary-container">
+<img alt="CS Dept" class="w-full h-full object-cover" data-alt="A modern computer science logo featuring a glowing neon pixel-art aesthetic. It shows a simplified terminal cursor and binary code patterns. The design uses the brand's signature gold and deep green tones with extreme high-contrast lighting and sharp edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4zBWwsVl2Eq85AVLmArJy4clBXZ8pNYSG6W6mMtOj93JtGEvcU_FM7pERHL6dz5pDgcOQzFdu3lBtKoAxPpta6oEbg2uPFjKv69ZsdXdRnxhUYTMUVYA3ZU_UlbUc2UzznAQu4_h3vOlESQ3ToLBFboqzvaaE-ouKcUB2KoCkcUxfZ0zWVxdRTKFgYDjO63jHuQZQk-vBOAyAFPv8PQ1904hM-fF3MO-Ig0gid-8H5Q3573kG5uZ0gT9K-n5iJ2Gplz34sltL00lg"/>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-secondary-container uppercase leading-none font-extrabold">COMPUTER SCIENCE</h3>
+<div class="mt-md bg-on-surface text-secondary-container w-full py-4 border-2 border-on-surface">
+<span class="font-data-lg text-display-xl block leading-none">15,820</span>
+<span class="font-label-caps text-label-caps">SEASON POINTS</span>
+</div>
+</div>
+</div>
+<!-- 3rd Place -->
+<div class="order-3">
+<div class="bg-surface border-4 border-on-surface p-base neo-shadow flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-tertiary-container px-4 py-1 border-l-4 border-b-4 border-on-surface font-data-lg text-white">#3</div>
+<div class="w-20 h-20 border-4 border-on-surface bg-surface-container-high rotate-[-2deg] my-md">
+<img alt="SE Dept" class="w-full h-full object-cover" data-alt="A structural engineering department badge with blueprint grid lines and geometric crane shapes. The graphic is bold and industrial, using a palette of steel grey and corporate green with heavy neobrutalist borders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSQufvhbGC2BhO9fUxPkRyWLthfqBpQ3RL_zq0tmk9z6hJk6Iidae7vV-NQ90729iFSsxxbrpqR2JeY3x3pMyK2A41NfPe7P1UXrpSFrmj-zjPK_Ieo0Tkz9_EwTORLnsrpJ3MqAk_z0RpPSYdAIHD0PWEccKC3c-cvi4b6eUaMKxz66eKb_-kEvMVtiJVACyjU7lpNLZh9maGoo04cR3pHmPQLvs-H9V8IbBTPMbuiLmX0C4fZM6KgmEkRgQ_9rbIbUg_RLCWvQFh"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase leading-none">SYSTEMS ENG.</h3>
+<div class="mt-md bg-on-surface text-surface w-full py-2">
+<span class="font-data-lg text-data-lg">10,105 PTS</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ranking List Table-Style -->
+<div class="space-y-sm">
+<div class="flex items-center px-md py-base font-label-caps text-label-caps text-on-surface-variant uppercase border-b-2 border-on-surface mb-base">
+<div class="w-16">Rank</div>
+<div class="flex-grow">Department</div>
+<div class="w-32 text-center hidden md:block">Active Players</div>
+<div class="w-40 text-center hidden md:block">Top Scorer</div>
+<div class="w-24 text-right">Points</div>
+</div>
+<!-- List Item 1 (Rank 4) -->
+<div class="bg-surface border-2 border-on-surface p-md flex items-center hover:bg-surface-container-low transition-colors group">
+<div class="w-16 flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-on-surface">4</span>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">arrow_drop_up</span>
+</div>
+<div class="flex-grow">
+<div class="font-headline-md text-on-surface uppercase">Mechanical Engineering</div>
+<div class="md:hidden text-on-surface-variant font-label-caps text-label-caps">Top: @Odogwu_Mech • 142 Players</div>
+</div>
+<div class="w-32 text-center hidden md:block font-data-sm text-on-surface-variant">142 Players</div>
+<div class="w-40 text-center hidden md:block">
+<div class="bg-secondary-fixed px-2 py-1 border-2 border-on-surface font-label-caps text-[10px] inline-block">@ODOGWU_MECH</div>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-primary">8,420</div>
+</div>
+<!-- List Item 2 (Rank 5) -->
+<div class="bg-surface-container-lowest border-2 border-on-surface p-md flex items-center hover:bg-surface-container-low transition-colors group">
+<div class="w-16 flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-on-surface">5</span>
+<span class="material-symbols-outlined text-error text-[20px]" style="font-variation-settings: 'FILL' 1;">arrow_drop_down</span>
+</div>
+<div class="flex-grow">
+<div class="font-headline-md text-on-surface uppercase">Civil Engineering</div>
+<div class="md:hidden text-on-surface-variant font-label-caps text-label-caps">Top: @BridgeMaster • 98 Players</div>
+</div>
+<div class="w-32 text-center hidden md:block font-data-sm text-on-surface-variant">98 Players</div>
+<div class="w-40 text-center hidden md:block">
+<div class="bg-secondary-fixed px-2 py-1 border-2 border-on-surface font-label-caps text-[10px] inline-block">@BRIDGEMASTER</div>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-primary">7,150</div>
+</div>
+<!-- List Item 3 (Rank 6) -->
+<div class="bg-surface border-2 border-on-surface p-md flex items-center hover:bg-surface-container-low transition-colors group">
+<div class="w-16 flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-on-surface">6</span>
+<span class="material-symbols-outlined text-outline text-[20px]" style="font-variation-settings: 'FILL' 1;">remove</span>
+</div>
+<div class="flex-grow">
+<div class="font-headline-md text-on-surface uppercase">Chemical Engineering</div>
+<div class="md:hidden text-on-surface-variant font-label-caps text-label-caps">Top: @BenzeneRing • 76 Players</div>
+</div>
+<div class="w-32 text-center hidden md:block font-data-sm text-on-surface-variant">76 Players</div>
+<div class="w-40 text-center hidden md:block">
+<div class="bg-secondary-fixed px-2 py-1 border-2 border-on-surface font-label-caps text-[10px] inline-block">@BENZENERING</div>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-primary">6,990</div>
+</div>
+<!-- More rows button -->
+<button class="w-full py-md border-2 border-dashed border-on-surface-variant text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container uppercase tracking-widest transition-colors">
+                Load Remaining Departments
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 bg-surface dark:bg-surface-dim border-t-4 border-on-surface z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary text-on-secondary rounded-full px-6 py-1 border-2 border-on-surface transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple logic for tab switching simulation
+        document.querySelectorAll('.flex-shrink-0').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.flex-shrink-0').forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'neo-shadow-sm');
+                    b.classList.add('bg-surface');
+                });
+                this.classList.remove('bg-surface');
+                this.classList.add('bg-primary', 'text-on-primary', 'neo-shadow-sm');
+            });
+        });
+    </script>
+</body></html>

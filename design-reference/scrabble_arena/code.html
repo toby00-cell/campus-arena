@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutal-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .neobrutal-shadow-primary {
+            box-shadow: 4px 4px 0px 0px rgba(0, 67, 40, 1);
+        }
+        .neobrutal-shadow-secondary {
+            box-shadow: 4px 4px 0px 0px rgba(131, 85, 0, 1);
+        }
+        .tile-active:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .scrabble-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            gap: 2px;
+        }
+        @media (max-width: 768px) {
+            .scrabble-grid {
+                gap: 1px;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ecefe9",
+                        "on-primary-container": "#89d2a7",
+                        "on-surface": "#191d19",
+                        "on-primary-fixed": "#002111",
+                        "on-error": "#ffffff",
+                        "background": "#f7faf5",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-bright": "#f7faf5",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-container-low": "#f1f4ef",
+                        "on-primary-fixed-variant": "#005232",
+                        "on-secondary-fixed": "#291800",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8dd6ab",
+                        "secondary-fixed": "#ffddb4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191d19",
+                        "error-container": "#ffdad6",
+                        "secondary": "#835500",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-tint": "#206b47",
+                        "secondary-container": "#feae2c",
+                        "on-surface-variant": "#404942",
+                        "tertiary": "#632526",
+                        "surface-container-highest": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "on-secondary-container": "#6b4500",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "surface": "#f7faf5",
+                        "primary": "#004328",
+                        "surface-container-high": "#e6e9e4",
+                        "primary-container": "#0a5c3a",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-fixed": "#a8f3c5",
+                        "outline": "#707972",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "md": "24px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Shell (Fixed) -->
+<header class="bg-surface border-b-2 border-on-surface flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 fixed top-0">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-md font-black text-primary">CampusArena</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center mr-8">
+<span class="text-primary font-bold">Arenas</span>
+<span class="text-on-surface-variant">Squads</span>
+<span class="text-on-surface-variant">Leagues</span>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-secondary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional player profile avatar with a thick, golden radiant rank border. The individual is a young Nigerian student wearing modern gaming gear, captured in a studio lighting setup with a deep green backdrop that reflects the CampusArena brand colors. High-contrast, sharp focus, professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCUR8Ow6mpSUSrPv6H8x5PktopF43K7MNqvNjYbgA9Av9PSUJVC2OpFk-FF7lZtZ9Ot4TlqN2RYibo3GJ4Rg0lAma9K6IVNihrYU8Ow-c_8JzKPflmS43YEYQ1QopV_UCw2xbPg5YppPQ4U9Dvvy1MaoqHOjerobUrkSe3E0rBRrG8BrJtBRwQdFKTmYC0BpfV8bVzXlHilY3seSM8IeBSQTet2pgntRF3bZQHPvLpZXHy_ksk-Yf0A7-Gx3pe3kEW2cf7BHD1lEXv"/>
+</div>
+</div>
+</header>
+<!-- Main Game Canvas -->
+<main class="pt-20 pb-32 px-margin-mobile md:px-margin-desktop min-h-screen flex flex-col items-center">
+<!-- Tactical Scoreboard -->
+<section class="w-full max-w-4xl mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Player 1 Status -->
+<div class="bg-primary text-on-primary p-4 border-2 border-on-surface neobrutal-shadow flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps opacity-80">PLAYER ONE (YOU)</p>
+<p class="font-data-lg text-data-lg">TOLU_ESPORTS</p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container p-2 border-2 border-on-surface font-data-lg text-data-lg">
+                    142
+                </div>
+</div>
+<!-- Match Status / Multiplier -->
+<div class="bg-surface-container-high border-2 border-on-surface p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-error text-on-error px-2 py-0.5 text-[10px] font-bold animate-pulse">LIVE</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">WORD WEIGHT</p>
+<p class="font-display-xl text-display-xl text-primary mt-[-4px]">2.5x</p>
+</div>
+<!-- Player 2 Status -->
+<div class="bg-surface-bright border-2 border-on-surface p-4 flex items-center justify-between neobrutal-shadow">
+<div class="bg-surface-variant p-2 border-2 border-on-surface font-data-lg text-data-lg">
+                    128
+                </div>
+<div class="text-right">
+<p class="font-label-caps text-label-caps text-on-surface-variant">PLAYER TWO</p>
+<p class="font-data-lg text-data-lg">CHID_SCRAB</p>
+</div>
+</div>
+</section>
+<!-- The Arena Board (15x15) -->
+<section class="bg-on-surface p-1 md:p-2 border-4 border-on-surface shadow-[8px_8px_0_0_rgba(0,0,0,0.2)] max-w-full overflow-auto">
+<div class="scrabble-grid w-[340px] h-[340px] md:w-[600px] md:h-[600px] bg-outline-variant">
+<!-- Board Generation Logic (Pseudo-static for demo) -->
+<!-- We'll fill with a mix of bonus tiles and regular ones -->
+<script>
+                    const gridContainer = document.querySelector('.scrabble-grid');
+                    const bonuses = {
+                        'TW': 'bg-secondary-container text-on-secondary-container', // Triple Word
+                        'DW': 'bg-primary-fixed text-on-primary-fixed', // Double Word
+                        'TL': 'bg-tertiary-container text-on-tertiary-container', // Triple Letter
+                        'DL': 'bg-surface-variant text-on-surface-variant' // Double Letter
+                    };
+                    
+                    // Specific positions for "Campus Gold" Triple Word tiles
+                    const twPositions = [0, 7, 14, 105, 119, 210, 217, 224];
+                    const placedTiles = {
+                        112: { letter: 'C', value: 3 },
+                        113: { letter: 'A', value: 1 },
+                        114: { letter: 'M', value: 3 },
+                        115: { letter: 'P', value: 3 },
+                        116: { letter: 'U', value: 1 },
+                        117: { letter: 'S', value: 1 }
+                    };
+
+                    for (let i = 0; i < 225; i++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'w-full h-full flex items-center justify-center text-[8px] md:text-[10px] font-bold uppercase transition-colors';
+                        
+                        if (placedTiles[i]) {
+                            cell.className += ' bg-[#E6D5B8] border border-on-surface text-on-surface flex-col relative';
+                            cell.innerHTML = `
+                                <span class="text-body-md font-black">${placedTiles[i].letter}</span>
+                                <span class="absolute bottom-0.5 right-0.5 text-[6px] md:text-[8px] font-data-sm">${placedTiles[i].value}</span>
+                            `;
+                        } else if (twPositions.includes(i)) {
+                            cell.className += ' ' + bonuses['TW'] + ' border border-on-surface/20';
+                            cell.innerText = 'TW';
+                        } else if (i === 112) { // Center
+                            cell.className += ' bg-primary text-on-primary';
+                            cell.innerHTML = '<span class="material-symbols-outlined text-sm">star</span>';
+                        } else {
+                            cell.className += ' bg-surface';
+                        }
+                        
+                        gridContainer.appendChild(cell);
+                    }
+                </script>
+</div>
+</section>
+<!-- Player Actions & Tile Tray -->
+<section class="fixed bottom-0 left-0 w-full bg-surface border-t-2 border-on-surface p-4 z-40">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-6">
+<!-- Action Buttons -->
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-6 py-3 bg-error text-on-error border-2 border-on-surface neobrutal-shadow font-bold flex items-center justify-center gap-2 hover:translate-y-[-2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="material-symbols-outlined">cached</span>
+                        EXCHANGE
+                    </button>
+<button class="flex-1 md:flex-none px-6 py-3 bg-secondary-container text-on-secondary-container border-2 border-on-surface neobrutal-shadow font-bold flex items-center justify-center gap-2 hover:translate-y-[-2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="material-symbols-outlined">send</span>
+                        SUBMIT
+                    </button>
+</div>
+<!-- Tile Tray -->
+<div class="flex gap-2 items-center justify-center w-full bg-surface-container-low p-3 border-2 border-on-surface-variant/30 rounded-xl">
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<!-- Tiles -->
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab active:cursor-grabbing hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">A</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">1</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">R</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">1</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">E</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">1</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">N</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">1</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">A</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">1</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-[#E6D5B8] border-2 border-on-surface neobrutal-shadow flex-shrink-0 flex flex-col items-center justify-center relative cursor-grab hover:translate-y-[-4px] transition-transform">
+<span class="text-headline-md font-black">G</span>
+<span class="absolute bottom-1 right-1 text-[8px] font-data-sm">2</span>
+</div>
+<div class="w-10 h-12 md:w-12 md:h-14 bg-on-surface-variant/20 border-2 border-on-surface border-dashed flex-shrink-0 flex items-center justify-center relative opacity-50">
+<span class="material-symbols-outlined text-on-surface">help</span>
+</div>
+</div>
+</div>
+<!-- Game Meta -->
+<div class="hidden lg:flex flex-col items-end gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant font-data-sm">
+<span class="material-symbols-outlined text-base">hourglass_empty</span>
+<span>TURN: 0:42</span>
+</div>
+<div class="text-label-caps font-label-caps text-secondary font-black">STREAK: 3 WORDS</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Side Chat/Feed (Desktop Only) -->
+<aside class="hidden xl:block fixed right-10 top-24 w-64 bg-surface border-2 border-on-surface neobrutal-shadow p-4 max-h-[530px] overflow-y-auto">
+<h3 class="font-label-caps text-label-caps mb-4 border-b border-on-surface pb-2">STADIUM FEED</h3>
+<div class="space-y-4">
+<div class="flex gap-2">
+<span class="font-black text-primary text-xs">INFO:</span>
+<p class="text-[12px]">TOLU_ESPORTS played 'CAMPUS' for 28 pts.</p>
+</div>
+<div class="flex gap-2">
+<span class="font-black text-secondary text-xs">CHID:</span>
+<p class="text-[12px]">Nice move! See if you can handle this...</p>
+</div>
+<div class="flex gap-2">
+<span class="font-black text-error text-xs">SYS:</span>
+<p class="text-[12px]">TRIPLE WORD tiles are now ACTIVE.</p>
+</div>
+</div>
+</aside>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Prevent overflow on mobile for the board
+        const board = document.querySelector('.scrabble-grid');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        board.parentElement.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - board.parentElement.offsetLeft;
+            scrollLeft = board.parentElement.scrollLeft;
+        });
+        board.parentElement.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        board.parentElement.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+        board.parentElement.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - board.parentElement.offsetLeft;
+            const walk = (x - startX) * 2;
+            board.parentElement.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+</body></html>

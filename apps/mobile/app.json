@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "CampusArena",
+    "slug": "campusarena",
+    "version": "0.1.0",
+    "scheme": "campusarena",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "plugins": ["expo-router"],
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.campusarena.app" },
+    "android": { "package": "com.campusarena.app" }
+  }
+}

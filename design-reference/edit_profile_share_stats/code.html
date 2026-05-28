@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e3de",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "background": "#f7faf5",
+                    "surface-dim": "#d8dbd6",
+                    "on-primary-fixed-variant": "#005232",
+                    "on-primary-container": "#89d2a7",
+                    "secondary-fixed-dim": "#ffb955",
+                    "secondary-container": "#feae2c",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#404942",
+                    "tertiary": "#632526",
+                    "surface-container-low": "#f1f4ef",
+                    "on-secondary-fixed": "#291800",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e0e3de",
+                    "on-primary-fixed": "#002111",
+                    "on-background": "#191d19",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "surface-bright": "#f7faf5",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "outline": "#707972",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "inverse-on-surface": "#eff2ec",
+                    "primary-fixed": "#a8f3c5",
+                    "on-tertiary-container": "#ffaeab",
+                    "surface-tint": "#206b47",
+                    "primary": "#004328",
+                    "tertiary-container": "#803b3b",
+                    "inverse-primary": "#8dd6ab",
+                    "tertiary-fixed": "#ffdad8",
+                    "on-secondary-container": "#6b4500",
+                    "surface-container-high": "#e6e9e4",
+                    "surface-container": "#ecefe9",
+                    "surface": "#f7faf5",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0a5c3a",
+                    "on-surface": "#191d19",
+                    "secondary": "#835500",
+                    "secondary-fixed": "#ffddb4",
+                    "on-tertiary-fixed": "#3c070b",
+                    "inverse-surface": "#2d312e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "gutter": "20px",
+                    "base": "8px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "data-sm": ["JetBrains Mono"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-border { border: 3px solid #191d19; }
+        .neo-shadow { shadow-[4px_4px_0px_0px_rgba(25,29,25,1)]; }
+        .tab-active { @apply bg-secondary-container text-on-secondary-container neo-border; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-background border-b-4 border-on-background z-50 shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary font-headline-md">sports_esports</span>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary uppercase tracking-tighter">CampusArena</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all p-2 rounded-full">notifications</button>
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop mt-md">
+<!-- Tabs Header -->
+<div class="flex gap-base mb-md overflow-x-auto pb-2">
+<button class="tab-active flex items-center gap-xs px-md py-sm font-label-caps text-label-caps uppercase whitespace-nowrap transition-all active:translate-x-[2px] active:translate-y-[2px]" id="btn-edit" onclick="switchTab('edit')">
+<span class="material-symbols-outlined">edit</span> EDIT PROFILE
+            </button>
+<button class="bg-surface neo-border flex items-center gap-xs px-md py-sm font-label-caps text-label-caps uppercase whitespace-nowrap transition-all hover:bg-surface-container-high active:translate-x-[2px] active:translate-y-[2px]" id="btn-share" onclick="switchTab('share')">
+<span class="material-symbols-outlined">share</span> SHARE STATS
+            </button>
+</div>
+<!-- Content Canvas -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md" id="content-edit">
+<!-- Avatar Sidebar -->
+<div class="md:col-span-4 flex flex-col gap-md">
+<div class="bg-surface neo-border p-md flex flex-col items-center gap-md relative">
+<div class="w-48 h-48 neo-border overflow-hidden relative group cursor-pointer" style="border-color: #9333EA;">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A stylized portrait of a confident young Nigerian gamer with sharp features and modern streetwear, set against a vibrant purple and green digital background. The image has a clean, high-contrast illustration style typical of premium esports branding, featuring hard outlines and energetic lighting that emphasizes the competitive atmosphere of the CampusArena brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_zALj-7OdV58CPtklQfSGyG-hWC8l-VvXzrr-bgvqPiPDDQx3GO1ExmKhtXWPhVz1B6-vGvvQ4tes_q1ST5lBVsI9q2M4jV8TylK5Aan1AKXJVNq8sIQc5u6zLEc1eNOZiyI_E2p9pH6oTECsrisILIHtRXeINeH8juYQGljHhYU3t0v5iu62ZgH8K27NTf66NlYfnCH_4vosKmqil3ru0p5eI7igGmcn97rZKL9Jg64VjhRq9Rk8rXlvtQzolNEevP0BOOcHoRO9"/>
+<div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="text-center">
+<span class="bg-primary text-on-primary px-sm py-xs font-label-caps text-label-caps uppercase neo-border mb-xs inline-block">LEGEND TIER</span>
+<h2 class="font-headline-md text-headline-md">OluwaFemi_Gamer</h2>
+</div>
+<button class="w-full py-base neo-border bg-primary text-on-primary font-label-caps text-label-caps uppercase hover:shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] transition-all active:translate-x-[2px] active:translate-y-[2px]">Upload New Avatar</button>
+</div>
+<div class="bg-secondary-container neo-border p-md flex flex-col gap-sm">
+<h3 class="font-label-caps text-label-caps uppercase text-on-secondary-container">Reputation Score</h3>
+<div class="flex items-center gap-base">
+<span class="font-data-lg text-data-lg text-on-secondary-container">98.5</span>
+<div class="flex-1 h-4 bg-on-secondary-container/20 neo-border overflow-hidden">
+<div class="h-full bg-on-secondary-container" style="width: 98.5%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Section -->
+<div class="md:col-span-8">
+<div class="bg-surface neo-border p-md flex flex-col gap-md">
+<h2 class="font-headline-md text-headline-md border-b-4 border-on-background pb-sm">ACCOUNT SETTINGS</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps uppercase">Gamer Tag</label>
+<input class="neo-border p-sm font-data-sm focus:border-primary outline-none transition-all" type="text" value="OluwaFemi_Gamer"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps uppercase">University</label>
+<select class="neo-border p-sm font-body-md focus:border-primary outline-none transition-all appearance-none bg-surface">
+<option>University of Lagos (UNILAG)</option>
+<option>Ahmadu Bello University (ABU)</option>
+<option>University of Ibadan (UI)</option>
+<option>Obafemi Awolowo University (OAU)</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps uppercase">Bio</label>
+<textarea class="neo-border p-sm font-body-md focus:border-primary outline-none transition-all resize-none" rows="4">Competitive Valorant and FIFA player. Representing the UNILAG Marines. Top 50 National Ranking. Let's get that W!</textarea>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps uppercase">Preferred Game Region</label>
+<div class="flex flex-wrap gap-sm">
+<button class="neo-border px-md py-xs font-label-caps text-label-caps bg-secondary-container text-on-secondary-container">LAGOS (WEST)</button>
+<button class="neo-border px-md py-xs font-label-caps text-label-caps hover:bg-surface-container-high transition-all">ABUJA (NORTH)</button>
+<button class="neo-border px-md py-xs font-label-caps text-label-caps hover:bg-surface-container-high transition-all">PH (SOUTH)</button>
+</div>
+</div>
+<div class="flex justify-end pt-md">
+<button class="px-xl py-base bg-primary text-on-primary font-label-caps text-label-caps uppercase neo-border shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all">Save Profile</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Share Stats Section -->
+<div class="hidden flex flex-col items-center gap-lg py-md" id="content-share">
+<!-- Shareable Graphic Card -->
+<div class="w-full max-w-md bg-on-background p-base neo-border shadow-[8px_8px_0px_0px_rgba(32,107,71,1)]" id="stats-card">
+<div class="bg-surface p-md flex flex-col gap-md relative overflow-hidden">
+<!-- Texture Overlay -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#191d19 1px, transparent 1px); background-size: 10px 10px;"></div>
+<div class="flex justify-between items-start z-10">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary leading-none uppercase italic">CampusArena</h4>
+<p class="font-label-caps text-label-caps uppercase text-outline">Season 04 Performance</p>
+</div>
+<div class="w-16 h-16 neo-border overflow-hidden">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrWo3j5ZCdobOSDbRCwDvWT4IqLp3n5rj18plRfsbJbY8KAVHbcDUwmbNGefQXsNAlsEcuIhPUmvOPXa_R7JKiq8UD25tq8yzG6zPUQkpkKFywVi1v8zKlHqzOwuOrpwkHlETAoCkoD6sD7e1rh6R45wBPc22Ofd5kTraAWJwM1Na3KHhnbzydzMrO157NQDjl7fyCHCL4E7QXe9vqdtrNc5Tn2fvlDwD6lgJxI8hMjT_kkqCx4An6zsmWvWV7u8ucOYrNPmPujTxu"/>
+</div>
+</div>
+<div class="flex flex-col gap-sm z-10">
+<h3 class="font-display-xl text-display-xl leading-none">FEMI_G</h3>
+<p class="font-body-lg text-body-lg text-secondary font-bold -mt-2">UNILAG MARINES</p>
+</div>
+<div class="grid grid-cols-3 gap-base z-10">
+<div class="bg-on-background text-surface p-sm neo-border flex flex-col items-center">
+<span class="font-label-caps text-[10px] uppercase opacity-70">National</span>
+<span class="font-data-lg text-data-lg">#42</span>
+</div>
+<div class="bg-primary text-on-primary p-sm neo-border flex flex-col items-center">
+<span class="font-label-caps text-[10px] uppercase opacity-70">Uni Rank</span>
+<span class="font-data-lg text-data-lg">#03</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container p-sm neo-border flex flex-col items-center">
+<span class="font-label-caps text-[10px] uppercase opacity-70">Win Rate</span>
+<span class="font-data-lg text-data-lg">74%</span>
+</div>
+</div>
+<div class="mt-base flex justify-between items-center z-10">
+<div class="flex gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-data-sm text-data-sm uppercase">Legend Tier</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-md w-full max-w-md">
+<h3 class="font-headline-md text-headline-md text-center">DOMINATE THE FEED</h3>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-base p-md neo-border bg-white hover:bg-surface-container transition-all active:scale-95">
+<img alt="Twitter" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRkXU9eRuTENOaLrGUPfH0uAiStUQjfjTrjNQL1A4nvvw8stXWeWPnakegw70j-bwY-37JVQEkPvI2ZQJLBGtRIchXTc7GOoVSCoLwkSyESEJmkvbjPXyzUQBAOMF3bOtIL9QpnA4Tgf7HMMPk7TPH04wXWzTSdvDAgB846Y0ePR7yBD6G0sUUet4m2Em8KaKnli8PsHa90Ft6PKm-U_77p1JLRhkIy90EbK6GGgJ93DW6oNXNzj5ihutI7NcKdZxyX2u1iISjMDGq"/>
+<span class="font-label-caps text-label-caps">TWITTER</span>
+</button>
+<button class="flex items-center justify-center gap-base p-md neo-border bg-white hover:bg-surface-container transition-all active:scale-95">
+<img alt="Instagram" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPd0T1fz2sKmhh5UEtcXGpzbxPCY_0o-pNhGAIutP8Yt9bl7yZ6hxzopGWlUpDzxso4BeXBdw8JHdrsPyU9wx4z7UkTwE5-qIIemSrD4e8Cey_zxaxp29K9xofYQnWBVF_f_XDNxLl60Q3f07AaP4BF3l8usYjzgAB35JTH8h_gugBnZE2vsDQDt8mlOQP9OfFObxCajQubjX0-tEFcJMInmFWrjr3zyl2f7HTj-6wNbFNT1LMCK1zmdYCm3nDQoguIor8_aHZikr-"/>
+<span class="font-label-caps text-label-caps">INSTAGRAM</span>
+</button>
+</div>
+<button class="w-full py-md bg-secondary-container text-on-secondary-container neo-border shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] font-headline-md text-headline-md uppercase italic hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] transition-all">
+                    Download Graphic
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-background py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 hover:bg-surface-container-high transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const editContent = document.getElementById('content-edit');
+            const shareContent = document.getElementById('content-share');
+            const btnEdit = document.getElementById('btn-edit');
+            const btnShare = document.getElementById('btn-share');
+
+            if (tab === 'edit') {
+                editContent.classList.remove('hidden');
+                shareContent.classList.add('hidden');
+                btnEdit.classList.add('tab-active');
+                btnEdit.classList.remove('bg-surface');
+                btnShare.classList.remove('tab-active');
+                btnShare.classList.add('bg-surface');
+            } else {
+                editContent.classList.add('hidden');
+                shareContent.classList.remove('hidden');
+                btnShare.classList.add('tab-active');
+                btnShare.classList.remove('bg-surface');
+                btnEdit.classList.remove('tab-active');
+                btnEdit.classList.add('bg-surface');
+            }
+        }
+    </script>
+</body></html>

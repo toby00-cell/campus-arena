@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CAMPUSARENA | Live Match View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#632526",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#a8f3c5",
+                    "on-primary-fixed": "#002111",
+                    "on-tertiary-container": "#ffaeab",
+                    "surface-bright": "#f7faf5",
+                    "on-tertiary-fixed": "#3c070b",
+                    "tertiary-container": "#803b3b",
+                    "surface-container": "#ecefe9",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#404942",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdad8",
+                    "surface-tint": "#206b47",
+                    "outline-variant": "#bfc9c0",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "inverse-on-surface": "#eff2ec",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#feae2c",
+                    "on-secondary-fixed": "#291800",
+                    "secondary-fixed": "#ffddb4",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "background": "#f7faf5",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3de",
+                    "surface": "#f7faf5",
+                    "secondary-fixed-dim": "#ffb955",
+                    "primary-container": "#0a5c3a",
+                    "surface-container-low": "#f1f4ef",
+                    "surface-variant": "#e0e3de",
+                    "on-surface": "#191d19",
+                    "on-primary-container": "#89d2a7",
+                    "inverse-primary": "#8dd6ab",
+                    "on-primary-fixed-variant": "#005232",
+                    "surface-dim": "#d8dbd6",
+                    "secondary": "#835500",
+                    "primary": "#004328",
+                    "outline": "#707972",
+                    "surface-container-high": "#e6e9e4",
+                    "on-background": "#191d19",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "inverse-surface": "#2d312e",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#6b4500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "md": "24px",
+                    "base": "8px",
+                    "gutter": "20px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "data-sm": ["JetBrains Mono"],
+                    "display-xl": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .live-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+      }
+      .hard-shadow {
+        box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+      }
+      .active-press:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-surface text-surface-bright selection:bg-secondary selection:text-on-secondary overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 w-full bg-on-surface-variant text-primary-fixed-dim border-b-4 border-surface-container-highest shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-headline-md">sports_esports</span>
+<h1 class="font-display-xl text-headline-md tracking-tighter text-primary-fixed-dim">CAMPUSARENA</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-caps text-label-caps text-primary-fixed-dim hover:translate-x-[2px] hover:translate-y-[2px] transition-all" href="#">HOME</a>
+<a class="font-label-caps text-label-caps text-surface-variant hover:text-primary-fixed-dim transition-all" href="#">GAMES</a>
+<a class="font-label-caps text-label-caps text-surface-variant hover:text-primary-fixed-dim transition-all" href="#">RANKING</a>
+</div>
+<button class="material-symbols-outlined p-2 hover:translate-x-[2px] hover:translate-y-[2px] active:scale-95 transition-all">notifications</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto min-h-screen pb-32">
+<!-- Live Stream Section -->
+<section class="w-full bg-on-surface pt-4 md:pt-8 px-margin-mobile md:px-margin-desktop">
+<div class="relative w-full aspect-video md:aspect-[21/9] bg-surface-container-highest border-4 border-on-surface shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+<img alt="Live Esports Match" class="w-full h-full object-cover grayscale-[20%] contrast-125" data-alt="A high-intensity professional esports tournament stage seen from the player's perspective, featuring a row of glowing high-end gaming monitors displaying a fast-paced battle arena game. The environment is dark and atmospheric, filled with moody cinematic lighting in deep forest greens and sharp gold accents. Laser-like neon light streaks cut through the air, creating a high-energy, stadium-like competition mood. The overall aesthetic is gritty, high-contrast, and neo-brutalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT80oCadyhYjWhxGfcAdJ6zKqlzyFONX6-srh4wj5JUK1UXrVtldcjlIXCOEyR11q8trLcatu1OJMD12MSpJAWlABHVIHp8pA79rQyFFk4frhVHvJ9kRUq5IOE-pLo_P8HjxwhnQK5rixEHKRGlY5mrwVwJK4f4uOuTXFKdjXcTCr6zagfgciBXbLyqRwIVGCoYPMCMtNd-6PzCpVBLqos7VMdOQdfanNrsHvtaIt7vtSghd4TWgIgG5iE9hJ8Uq1oulXS7a33Knt4"/>
+<!-- Live Overlay Controls -->
+<div class="absolute inset-0 flex flex-col justify-between p-6 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3 bg-error text-on-error px-4 py-2 border-2 border-on-surface font-label-caps text-label-caps live-pulse shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<span class="w-2 h-2 rounded-full bg-on-error animate-ping"></span>
+                            LIVE
+                        </div>
+<div class="flex items-center gap-2 bg-on-surface/90 text-surface-bright px-3 py-1.5 border-2 border-surface-container-highest rounded-full">
+<span class="material-symbols-outlined text-sm">visibility</span>
+<span class="font-data-sm text-data-sm">12.4K WATCHING</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-display-xl hover:scale-110 transition-transform">play_arrow</button>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-surface-bright">VALORANT: NIGERIAN VARSITY OPEN</span>
+<span class="font-body-md text-body-md text-secondary-fixed">Grand Finals • Match 3 of 5</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined hover:text-primary-fixed-dim">settings</button>
+<button class="material-symbols-outlined hover:text-primary-fixed-dim">fullscreen</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 px-margin-mobile md:px-margin-desktop mt-12">
+<!-- Left Column: Scoreboard & Details -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Scoreboard Module -->
+<div class="bg-surface-container-highest border-4 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<!-- Team A -->
+<div class="flex flex-col items-center md:items-end gap-2 text-center md:text-right">
+<div class="w-20 h-20 bg-primary border-4 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-bright text-4xl">shield</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">UI SPARTANS</h3>
+<span class="font-label-caps text-label-caps text-primary px-2 bg-primary-fixed border-2 border-on-surface">IBADAN</span>
+</div>
+<!-- Score Divider -->
+<div class="flex flex-col items-center">
+<div class="font-data-lg text-[64px] leading-none text-on-surface tracking-tighter flex items-center gap-6">
+<span>13</span>
+<span class="text-outline-variant text-4xl">VS</span>
+<span>11</span>
+</div>
+<div class="mt-4 font-label-caps text-label-caps text-on-surface-variant bg-surface-variant px-4 py-1 border-2 border-on-surface">ROUND 24 / MAP 1</div>
+</div>
+<!-- Team B -->
+<div class="flex flex-col items-center md:items-start gap-2 text-center md:text-left">
+<div class="w-20 h-20 bg-secondary border-4 border-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-bright text-4xl">anchor</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">UNILAG MARINES</h3>
+<span class="font-label-caps text-label-caps text-on-secondary-container bg-secondary-container border-2 border-on-surface">AKOKA</span>
+</div>
+</div>
+<!-- Match Stats Table -->
+<div class="mt-8 border-t-4 border-on-surface pt-6 overflow-x-auto">
+<table class="w-full text-left font-data-sm text-data-sm text-on-surface-variant">
+<thead class="border-b-2 border-outline-variant">
+<tr>
+<th class="pb-3 px-2">PLAYER</th>
+<th class="pb-3 px-2 text-center">K/D/A</th>
+<th class="pb-3 px-2 text-center">ADR</th>
+<th class="pb-3 px-2 text-right">ULT %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/30 hover:bg-surface-bright transition-colors">
+<td class="py-3 px-2 font-bold text-primary">Tunde_Headshot</td>
+<td class="py-3 px-2 text-center font-data-lg text-data-lg text-on-surface">24 / 12 / 8</td>
+<td class="py-3 px-2 text-center">165.2</td>
+<td class="py-3 px-2 text-right text-secondary font-bold">READY</td>
+</tr>
+<tr class="border-b border-outline-variant/30 bg-surface-container-low hover:bg-surface-bright transition-colors">
+<td class="py-3 px-2 font-bold text-on-surface">Sade_Sniper</td>
+<td class="py-3 px-2 text-center font-data-lg text-data-lg text-on-surface">19 / 14 / 3</td>
+<td class="py-3 px-2 text-center">142.8</td>
+<td class="py-3 px-2 text-right text-on-surface-variant">82%</td>
+</tr>
+<tr class="border-b border-outline-variant/30 hover:bg-surface-bright transition-colors">
+<td class="py-3 px-2 font-bold text-on-surface">Lagos_King</td>
+<td class="py-3 px-2 text-center font-data-lg text-data-lg text-on-surface">17 / 18 / 12</td>
+<td class="py-3 px-2 text-center">122.5</td>
+<td class="py-3 px-2 text-right text-on-surface-variant">45%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Match Details & Sponsor -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-primary p-6 border-4 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between">
+<div>
+<h4 class="font-label-caps text-label-caps text-primary-fixed">TOURNAMENT PRIZE</h4>
+<p class="font-headline-lg text-headline-lg text-surface-bright">₦1,500,000</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-primary-fixed opacity-50">payments</span>
+</div>
+<div class="bg-secondary p-6 border-4 border-on-surface shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between">
+<div>
+<h4 class="font-label-caps text-label-caps text-on-secondary-fixed">MAP ROTATION</h4>
+<p class="font-headline-lg text-headline-lg text-on-secondary-fixed-variant">BIND / ASCENT</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-secondary-fixed opacity-50">map</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Chat -->
+<div class="lg:col-span-4 h-[700px] flex flex-col bg-on-surface-variant border-4 border-surface-container-highest shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+<div class="p-4 border-b-4 border-surface-container-highest bg-on-surface flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<h2 class="font-label-caps text-label-caps">LIVE ARENA CHAT</h2>
+</div>
+<div class="w-3 h-3 rounded-full bg-error animate-pulse"></div>
+</div>
+<!-- Chat Feed -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth" id="chat-feed">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-[10px] text-primary-fixed-dim bg-primary/20 px-1">MOD</span>
+<span class="font-data-sm text-data-sm text-secondary-fixed">CampusArenaBot:</span>
+</div>
+<p class="font-body-md text-body-md text-surface-bright">Welcome to the Grand Finals! Keep it civil and cheer for your campus!</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-data-sm text-data-sm text-surface-variant">Ade_Vibes:</span>
+<p class="font-body-md text-body-md text-surface-bright">UI Spartans taking this one home for sure! Oya na! 🦁</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-data-sm text-data-sm text-surface-variant">NaijaGamer:</span>
+<p class="font-body-md text-body-md text-surface-bright">The sniper shots from Sade are absolutely mental!</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-data-sm text-data-sm text-surface-variant">Unilag_Finest:</span>
+<p class="font-body-md text-body-md text-surface-bright">Marine boys don't give up. Watch the comeback! ⚓🔥</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-data-sm text-data-sm text-surface-variant">GamerQueen_24:</span>
+<p class="font-body-md text-body-md text-surface-bright">Match is so close! GG to both teams!</p>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 bg-on-surface border-t-4 border-surface-container-highest">
+<form class="relative group" id="chat-form">
+<input class="w-full bg-on-surface-variant border-2 border-surface-container-highest text-surface-bright font-body-md text-body-md px-4 py-3 focus:outline-none focus:border-primary-fixed transition-colors pr-16 placeholder:text-surface-variant" placeholder="Send a message..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary-fixed text-on-primary-fixed border-2 border-on-surface p-1.5 active:translate-y-0.5 transition-all" type="submit">
+<span class="material-symbols-outlined">send</span>
+</button>
+</form>
+<div class="mt-3 flex justify-between items-center px-1">
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-surface-variant hover:text-secondary-fixed cursor-pointer">mood</span>
+<span class="material-symbols-outlined text-surface-variant hover:text-secondary-fixed cursor-pointer">card_giftcard</span>
+</div>
+<span class="font-label-caps text-[10px] text-surface-variant">160 CHARACTERS MAX</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-on-surface border-t-4 border-surface-container-highest flex justify-around items-center px-4 pb-4 pt-2 z-50 shadow-[0px_-4px_0px_0px_rgba(0,0,0,1)]">
+<button class="flex flex-col items-center justify-center text-surface-variant opacity-70 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary text-on-secondary border-2 border-on-surface rounded-xl py-1 px-3 scale-110 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">videogame_asset</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant opacity-70 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant opacity-70 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</button>
+<button class="flex flex-col items-center justify-center text-surface-variant opacity-70 active:translate-y-1 transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Chat Interaction
+        const chatForm = document.getElementById('chat-form');
+        const chatFeed = document.getElementById('chat-feed');
+        const chatInput = chatForm.querySelector('input');
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (message) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex flex-col gap-1 opacity-0 translate-y-2 transition-all duration-300';
+                messageDiv.innerHTML = `
+                    <span class="font-data-sm text-data-sm text-primary-fixed-dim">You:</span>
+                    <p class="font-body-md text-body-md text-surface-bright">${message}</p>
+                `;
+                chatFeed.appendChild(messageDiv);
+                
+                // Trigger animation
+                setTimeout(() => {
+                    messageDiv.classList.remove('opacity-0', 'translate-y-2');
+                }, 10);
+
+                chatInput.value = '';
+                chatFeed.scrollTop = chatFeed.scrollHeight;
+            }
+        });
+
+        // Simulating incoming messages
+        const randomMessages = [
+            { user: "Omo_Lagos", msg: "This round is intense!" },
+            { user: "Tech_Sis_Gamer", msg: "UI tactics are on another level." },
+            { user: "Campus_Don", msg: "UNILAG MARINES NEVER DIE!" }
+        ];
+
+        setInterval(() => {
+            const rand = randomMessages[Math.floor(Math.random() * randomMessages.length)];
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'flex flex-col gap-1 opacity-0 translate-y-2 transition-all duration-300';
+            messageDiv.innerHTML = `
+                <span class="font-data-sm text-data-sm text-surface-variant">${rand.user}:</span>
+                <p class="font-body-md text-body-md text-surface-bright">${rand.msg}</p>
+            `;
+            chatFeed.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.classList.remove('opacity-0', 'translate-y-2');
+            }, 10);
+
+            // Limit messages to keep DOM light
+            if (chatFeed.children.length > 20) {
+                chatFeed.removeChild(chatFeed.firstChild);
+            }
+            chatFeed.scrollTop = chatFeed.scrollHeight;
+        }, 8000);
+    </script>
+</body></html>

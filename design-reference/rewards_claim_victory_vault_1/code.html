@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE VICTORY VAULT - CampusArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#707972",
+                      "on-tertiary-fixed-variant": "#743232",
+                      "on-surface-variant": "#404942",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#191d19",
+                      "on-primary-fixed-variant": "#005232",
+                      "tertiary-fixed": "#ffdad8",
+                      "surface-container": "#ecefe9",
+                      "surface-container-high": "#e6e9e4",
+                      "tertiary": "#632526",
+                      "on-error-container": "#93000a",
+                      "on-background": "#191d19",
+                      "on-secondary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ffb3b1",
+                      "surface-container-low": "#f1f4ef",
+                      "surface-tint": "#206b47",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#633f00",
+                      "primary-fixed-dim": "#8dd6ab",
+                      "secondary-fixed": "#ffddb4",
+                      "on-tertiary-container": "#ffaeab",
+                      "secondary-container": "#feae2c",
+                      "secondary-fixed-dim": "#ffb955",
+                      "outline-variant": "#bfc9c0",
+                      "primary-fixed": "#a8f3c5",
+                      "on-primary-container": "#89d2a7",
+                      "surface-container-highest": "#e0e3de",
+                      "primary-container": "#0a5c3a",
+                      "on-secondary-fixed": "#291800",
+                      "inverse-primary": "#8dd6ab",
+                      "surface": "#f7faf5",
+                      "surface-variant": "#e0e3de",
+                      "tertiary-container": "#803b3b",
+                      "surface-bright": "#f7faf5",
+                      "on-secondary-container": "#6b4500",
+                      "surface-dim": "#d8dbd6",
+                      "on-tertiary-fixed": "#3c070b",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#eff2ec",
+                      "primary": "#004328",
+                      "inverse-surface": "#2d312e",
+                      "background": "#f7faf5",
+                      "secondary": "#835500",
+                      "on-primary-fixed": "#002111"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "20px",
+                      "xs": "4px",
+                      "margin-desktop": "40px",
+                      "md": "24px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "margin-mobile": "16px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "data-lg": ["JetBrains Mono"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "data-sm": ["JetBrains Mono"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-brutal-shadow {
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-brutal-shadow-gold {
+            box-shadow: 6px 6px 0px 0px #835500;
+        }
+        .active-neo-press:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        /* Custom dark theme override for specific vault aesthetic */
+        .vault-dark-bg { background-color: #0D1117; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="vault-dark-bg min-h-screen text-on-surface selection:bg-secondary selection:text-on-secondary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container border-b-4 border-on-surface dark:border-outline shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-primary dark:text-on-primary-container">sports_esports</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-extrabold text-secondary dark:text-secondary-fixed">CampusArena</span>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-2 hover:bg-primary-container dark:hover:bg-primary transition-all active:translate-x-[2px] active:translate-y-[2px]">notifications</button>
+<div class="w-10 h-10 rounded-full border-2 border-on-surface bg-surface-container overflow-hidden">
+<img alt="Profile Avatar" data-alt="A stylized portrait of a collegiate esports champion with a serious expression, wearing a team jersey. The character is illuminated by soft glowing green and gold lights from a gaming monitor in the background. The art style is crisp and modern with high-contrast neo-brutalism elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzTNl1QalFmd1ZVan2OQFlaD6jyIodUjlGSBn2tlD6yporBh4_OT_i2TCL5riaWvmPTFhd4Ig1ZltOnR6n1m9P0H-kkY2SJ6whaPpqIqv_xAUpRXTWvMSJhPu46Jcs_bVKyYEtsRrrHjjqxBhSFi6-8GEmFofAbMyMBxnZp2NuzCPr2tXOUlVYiQZIHCnYdUSusMP3sURNqawBbMn6S3RYkIplAu5Yj-x8Lc5WMdBI3kcR6S6wpIMCsrpOpGs4_l91jjIVqOQSUMI6"/>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-lg">
+<h1 class="font-display-xl text-display-xl text-secondary mb-base tracking-tighter uppercase italic">THE VICTORY VAULT</h1>
+<p class="font-body-lg text-body-lg text-outline-variant max-w-2xl">Redeem your hard-earned Arena Points for exclusive gear, digital glory, and campus perks. You've fought for it, now claim it.</p>
+</header>
+<!-- User Balance: High Impact Gold Card -->
+<section class="mb-xl">
+<div class="bg-secondary-container border-4 border-on-surface p-base neo-brutal-shadow flex flex-col md:flex-row items-center justify-between gap-md relative overflow-hidden">
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-secondary-fixed uppercase">Current Balance</span>
+<div class="flex items-center gap-base">
+<span class="font-data-lg text-[48px] leading-none text-on-secondary-fixed">12,450</span>
+<span class="font-headline-md text-headline-md text-on-secondary-fixed opacity-70">AP</span>
+</div>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<button class="flex-1 md:flex-none bg-primary text-on-primary border-2 border-on-surface font-label-caps text-label-caps px-lg py-sm neo-brutal-shadow-gold active-neo-press">EARN MORE</button>
+<button class="flex-1 md:flex-none bg-surface-container-lowest text-on-surface border-2 border-on-surface font-label-caps text-label-caps px-lg py-sm neo-brutal-shadow active-neo-press">HISTORY</button>
+</div>
+</div>
+</section>
+<!-- Reward Categories -->
+<div class="space-y-xl">
+<!-- Category: Merchandise -->
+<section>
+<div class="flex items-center justify-between border-b-4 border-primary mb-md pb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">apparel</span>
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-surface-bright uppercase">Campus Merchandise</h2>
+</div>
+<a class="font-label-caps text-label-caps text-primary underline underline-offset-4" href="#">VIEW ALL</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Item 1 -->
+<div class="bg-surface-container-low border-2 border-on-surface p-sm flex flex-col h-full group">
+<div class="relative h-64 bg-surface-container-highest border-2 border-on-surface mb-sm overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A premium heavy-cotton black hoodie featuring a bold, minimalist gold-stitched CampusArena logo on the chest. The hoodie is professionally shot against a dark concrete background with dramatic side lighting highlighting the texture of the fabric. The overall mood is high-end streetwear with a competitive edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_EKNzKVwZaEVmB9QXukX04GXHdRN_CpHVahr03_llJf4NO3j5XebrLec6SUq26BDeg8yUPbn_ggy1Qf1HWuQU-l099kbhwwUIFEDQcsd6uyWIvMfllsJZf6KkXvuf0DfEqpNej8SaQwwfg2ydXEvMC1ZfNeJ7XeN7GWGa-E-G7OGzFNPfpMCM6Vb1Pr-KfFQlPkGYL_i_fZQDg8yX1jZSOMf7rYwcO6VLDvn7a050Z52anN6Vgv6Xt1FpAvv4lQfC2U4hyCYpS5om"/>
+<div class="absolute top-2 left-2 bg-error text-on-error font-label-caps text-[10px] px-2 py-1 border border-on-surface">LIMITED EDITION</div>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Elite Arena Hoodie</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Premium 400GSM cotton. Season 4 Winners' edition.</p>
+</div>
+<div class="flex items-center justify-between pt-md border-t-2 border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-primary">8,500</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">AP</span>
+</div>
+<button class="bg-secondary text-on-secondary border-2 border-on-surface px-md py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press">CLAIM</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low border-2 border-on-surface p-sm flex flex-col h-full opacity-60 grayscale group relative">
+<div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+<span class="bg-on-surface text-surface font-display-xl text-headline-md px-md py-xs rotate-[-12deg] border-2 border-secondary">SOLD OUT</span>
+</div>
+<div class="relative h-64 bg-surface-container-highest border-2 border-on-surface mb-sm overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sleek black structured snapback cap with a 3D embroidered gold crest on the front. The cap is presented on a minimalist wooden stand within a glass display case. The lighting is focused and warm, creating a premium trophy-like appearance for this limited edition campus accessory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADRVwm4TnJ-l-7sTHX5f3xZ08vo3SStc-VV2h9bKwrkkBRLZTICAhLOPfuhBaJ15gtAueYU35zNGkxVY0ldyiMTCUj0Up74X3LB88Bvf5JIqanFxfVyZjdnIXf6wmwUk1lwRCETLVu3-M6JgPEWY47WMmvjV-DxH13AvRTfp9UsJ23xNf7yuTFPrlihwGHkI3HmxDm04kXr7meB0ufutEZWvqtu1-hpdRYizVM1MOvrNwED8FEIp_OFJXdg_do_m4eM_V16tgpaagI"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Founders Cap</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">The original snapback. Only 50 units ever made.</p>
+</div>
+<div class="flex items-center justify-between pt-md border-t-2 border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-primary">3,000</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">AP</span>
+</div>
+<button class="bg-outline text-surface border-2 border-on-surface px-md py-xs font-label-caps text-label-caps cursor-not-allowed" disabled="">OUT OF STOCK</button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low border-2 border-on-surface p-sm flex flex-col h-full group">
+<div class="relative h-64 bg-surface-container-highest border-2 border-on-surface mb-sm overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A high-performance polyester esports jersey with vibrant geometric patterns in deep green and gold. The jersey has a sleek collar and features sponsor logos in a clean, professional layout. It is displayed on a high-tech robotic mannequin in a dimly lit studio with neon green accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCGdXcOGrgQJSxtvCPKAEpEEy96TvAyhn_8OPwPOXoffCvJV33L3OdWYcxbywNhEAn8zZDI9dfPeQSN2MQTjUKRXyNUJVLFdrcH7X7IAy_3RBZmhTvksirrSmLSmET8mjXMKU836-0Djny07voEJ8Xo4dqxvaLSUQ9ZmzJiExjQXEq4QvTb4lqtPr2XtRLG95Kb5o07s7u48mnegoK3-B0X4_p520B8bDjQOVb9FH59G0A4TwkTmY3Zs6M4SbwGhlQUkwWILmPntOG"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Pro Team Jersey</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Breathable tech fabric. Customizable with player ID.</p>
+</div>
+<div class="flex items-center justify-between pt-md border-t-2 border-outline-variant">
+<div class="flex items-center gap-xs">
+<span class="font-data-lg text-data-lg text-primary">12,000</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">AP</span>
+</div>
+<button class="bg-secondary text-on-secondary border-2 border-on-surface px-md py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press">CLAIM</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Digital Assets -->
+<section>
+<div class="flex items-center justify-between border-b-4 border-secondary mb-md pb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">token</span>
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-surface-bright uppercase">Digital Assets</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Digital Item 1 -->
+<div class="bg-surface-container-high border-2 border-on-surface p-sm flex flex-col items-center text-center group">
+<div class="w-24 h-24 rounded-full border-4 border-secondary mb-sm overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-secondary to-transparent opacity-20 animate-pulse"></div>
+<img alt="Border Preview" data-alt="A glowing golden profile border effect that pulses with digital particles and electrical arcs. The border is designed as a circular frame around a generic avatar placeholder, set against a dark, tech-themed interface background. The visual style is premium, reminiscent of rare rank rewards in competitive games." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABtbc7sPubdbQcAgxh8QrrpR9u1J-SjPqb5vqk2Mi3TM4NJImyblXL0bxI1vUJaf197EJoraBxPbJDyYMk5hWcz9l6qOpY5CF9-5HARfiHXAUmY0j2WvuPDUG9w9-xgs6kHbGgLKptuBzLGWc8g9kvO79qHmzVrG3x2ub3obCNBptywW5yhMLEIYsffyCjK2Q1tW6_QvHNLXJahmeei9qVQNInLh8MGWN_FqOXBzeXFuG6_D4jDxPIr8Qbxbo3KeF83C_6L5Wae1MO"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Legend Aura</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-md italic">Animated Profile Border</p>
+<button class="w-full bg-secondary text-on-secondary border-2 border-on-surface py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press flex items-center justify-center gap-xs">
+<span class="font-data-sm text-data-sm">5,000</span>
+<span>AP</span>
+</button>
+</div>
+<!-- Digital Item 2 -->
+<div class="bg-surface-container-high border-2 border-on-surface p-sm flex flex-col items-center text-center group">
+<div class="w-24 h-24 flex items-center justify-center mb-sm bg-primary border-4 border-on-surface rounded-lg">
+<span class="material-symbols-outlined text-[48px] text-on-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Vanguard Badge</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-md italic">Exclusive Profile Badge</p>
+<button class="w-full bg-secondary text-on-secondary border-2 border-on-surface py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press flex items-center justify-center gap-xs">
+<span class="font-data-sm text-data-sm">1,200</span>
+<span>AP</span>
+</button>
+</div>
+<!-- Digital Item 3 -->
+<div class="bg-surface-container-high border-2 border-on-surface p-sm flex flex-col items-center text-center group">
+<div class="w-24 h-24 flex items-center justify-center mb-sm bg-on-tertiary-fixed-variant border-4 border-on-surface rounded-lg">
+<span class="material-symbols-outlined text-[48px] text-on-tertiary" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Crimson Theme</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-md italic">App Color Palette</p>
+<button class="w-full bg-secondary text-on-secondary border-2 border-on-surface py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press flex items-center justify-center gap-xs">
+<span class="font-data-sm text-data-sm">2,500</span>
+<span>AP</span>
+</button>
+</div>
+<!-- Digital Item 4 -->
+<div class="bg-surface-container-high border-2 border-on-surface p-sm flex flex-col items-center text-center group">
+<div class="w-24 h-24 flex items-center justify-center mb-sm bg-outline border-4 border-on-surface rounded-lg">
+<span class="material-symbols-outlined text-[48px] text-surface" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Victory Anthem</h3>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-md italic">Lobby Music Track</p>
+<button class="w-full bg-secondary text-on-secondary border-2 border-on-surface py-xs font-label-caps text-label-caps neo-brutal-shadow active-neo-press flex items-center justify-center gap-xs">
+<span class="font-data-sm text-data-sm">4,000</span>
+<span>AP</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Category: Campus Perks -->
+<section>
+<div class="flex items-center justify-between border-b-4 border-on-tertiary-container mb-md pb-xs">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary-container">school</span>
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-surface-bright uppercase">Campus Perks</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Perk 1 -->
+<div class="bg-surface-container-lowest border-2 border-on-surface p-md flex items-center gap-md neo-brutal-shadow group">
+<div class="h-20 w-20 flex-shrink-0 bg-primary-container flex items-center justify-center border-2 border-on-surface">
+<span class="material-symbols-outlined text-[40px] text-on-primary-container">restaurant</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Meal Voucher (₦2,000)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Valid at any campus cafeteria.</p>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<div class="font-data-lg text-data-lg text-primary">2,000 AP</div>
+<button class="bg-primary text-on-primary border-2 border-on-surface px-md py-xs font-label-caps text-label-caps active-neo-press">REDEEM</button>
+</div>
+</div>
+<!-- Perk 2 -->
+<div class="bg-surface-container-lowest border-2 border-on-surface p-md flex items-center gap-md neo-brutal-shadow group">
+<div class="h-20 w-20 flex-shrink-0 bg-tertiary-container flex items-center justify-center border-2 border-on-surface">
+<span class="material-symbols-outlined text-[40px] text-on-tertiary">wifi</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">10GB Data Bundle</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">MTN/Airtel campus high-speed data.</p>
+</div>
+<div class="flex flex-col items-end gap-xs">
+<div class="font-data-lg text-data-lg text-primary">1,500 AP</div>
+<button class="bg-primary text-on-primary border-2 border-on-surface px-md py-xs font-label-caps text-label-caps active-neo-press">REDEEM</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 bg-surface dark:bg-surface-dim border-t-4 border-on-surface dark:border-outline z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<!-- ACTIVE: Profile -->
+<a class="flex flex-col items-center justify-center bg-secondary dark:bg-secondary-container text-on-secondary dark:text-on-secondary-container rounded-full px-4 py-1 border-2 border-on-surface transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for claiming
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText === 'CLAIM' || btn.innerText === 'REDEEM') {
+                btn.addEventListener('click', function() {
+                    const originalText = this.innerText;
+                    this.innerText = 'PROCESSING...';
+                    this.classList.add('animate-pulse');
+                    setTimeout(() => {
+                        this.innerText = 'CLAIMED!';
+                        this.classList.remove('animate-pulse');
+                        this.classList.replace('bg-secondary', 'bg-primary');
+                        this.classList.replace('text-on-secondary', 'text-on-primary');
+                    }, 1500);
+                });
+            }
+        });
+    </script>
+</body></html>

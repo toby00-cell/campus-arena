@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tournament Details | CAMPUSARENA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#632526",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#a8f3c5",
+                        "on-primary-fixed": "#002111",
+                        "on-tertiary-container": "#ffaeab",
+                        "surface-bright": "#f7faf5",
+                        "on-tertiary-fixed": "#3c070b",
+                        "tertiary-container": "#803b3b",
+                        "surface-container": "#ecefe9",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404942",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdad8",
+                        "surface-tint": "#206b47",
+                        "outline-variant": "#bfc9c0",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "inverse-on-surface": "#eff2ec",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#feae2c",
+                        "on-secondary-fixed": "#291800",
+                        "secondary-fixed": "#ffddb4",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "background": "#f7faf5",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e0e3de",
+                        "surface": "#f7faf5",
+                        "secondary-fixed-dim": "#ffb955",
+                        "primary-container": "#0a5c3a",
+                        "surface-container-low": "#f1f4ef",
+                        "surface-variant": "#e0e3de",
+                        "on-surface": "#191d19",
+                        "on-primary-container": "#89d2a7",
+                        "inverse-primary": "#8dd6ab",
+                        "on-primary-fixed-variant": "#005232",
+                        "surface-dim": "#d8dbd6",
+                        "secondary": "#835500",
+                        "primary": "#004328",
+                        "outline": "#707972",
+                        "surface-container-high": "#e6e9e4",
+                        "on-background": "#191d19",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "inverse-surface": "#2d312e",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#6b4500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "24px",
+                        "base": "8px",
+                        "gutter": "20px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "display-xl": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-active {
+            box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #ecefe9;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #004328;
+            border: 2px solid #191d19;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background custom-scroll overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full bg-surface z-50 border-b-4 border-on-surface shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 border-2 border-on-surface hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:scale-95 bg-surface-container neo-shadow">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-display-xl text-headline-md tracking-tighter text-primary">CAMPUSARENA</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-primary hover:translate-x-[2px] hover:translate-y-[2px] transition-all" data-icon="notifications">notifications</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-base space-y-md mb-xl">
+<!-- Hero Section -->
+<section class="relative w-full aspect-[21/9] md:aspect-[3/1] border-4 border-on-surface bg-on-surface overflow-hidden neo-shadow mt-4">
+<img alt="FIFA 24 Action" class="w-full h-full object-cover opacity-60" data-alt="A cinematic, high-contrast action shot from a competitive football video game, capturing a player striking a ball under dramatic stadium lighting. The color palette is dominated by deep forest greens and sharp whites, echoing the primary brand colors. The atmosphere is intense and professional, reflecting the high stakes of a major collegiate esports tournament in Nigeria. Dark shadows and bright highlights emphasize the athletic tension." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvCrC8HdtjUiRdECTYKL9X1lLGmFxPq3puk2wyV7XZ2tZIN7OV3xQwzeebu2Ti6f067bmWP0DgXJ50wH2w7vIDHHh1JjP5keY2nroK6SZ-4RFh9W1PbL0agwbAXYutYlv8qHY9qK7n-DGpPEh6AO5kI4QeFdKeF8_d4yBfxP1LwukZlV4iprR9TiOkw-KZWtrR2Lqe9WUR9AFwHJ06uhEvAO3bNt-7bFwoj1-vg4H889CyWHMPJSQCD6OKgBLw1Ihes6UKgZA6Br6e"/>
+<div class="absolute inset-0 flex flex-col justify-end p-margin-mobile md:p-8 bg-gradient-to-t from-on-surface to-transparent">
+<div class="space-y-2">
+<span class="inline-block bg-secondary-container text-on-secondary-container font-label-caps text-label-caps px-3 py-1 border-2 border-on-surface uppercase italic">Live Now</span>
+<h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl text-surface uppercase leading-tight">LAGOS VARSITY BATTLE: FIFA 24</h2>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="bg-secondary text-on-secondary font-label-caps text-label-caps px-6 py-3 border-2 border-on-surface neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="play_circle" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                            WATCH LIVE
+                        </button>
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 border-2 border-on-surface neo-shadow hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="stadium">stadium</span>
+                            REGISTER NOW
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Overview & Schedule -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Overview Section -->
+<div class="border-4 border-on-surface bg-surface neo-shadow overflow-hidden">
+<div class="bg-primary text-on-primary p-4 border-b-4 border-on-surface flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md uppercase">Tournament Overview</h3>
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 border-2 border-on-surface bg-surface-container-low">
+<p class="font-label-caps text-label-caps text-outline mb-1 uppercase">Format</p>
+<p class="font-headline-md text-headline-md text-primary">Single Elimination</p>
+</div>
+<div class="p-4 border-2 border-on-surface bg-secondary-container">
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-1 uppercase">Prize Pool</p>
+<p class="font-headline-md text-headline-md text-on-secondary-container">₦500,000.00</p>
+</div>
+<div class="p-4 border-2 border-on-surface bg-surface-container-low">
+<p class="font-label-caps text-label-caps text-outline mb-1 uppercase">Region</p>
+<p class="font-headline-md text-headline-md text-primary">South-West Nigeria</p>
+</div>
+<div class="p-4 border-2 border-on-surface bg-surface-container-low">
+<p class="font-label-caps text-label-caps text-outline mb-1 uppercase">Max Players</p>
+<p class="font-headline-md text-headline-md text-primary">128 Entries</p>
+</div>
+</div>
+<div class="px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            The Lagos Varsity Battle is the premiere FIFA 24 event for university students across Lagos State. Witness top-tier tactical play as students represent their home institutions in a quest for the ultimate campus glory. All matches are played on PS5.
+                        </p>
+</div>
+</div>
+<!-- Schedule Section (Scoreboard Style) -->
+<div class="border-4 border-on-surface bg-surface neo-shadow overflow-hidden">
+<div class="bg-on-surface text-surface p-4 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md uppercase">Match Schedule</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="event">event</span>
+</div>
+<div class="divide-y-2 divide-on-surface">
+<!-- Round Row -->
+<div class="p-4 bg-surface-container-highest font-label-caps text-label-caps flex justify-between">
+<span>QUARTER-FINALS</span>
+<span>OCT 24, 2023</span>
+</div>
+<!-- Match Item -->
+<div class="p-4 flex items-center justify-between hover:bg-primary-fixed transition-colors">
+<div class="flex items-center gap-4 w-1/3">
+<div class="w-10 h-10 border-2 border-on-surface bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="University crest for UNILAG, featuring academic symbols in professional crest format with high contrast and sharp lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg3LXJ31FL2fb3_3jJ677AcokXCmf07E3UAshwpmeeNyQVEn3SbY-rIXLsUzE-UYtUWoNBTtq2TUbcznHJr3fE2dd6Oj2q9RW8UfBjTunQ6_VLGfeoKv9yupfTN6-1ZnJSuvRUxwHKnrdE2Ul-rkiP5_PErGiCMhHArYxCowyHr_u0GzFdAdCrrhIEe-y-PGPzgndbQ_wFOERAa0BB5EFOIPzQIl07lfd8F36nbOoy6nQWQc2LZ3Fx7nzftFDMbAuzGYxU1Q7MuP4q"/>
+</div>
+<span class="font-data-sm text-data-sm hidden md:block">UNILAG AKOKA</span>
+<span class="font-data-sm text-data-sm md:hidden">UNILAG</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="bg-on-surface text-surface font-data-lg text-data-lg px-3 py-1 border-2 border-on-surface">VS</div>
+<span class="text-[10px] font-label-caps mt-1">14:00 GMT+1</span>
+</div>
+<div class="flex items-center gap-4 w-1/3 justify-end">
+<span class="font-data-sm text-data-sm hidden md:block">LASU OJO</span>
+<span class="font-data-sm text-data-sm md:hidden">LASU</span>
+<div class="w-10 h-10 border-2 border-on-surface bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="University crest for LASU, featuring bold educational icons and traditional academic heraldry with a modern neobrutalist twist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi6tTmxrQaC5-zxrumPXwbgSHwusfvURNRSwI3639A7antgBya-hoBJq_n7iQzL4SgU6P4OLHCJ1lbGvhzYgx-s548JxxRWD-jG2XdiouRwrsGSmpqPVXYJI0y-xmwl7YFxV6fQcy1SLjL71o6iumHrwkSJbs1UeVIC3tA_qdxEgiOXDEyHKfu-ys93wH6usAfKTif0ROxRd_SMRpbQAF7B3arbe4BO2tMjbRDoGujTh9hbGzK89jOBZv9gJpxsRnSlvJxQ7KFcgN3"/>
+</div>
+</div>
+</div>
+<!-- Match Item (Live) -->
+<div class="p-4 flex items-center justify-between bg-primary-container text-on-primary-container relative">
+<div class="absolute top-2 left-1/2 -translate-x-1/2">
+<span class="text-[8px] font-label-caps px-2 py-0.5 bg-error text-on-error animate-pulse border border-on-surface">LIVE NOW</span>
+</div>
+<div class="flex items-center gap-4 w-1/3">
+<div class="w-10 h-10 border-2 border-on-surface bg-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="University crest for Babcock, showcasing prestigious academic symbols and a clean geometric shield design in a professional sports aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA45upWbAK9IcASp0M4dkdYMopFOgn12u35_stZN-uqoc36Tp8iupKs9QwxMiJJPikzT_9sii8_kvXawmta_AlfyRUrGlsyM4NSLEBV-g9S1ovIjlQh7ivCr37VJBN2e85yRjgkPEBAoPgjC-TxaJBGX74p4bg72uPhW57_R-0pUzfmtM1ZfjIz3J3gp5vvIK4LNAfSwAAgbC8FTRFitoVsbEtYn11F7EQHl9U07y-aaYBz8xGUiR2bnMLCS9L5TRMeLzCScOyOYtvg"/>
+</div>
+<span class="font-data-sm text-data-sm">BABCOCK</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-data-lg text-headline-md">2</span>
+<span class="font-data-sm opacity-50">-</span>
+<span class="font-data-lg text-headline-md">1</span>
+</div>
+<div class="flex items-center gap-4 w-1/3 justify-end">
+<span class="font-data-sm text-data-sm">CALEB UNI</span>
+<div class="w-10 h-10 border-2 border-on-surface bg-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="University crest for Caleb University, exhibiting sharp architectural and academic elements within a bold, scoreboard-style border." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASntE0sBfTb2KJZYtyC7QHLD3S38tQREVTaAFauZ3di5QK23xTdyPi6rvfvUHwoTQygFBtnqLZZR6wKOW9Tmi1Nq7ojBPNx2zzlwBaEovB91bvTIRj7d61f5XrimMWqFWJf0cVXoyZHuTHxftMeGUhc1DsOVy-MqAOplcHk6tjaEGvnneKE_DqiSyqg80C7QbajoRwFvUEJGRsqC7ytEQ1Fk9up0c1in_iUZrbuMW0alPbA9P-UIy1Z5hOU98lV1YUt66z6qG-1fZX"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Participating Unis & Rules -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Participating Universities -->
+<div class="border-4 border-on-surface bg-surface neo-shadow">
+<div class="bg-secondary text-on-secondary p-4 border-b-4 border-on-surface">
+<h3 class="font-headline-md text-headline-md uppercase">PARTICIPANTS</h3>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex items-center gap-4 p-2 border-2 border-on-surface bg-surface-container hover:bg-primary-fixed-dim transition-all cursor-pointer">
+<div class="w-12 h-12 border-2 border-on-surface bg-white p-1">
+<img class="w-full h-full object-contain" data-alt="A graphic representation of a university mascot, a powerful eagle rendered in high-contrast black and gold, following a professional esports logo aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRB7hSffyUpbQ5RVKw6PP7vwcGTt81a70_3JnzxfYWxb0NQ7G0ofQTvhTc9bqQwESfsyjBgh2Vaha29jVzfx7OwFCoNZzG75YYyHTLW45JcBr9nIv0hrwsW-rn4SLOurnwbsU5FQeq4FNvtXrMNP3IOwqkXskaABpq6SaQsb3vSDcMZ2Ct7S2U5Mras1D8VUSG6z5_dSEjUffyfl8B0czV1p1L7c-Uq8cnEZxJ-2dPAa9rJY9rSuNvdgQaIUC8g0LbU8zjMkbr6Na7"/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps uppercase">University of Lagos</p>
+<p class="font-data-sm text-data-sm text-primary">6 Players Entered</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-2 border-2 border-on-surface bg-surface-container hover:bg-primary-fixed-dim transition-all cursor-pointer">
+<div class="w-12 h-12 border-2 border-on-surface bg-white p-1">
+<img class="w-full h-full object-contain" data-alt="A stylized heraldic shield for Lagos State University, featuring bold geometric patterns and iconic campus landmarks in a minimalist vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqS6NHv2nhGhgL7D6gSWpLfxHgn9skh0bwxOTr9US7BjzuvpiLJNwQrYLO-Bv7jzypz-W1ZitJzfRkMehNTSb2ZH_4kGwI__fp1G8gNq6M81H3xMkt2F7QyXrmy82GlkDgXpZ-Nr8GBhTvgQGSH9c4Jsn-dQjZVf32rMJjPiJrpmjrEN2VK4SX1o7ggp_vYak_FaCdoaIkHIk3TfSHV0bt5lwsykZB9hygIQHXBouw-NgFlipFa54t_1X_pLfRX-ALNESSbpXLgAcm"/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps uppercase">Lagos State University</p>
+<p class="font-data-sm text-data-sm text-primary">4 Players Entered</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-2 border-2 border-on-surface bg-surface-container hover:bg-primary-fixed-dim transition-all cursor-pointer">
+<div class="w-12 h-12 border-2 border-on-surface bg-white p-1">
+<img class="w-full h-full object-contain" data-alt="The crest of Pan-Atlantic University, focusing on clean lines, authoritative academic imagery, and a vibrant secondary color accent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkcQjNf7HQpg9l9at2NrFme2lwlOtbOhDaQ6TDP7Fe1EaVOmueyH_8K1lB1Y0wt-DUFI0O_gjX-F5Oxs7mEusLkJItfjaKXViQF9mVYsJyKKmm6UG9TLfIuFzhAozqPLG2RkHRrk80TDGAh3pLR84YuO--_1wUbmEKTh8jBtxmj8a0A-VcQQV5nsIXaI8khha4C1eD3XW9oFaxGfqaPy-WJqQr5LCNqNxCwTdQLKUbDahOe3jOOgtMCnbk94hgIoc_RQsWrN2WBUr5"/>
+</div>
+<div>
+<p class="font-label-caps text-label-caps uppercase">Pan-Atlantic Uni</p>
+<p class="font-data-sm text-data-sm text-primary">8 Players Entered</p>
+</div>
+</div>
+<button class="w-full py-3 border-2 border-dashed border-on-surface font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-highest transition-all uppercase">
+                            View All 16 Universities
+                        </button>
+</div>
+</div>
+<!-- Live Stream Card -->
+<div class="border-4 border-on-surface bg-on-surface text-surface neo-shadow overflow-hidden group">
+<div class="relative h-48">
+<img class="w-full h-full object-cover opacity-80" data-alt="A high-energy esports arena interior during a live tournament, showing rows of players at high-end PC stations with vibrant neon ambient lighting in greens and purples." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnyeshZuAhk3hfxETcQzic9QIUtXHVM-O6tRLm_lqhl4UmQDTpf9RCbXPX4TVQJ80-vNKfIuZ8yZPYGnZ3k393TPklOmY2aMPVynFPEgW2okxH8xBjRVeJzz-EaHkAuf9bGmXiJa_w8d2ZVnUZ6-jxe3n70u6X8nDrAITlS_pAkrIK0b2py0M2ntEm4IREYmE6dvkqjEOflxx6-8h6KRPyITS9zqntmPtyxuEKhYR9Uh6ONPd2HHaQZ5smhAiESIC0gCggRi1TgPxu"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center neo-shadow group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="p-4 bg-tertiary-container">
+<h4 class="font-label-caps text-label-caps uppercase">Official Broadcast</h4>
+<p class="font-data-sm text-data-sm">Main Stage: Finals</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container border-t-4 border-on-surface shadow-[0px_-4px_0px_0px_rgba(0,0,0,1)] z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-surface rounded-xl py-1 px-3 scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for button shadow shifts
+        document.querySelectorAll('.neo-shadow').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'translate(2px, 2px)';
+                btn.style.boxShadow = '0px 0px 0px 0px rgba(0,0,0,1)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+                btn.style.boxShadow = '4px 4px 0px 0px rgba(0,0,0,1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+                btn.style.boxShadow = '4px 4px 0px 0px rgba(0,0,0,1)';
+            });
+        });
+    </script>
+</body></html>

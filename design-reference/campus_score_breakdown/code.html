@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neobrutal-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+        .neobrutal-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #004328;
+        }
+        .neobrutal-shadow-secondary {
+            box-shadow: 4px 4px 0px 0px #feae2c;
+        }
+        .active-tab-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,67,40,1);
+        }
+        body {
+            background-color: #f7faf5;
+            color: #191d19;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7faf5",
+                        "outline": "#707972",
+                        "on-secondary-fixed": "#291800",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3de",
+                        "outline-variant": "#bfc9c0",
+                        "on-tertiary-container": "#ffaeab",
+                        "on-primary-container": "#89d2a7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#6b4500",
+                        "primary-fixed": "#a8f3c5",
+                        "surface-container-low": "#f1f4ef",
+                        "on-background": "#191d19",
+                        "inverse-on-surface": "#eff2ec",
+                        "on-tertiary-fixed-variant": "#743232",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e6e9e4",
+                        "tertiary-fixed": "#ffdad8",
+                        "tertiary-container": "#803b3b",
+                        "surface-dim": "#d8dbd6",
+                        "secondary": "#835500",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#632526",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed": "#002111",
+                        "primary-container": "#0a5c3a",
+                        "on-primary-fixed-variant": "#005232",
+                        "secondary-fixed": "#ffddb4",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#feae2c",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404942",
+                        "surface-container-highest": "#e0e3de",
+                        "secondary-fixed-dim": "#ffb955",
+                        "background": "#f7faf5",
+                        "on-surface": "#191d19",
+                        "surface-tint": "#206b47",
+                        "inverse-primary": "#8dd6ab",
+                        "primary-fixed-dim": "#8dd6ab",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-tertiary-fixed": "#3c070b",
+                        "surface-container": "#ecefe9",
+                        "primary": "#004328",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7faf5",
+                        "inverse-surface": "#2d312e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "gutter": "20px",
+                        "margin-desktop": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface mb-24">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-margin-mobile h-16 w-full z-50 bg-surface border-b-4 border-on-background sticky top-0">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 border-2 border-on-background rounded-full overflow-hidden bg-primary-fixed">
+<img alt="Chidi_Goal Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgwSAV4GryIHJ0j5o9KA-97ktwoESQIgwDp_dGJC5h1S_OzEdkWSiaoiWfH4s_Kt1DV8WHKRiAPUHKgq8dpSU5MnFdhkgLy7oW9zO5DpKb7--SUCCmR26eA8LhJrrjwhs0NtDd_9bYFUQqk7-lVO9EUzBNOIvvfUTyEBOuxp5XH_e8voNAJ2-obsr_myItDVapCtQ5l3P5a9vSG8YW-mwOwP-vPKGEBQpRoIKwtheRLJENRn3nJ1Fkea9IVoqnI7IdrEXwKZc2XeXY"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-primary tracking-tighter uppercase">CampusArena</h1>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary-container rounded-xl transition-colors active:translate-y-1 active:translate-x-1 duration-100">
+            notifications
+        </button>
+</header>
+<main class="px-margin-mobile py-md max-w-4xl mx-auto space-y-lg">
+<!-- Hero Section: Formula -->
+<section class="bg-primary text-on-primary p-md border-4 border-on-background neobrutal-shadow-secondary rounded-xl">
+<h2 class="font-label-caps text-label-caps text-secondary-container mb-xs">THE ALGORITHM</h2>
+<h3 class="font-headline-lg text-headline-lg mb-sm">Score Formula</h3>
+<div class="bg-on-background p-md rounded-lg border-2 border-secondary">
+<code class="font-data-lg text-data-lg text-secondary-container block text-center">
+                    Campus Score = Σ (Rating × Weight × Multiplier)
+                </code>
+</div>
+<p class="font-body-md text-body-md mt-md text-on-primary-container opacity-90">
+                Your total score is the sum of your weighted performance across all game categories, amplified by your overall activity levels.
+            </p>
+</section>
+<!-- Weights Table -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md">Game Weights</h3>
+<span class="font-label-caps text-label-caps text-outline">v2.4 UPDATE</span>
+</div>
+<div class="border-4 border-on-background neobrutal-shadow rounded-xl overflow-hidden">
+<div class="bg-primary text-on-primary px-md py-sm border-b-4 border-on-background flex justify-between">
+<span class="font-label-caps text-label-caps">GAME CATEGORY</span>
+<span class="font-label-caps text-label-caps">WEIGHT</span>
+</div>
+<div class="divide-y-2 divide-on-background font-data-sm text-data-sm">
+<div class="flex justify-between p-md bg-surface hover:bg-primary-fixed-dim transition-colors group">
+<span class="font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">strategy</span> Chess
+                        </span>
+<span class="font-black text-primary">1.0 (Baseline)</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Scrabble / League of Legends</span>
+<span class="font-black text-primary">0.9</span>
+</div>
+<div class="flex justify-between p-md bg-surface hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Draughts / FIFA</span>
+<span class="font-black text-primary">0.8</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">CoD / Free Fire / PUBG</span>
+<span class="font-black text-primary">0.85</span>
+</div>
+<div class="flex justify-between p-md bg-surface hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Whot! (Traditional)</span>
+<span class="font-black text-primary">0.7</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Ludo</span>
+<span class="font-black text-primary">0.6</span>
+</div>
+<div class="flex justify-between p-md bg-surface hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Wordle</span>
+<span class="font-black text-primary">0.5</span>
+</div>
+<div class="flex justify-between p-md bg-surface-container-low hover:bg-primary-fixed-dim transition-colors">
+<span class="font-bold">Match Predictions</span>
+<span class="font-black text-primary">0.4</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Multipliers -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Activity Multipliers</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Elite Card -->
+<div class="bg-secondary-container border-4 border-on-background neobrutal-shadow p-md rounded-xl relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-10">
+<span class="material-symbols-outlined text-[80px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-xs">1.0x</h4>
+<p class="font-label-caps text-label-caps text-on-secondary-container mb-sm">ELITE STATUS</p>
+<p class="font-body-md text-body-md font-bold">5+ Games Active</p>
+</div>
+<!-- Active Card -->
+<div class="bg-surface border-4 border-on-background neobrutal-shadow p-md rounded-xl">
+<h4 class="font-headline-md text-headline-md mb-xs">0.7x</h4>
+<p class="font-label-caps text-label-caps text-outline mb-sm">ACTIVE STATUS</p>
+<p class="font-body-md text-body-md font-bold">1-4 Games Active</p>
+</div>
+<!-- Decay Card -->
+<div class="bg-surface-variant border-4 border-on-background neobrutal-shadow p-md rounded-xl opacity-60">
+<h4 class="font-headline-md text-headline-md mb-xs">0.3x</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">DECAY STATUS</p>
+<p class="font-body-md text-body-md font-bold">0 Games Active</p>
+</div>
+</div>
+</section>
+<!-- My Score Section -->
+<section class="bg-surface-container-highest border-4 border-on-background neobrutal-shadow-primary rounded-xl overflow-hidden">
+<div class="bg-primary p-sm border-b-4 border-on-background flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-primary">PERSONAL BREAKDOWN</span>
+<span class="font-label-caps text-label-caps bg-secondary px-2 py-0.5 rounded text-white">CHIDI_GOAL</span>
+</div>
+<div class="p-md space-y-md">
+<div class="flex justify-between items-center">
+<div>
+<p class="font-body-md text-body-md font-bold">Chess Rating</p>
+<p class="font-data-sm text-data-sm text-outline">1,240 × 1.0 weight</p>
+</div>
+<span class="font-data-lg text-data-lg">1,240</span>
+</div>
+<div class="flex justify-between items-center">
+<div>
+<p class="font-body-md text-body-md font-bold">FIFA Performance</p>
+<p class="font-data-sm text-data-sm text-outline">850 × 0.8 weight</p>
+</div>
+<span class="font-data-lg text-data-lg">680</span>
+</div>
+<div class="pt-sm border-t-2 border-on-background border-dashed flex justify-between items-center">
+<span class="font-label-caps text-label-caps">SUM × 0.7x MULTIPLIER</span>
+<div class="text-right">
+<span class="font-display-xl text-display-xl text-primary">1,344</span>
+<p class="font-label-caps text-label-caps text-secondary-container">RANK #12 (FUTA)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Educational Card -->
+<section class="bg-tertiary-container text-white p-md border-4 border-on-background neobrutal-shadow rounded-xl flex gap-md items-start">
+<span class="material-symbols-outlined text-[40px] text-secondary-container" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Pro Tip</h4>
+<p class="font-body-md text-body-md leading-relaxed">
+                    Consistent play across high-weight games like <span class="font-bold underline decoration-secondary">Chess</span> and <span class="font-bold underline decoration-secondary">Scrabble</span> is the fastest way to climb the University Leaderboard. Jack of all trades? You'll hit the <span class="font-bold">1.0x Elite Multiplier</span> and dominate the ranks!
+                </p>
+</div>
+</section>
+<!-- Graphic Asset -->
+<section class="w-full h-48 border-4 border-on-background rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A dynamic, high-contrast digital illustration representing collegiate esports in Nigeria. Players are shown in stylized, neo-brutalist silhouettes against a backdrop of glowing circuit patterns and university architectural motifs. The color palette is dominated by deep Nigerian green and vibrant campus gold, with thick black outlines defining the motion. The scene captures the energy of competitive gaming and academic prestige." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXzEjCvzxQzuAUVaV6zlusJ5J64RjadFVxKUqog7j8ap2CLtGCWVW1mk8jZ0rxnJApI1EIZSY_kNpPo_LuoSENpI_fqciaztF0hWY5tilZJFKguT8D2nfLFDTATT0GYyewhKMLNCEWiMkPIRbRU1faVCIKYN-pkbqLcDoGJ9lNeWb5GL3mjzSmFp12s7Qw9-fTzGj6lbUvOTlXlAOgdjh2G6u4jvRnqCnYckrIabyFmMKQESx7jWb9Nmv7D7O9-lvga0EnFs_e-Rc4"/>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t-4 border-on-background">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-1 active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-1 active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</button>
+<!-- Active Tab: Ranking -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background rounded-xl p-1 active-tab-shadow active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-1 active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-1 active:scale-95 transition-transform duration-75">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for weight rows
+        document.querySelectorAll('.divide-y-2 > div').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('bg-secondary-container');
+                setTimeout(() => {
+                    row.classList.remove('bg-secondary-container');
+                }, 200);
+            });
+        });
+    </script>
+</body></html>

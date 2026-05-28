@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e3de",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#ecefe9",
+                    "on-primary-container": "#89d2a7",
+                    "on-surface": "#191d19",
+                    "on-primary-fixed": "#002111",
+                    "on-error": "#ffffff",
+                    "background": "#f7faf5",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#3c070b",
+                    "surface-bright": "#f7faf5",
+                    "tertiary-fixed": "#ffdad8",
+                    "on-tertiary-container": "#ffaeab",
+                    "surface-container-low": "#f1f4ef",
+                    "on-primary-fixed-variant": "#005232",
+                    "on-secondary-fixed": "#291800",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#8dd6ab",
+                    "secondary-fixed": "#ffddb4",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191d19",
+                    "error-container": "#ffdad6",
+                    "secondary": "#835500",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "inverse-on-surface": "#eff2ec",
+                    "surface-tint": "#206b47",
+                    "secondary-container": "#feae2c",
+                    "on-surface-variant": "#404942",
+                    "tertiary": "#632526",
+                    "surface-container-highest": "#e0e3de",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "on-secondary-container": "#6b4500",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "surface": "#f7faf5",
+                    "primary": "#004328",
+                    "surface-container-high": "#e6e9e4",
+                    "primary-container": "#0a5c3a",
+                    "tertiary-container": "#803b3b",
+                    "surface-dim": "#d8dbd6",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb955",
+                    "primary-fixed": "#a8f3c5",
+                    "outline": "#707972",
+                    "inverse-surface": "#2d312e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "80px",
+                    "md": "24px",
+                    "margin-desktop": "40px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "data-sm": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .neo-shadow { box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); }
+        .neo-shadow-sm { box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); }
+        .neo-shadow-active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px 0px rgba(0,0,0,1); }
+        .board-grid { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1/1; }
+        .king-glow { filter: drop-shadow(0 0 8px #feae2c); animation: pulse-glow 2s infinite ease-in-out; }
+        @keyframes pulse-glow { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; filter: drop-shadow(0 0 12px #feae2c); } }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+<!-- Top Navigation (Shared Component: TopAppBar) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 bg-surface dark:bg-surface-dim border-b-2 border-on-surface dark:border-on-surface-variant fixed top-0 left-0">
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-primary text-headline-md Active: scale-95 transition-transform duration-150">menu</button>
+<h1 class="text-headline-md font-headline-md font-black text-primary dark:text-primary-fixed">CampusArena</h1>
+</div>
+<div class="flex items-center gap-sm">
+<div class="hidden md:flex gap-md mr-4">
+<span class="text-label-caps font-label-caps text-on-surface-variant cursor-pointer hover:bg-primary-container hover:text-on-primary-container px-2 py-1 rounded">SPECTATE</span>
+<span class="text-label-caps font-label-caps text-primary font-bold cursor-pointer bg-primary-container text-on-primary-container px-2 py-1 rounded">ARENA</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-[#9333EA] overflow-hidden bg-surface-container-highest">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional esports profile avatar of a young Nigerian student with a sharp, determined expression. The image has a vibrant purple circular border indicating legendary rank. The art style is clean, modern, and high-contrast, set against a dark background with subtle campus neon lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYihZ_TXEyqqBwWvZUFHuduN5ebJPixRgHWH7TQxON7xn5b7uCTjg9o9WscZXVpuDc4VvmaLwBU9ufO7e_5sqn5tvgpzNY3lPOeBxyz3SnYQgtA01jfjSjkOclbRG-I5JLhMZ1soVzj38nPRmp6Z4w9zucrprKME8pPjO9OR89Pz2nffRYGReLQz9FBlRp9bRS4zPOEwyGQcg3SJEL6nVUfQd-Y29VqBC-sAdd8rExU3iNtx_RI5fYhRzx2NYFavnnv0NRAK_rIzR9"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Player Info & Stats (Left Column) -->
+<aside class="lg:col-span-3 flex flex-col gap-md order-2 lg:order-1">
+<!-- Opponent Card -->
+<div class="bg-surface border-2 border-on-surface p-sm neo-shadow rounded-xl">
+<div class="flex items-center gap-sm mb-sm">
+<div class="w-12 h-12 border-3 border-[#F5A623] rounded-lg bg-surface-container overflow-hidden">
+<img alt="Opponent" data-alt="A portrait of a male collegiate draughts player with a competitive gaze, wearing a university jersey. The avatar is framed by a solid gold border indicating high rank status. The lighting is dramatic and focused, evoking a stadium atmosphere with high-contrast shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4bIEOiI9al0eNW9p2nN2CM7-G4T3h8n-mdn4ETqabIxsUkc7lTO7L2bsk5hn4HrFA3GDmSbObJhMIBDKTuwlMPT0R0br7Z77KNKBE_7joyrvfdczEl5WRfc_BPHYOGMrqNX9PJ3JC8IO4oRzRnH_XFImrY-VOYyjWaB5YaTioyCKAj-qpuvoVbyNYwEVsY6CEO2IqoZQla5pKkesfwFNa3mK9ushtRRzhLKq1UCeuSr1K3a95U6MX4kCxxINL8ktcA4DXBfWja3Q"/>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-secondary">GOLD TIER</p>
+<h3 class="text-headline-md font-headline-md leading-tight">Obi_Draughts</h3>
+</div>
+</div>
+<div class="bg-surface-container-highest p-xs border-2 border-on-surface flex justify-between items-center">
+<span class="text-label-caps font-label-caps px-2">TIME REMAINING</span>
+<span class="text-data-lg font-data-lg text-primary">04:32</span>
+</div>
+</div>
+<!-- Match Scoreboard -->
+<div class="bg-primary border-2 border-on-surface p-sm neo-shadow rounded-xl">
+<h4 class="text-label-caps font-label-caps text-on-primary mb-xs">STADIUM SCOREBOARD</h4>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between bg-surface-container p-xs border border-on-surface">
+<span class="font-data-sm text-data-sm">PIECES LEFT</span>
+<span class="font-data-lg text-data-lg">08 / 12</span>
+</div>
+<div class="flex justify-between bg-surface-container p-xs border border-on-surface">
+<span class="font-data-sm text-data-sm">KINGS</span>
+<span class="font-data-lg text-data-lg">02</span>
+</div>
+</div>
+</div>
+<!-- Match Feed (Desktop Only) -->
+<div class="hidden lg:block bg-surface-variant border-2 border-on-surface p-sm rounded-xl">
+<h4 class="text-label-caps font-label-caps mb-sm">LIVE FEED</h4>
+<div class="space-y-sm max-h-48 overflow-y-auto pr-2">
+<div class="flex gap-xs items-start">
+<span class="material-symbols-outlined text-secondary text-sm">stars</span>
+<p class="text-data-sm font-data-sm">Obi promoted piece to King</p>
+</div>
+<div class="flex gap-xs items-start">
+<span class="material-symbols-outlined text-error text-sm">close</span>
+<p class="text-data-sm font-data-sm">You lost a piece at C4</p>
+</div>
+<div class="flex gap-xs items-start">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+<p class="text-data-sm font-data-sm">Capture move at E6</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Game Board (Center Column) -->
+<section class="lg:col-span-6 order-1 lg:order-2">
+<div class="bg-on-surface p-xs md:p-sm rounded-xl neo-shadow border-4 border-on-surface-variant relative">
+<!-- Board Labels (Top) -->
+<div class="flex justify-around mb-2">
+<span class="text-surface font-data-sm">A</span><span class="text-surface font-data-sm">B</span><span class="text-surface font-data-sm">C</span><span class="text-surface font-data-sm">D</span><span class="text-surface font-data-sm">E</span><span class="text-surface font-data-sm">F</span><span class="text-surface font-data-sm">G</span><span class="text-surface font-data-sm">H</span>
+</div>
+<div class="board-grid bg-on-surface-variant border-2 border-on-surface">
+<!-- Generation of 8x8 squares -->
+<!-- Row 1 -->
+<div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaGJiJyP0omP4PzLH4YTD4tmHApuTnuFlTkUAHDcfZdJWUQhkMaXVeCj66JDpt0RXwE9DLHd_MmttPFK8mu-e01e43nWp8eJ94HjtfVxC_i6GG_Rj-s1eQqJEmvGyjtJRsL3LUMVpV0n9tfhYdzm_KTZMUZhys6g1MAHBC9o4n4v-eq7ClPp2ZDkNL2q5agoONM6BS22BjlAAwRiHFyqEImU8hL4HJqnWwgB9ZE1ZWP_qQIkQgBpRIlqiFdVb7Izgh0zp7v_NIaz5P"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ9XOLl5CPn2eqj4vZPvWkMb2QZGHIOXfew0XjI4MCH2XGjbyTi3lFnVOHlEGsATjqNRfFeWzqmSHTYFGG4UK3x0fXPjeGbKX4I92ZIudguf2OOfqZb5GhnVMc8u8ZKHZOAVevuKR5iKKZPA4pJAAwLRt-jDUj9btwfODdnrdGmUQdUr27anpawa2vX2avE2krwLptB3X1EDE5XEdABgJMJzUgLL7eZnP6zc2NXWi0SaaBBlljpCUvZqOlQG9gxSPWIkBN-8w9PwD5"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQSxpcurIgKj6gFnyS2RqjPp64UT0elos-VX1WKo90mzVKPvJXuZheMASaF_iYBh012r_jItkn7mQmFpp6dLEttxhdQ8rj2dPGTwny47Je8VPNbJFAiTdLIJ03gBlgOt_iu5l8A0MSHjN53kcj25pqAdXsreYU8cVwVkmqfRrqIu46DtIuI8zDwP7OlHGbNDgJNMzvmwX-_CQ_5WILFfnv3a3QSyotZwVypvIasw98U1Kh003iSqZq9WqcQ0agub0bhqlTHdbV29Jx"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdMZHfYVyMyVJ50sCzpcCEHwuYFbvw24kbnrC51xS849GFhuKzUtYWjjHShOc5vdBEU3gso7QSf0fjswMRjOBJBAmGyvHlr3w3G-Pjh59BbBlwl7z5xQ9wg1ryiaxqbnhpxlcFyuCZ9R5qyrYUaZeITjQJJNrOqUOU-0_9trQHAjCCUXxK4wTjuEgcnJWK4rRtsetuzeOD-B1eGpqM0jMZdGrxJaRuqARF2N4LYV8rS4eOKiDH2d_UmmMs1FbyA26SCN9NoLaoxBQw"/>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSABvk3CKUChtFeu6GHLzBdBIFlhJRC7UgW1PakWdPqPyS5B3yJrgd7lIJy03-vUL7Bmc5yM00zMO8r2GVsVYkIhxShJOvE85v2shnD3JcJXV_iw6JVV3HHImaRfxGA3P4qPb8scKXdXBzUs1YpzEfJ3gH7tWssD9_QvIGQfAmXta8xAt15FwT0gEpz46wIRIrWpli215nlaB8FenKNxU3kkTOIZDInDyPqDhwhwLYwmcXWdmNTh2AZ5kU03bzov5_-51Qcky3ur-N"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyscfjhUISV4uiR0MSryJJDh3RU14rnK_YPRBLyKGnbiEyC2x6m1lx_LtFT9BspEHUKgXsHS6n0HqsZO4LpImh4gaF6hnMSp6ObhVtxLrapnGnF-p8sj5SLb8IhInj0YX3vJR6d2hG1CuI34QLnxCUzIuUPt2u80oR1iC9dw7D8432aBhBzqSosFpc1Hz2TSktB_0NGUkYckfvVrJ-gvAR1KpPx7Xmue4NVPOLYA7BHMuPCwUceBr1Ws2Capo6iZ_BwS_CszXsz3eO"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<!-- KING PIECE -->
+<div class="w-4/5 h-4/5 rounded-full border-3 border-secondary bg-surface shadow-inner flex items-center justify-center relative king-glow">
+<span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">crown</span>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-on-surface bg-surface shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2 opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMWxuN56K_TRtRRw-5jgqMjJ1GwzsR6bIrp6DW3nqvJoZsJPj63PtYjyYL03RrR17RmiZQ7z-jBkucr3Q_ZunblYBPhRIoH4oydwou4IHfGXNS1cs-o0OJADCQEyWjKBcs2w8sjW4owKwjCwFpwny89l8EQNFOX82VV_h5XFwqHh5D1pFtLWffwiFLVRtrsfuvAY5TbllrLtqDBITQZA0w-X56cB3WQzolfvmCE2knc0G35D2J4Pr-8gZgI3AoDwKgTLVpVRDOADfu"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div>
+<!-- Mid Rows -->
+<div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div>
+<div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div>
+<!-- Player Rows -->
+<div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6mYEKLdnpsUqypeCQDac-hzQWQh3IkjzKIJMjzAJ39_wWq-O3W5nNLmLxYkh1CZjvaQPvVOoSONfXEd7KyuzzLObKd31Ry6gpXXofkCwVPqD1_Y3LSNQK5rgVrh8t3CCbDX7chKTNdNHRQm82t-JAExKxNXWvd5wPlOBUy7RS6TA1X4sLtFmrq8yhPlmdKoUtAIKJkOyRAFf8lAQ7tu9ZUu-Nc7lwilyo-EoDO_PkDvGl2_Pz2OAj2JiDkqIaCyYa2G3UaNKJI6Fx"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square"></div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb6CsMyOh8dzT3oj9ULVfh7S8VbODIdXSODytCB_daHn0Hx_XJ0GsO8_-Zsl3edp1yCos8FPd6_YGPVISRmFoc4wJ7dlJTnCvRX9FS27wef9f2Te-IoFp1S-uJ99rl8IupLylvER83pJuG_M7IYXUjii8jVNQWOqiOqeEL_62ziSGWHtVMRrfz5aX6qh5wC2IXN47Dasik_kjOcU_oJ7Jlft5EJeh0YGlM-SeyJQ129loeWihFz-GGsKaQgEh8q5W1OTJJfG0Gqbhj"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbNjl6Lh1FBoiKuHLgnYm1rKWZjOPz1_aO_uqIKKDEjdtKqAxgtded1v6WLgRpqpJASqchjolcdR3NwaAZVcAtSE4DDFqpFKP6Url9rowPowAAxCnOAGiJJMa-3ldl1e4bNNCTqEFXodiFIV7oDoMpyk3jdHBX6UdZjLpBX6x4aCltk5LqJsZDTfFzL0lk1oLBTz9zcdLlSBvQjlMqlePXjC2CSzSAO7iJc5Ftey7jG0h1-QtLk0-rILWPZTvpbODCgQumB6IOJP-U"/>
+</div>
+</div>
+<!-- Player Row 2 (Active selection) -->
+<div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center ring-4 ring-secondary-container">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Nxq1ULHurXHrsJ_jYeem1Cm1aphCn76ItDJHZev-qBREeJhS3QUaBmMv6OvAso5BS4nzUlLhIYn-GoVDHmRQTvihDbMNawSWu-5fYuEgYl5uT8v9LqEbY-CLuGhRoept75helIdhL4IboijAi7mSHB0AZjhgmYq7gcKkPCK8erOC-II5Gf11kibnuZ-MSvryI8C7yrjSeZIJD9XxPkkptfLuGRWgbQgDl-refocF2tN-LVoTyoK43Gcv1ipkkOhDEI9UVdif7C0H"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvDmryeOvSxGEIEXySfWkW0l9GdBwOFYWSYPwZT-CBBWj9JpxNTUxRI0uBajp1BNW1Iy4Z_kLi8bkbksnFv9txW9gcD2LLOxAYzcnbPeMKtqbyWoglwnRzsZp6dLDP31sGSTi4wwLsMd39JeXZHN85T-dYRjQgic1VThmfPJamqzb_iRqSdMHOh1y6eZDavpBZNo1gc6N-uPPL0UzXOKIr-vxA-CQ-5LQVrU9jI7AB8kKyVcCVLTDqv8BDBhB9YKOUfBuqvGMogEuq"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center">
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuQMGZZqqsK3hvaNgTVgkNYCVDKnr5x87p8ODXXjK_lj-9-LqCx1OCfwDjfZtjsbbHy6XdOSH53tpRLDrGStFae_ygf8XYhEippbUWsf3QSX2vTMV_S0WlJJvUAX6X3d6x8UhytkVNw8iPoSljyHXilJbJoyOIq1LvDgr1aw3gduKsGDLJv1lG96S7hNWAak76wZVGGUUGST5F-0t7kTYK99orvsMfHRCdtMC8H-41ZQS6HLykxMik4rm7MscrzQbGb9D_zDQ8z1ry"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div><div class="bg-on-surface aspect-square flex items-center justify-center">
+<div class="w-4/5 h-4/5 rounded-full border-2 border-primary bg-primary-container shadow-inner flex items-center justify-center relative">
+<!-- YOUR KING -->
+<span class="material-symbols-outlined text-secondary text-2xl absolute -top-1 -right-1" style="font-variation-settings: 'FILL' 1;">crown</span>
+<img alt="Crest" class="w-1/2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw6iqgyRJgGTi1UykhHrusbi0ZGUvzdSxs002AecpzamGxJbEubrnk9KKQvtGn8lkd-CNNzFnhRxYdkjnRdAPMPKIqQi_aS1y4NnD1XlkNbLDXjgmcQGsoEh1sBy7AaUVLcWS8wYCjnDiBjhQkJgXKp3nCSemSyTH4CFcFe4xJU9khOlJ2I4BLPeK30k2RxPc43LXE3qoXiAPIE1apiE8cJTrAAxMpxfWLuDIDkzs2IsoudKa5GavVCmmMEUHZrqjoro2inLCxYwZ-"/>
+</div>
+</div><div class="bg-surface-container aspect-square"></div>
+</div>
+<!-- Live Indicator -->
+<div class="absolute -top-4 -right-4 bg-error text-on-error px-sm py-xs border-2 border-on-surface neo-shadow flex items-center gap-xs rounded-lg animate-pulse">
+<span class="w-3 h-3 bg-white rounded-full"></span>
+<span class="text-label-caps font-label-caps">LIVE MATCH</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-lg flex gap-md justify-center">
+<button class="flex-1 bg-surface-container border-2 border-on-surface py-sm font-label-caps text-label-caps neo-shadow hover:neo-shadow-active transition-all active:translate-y-1">
+                    OFFER DRAW
+                </button>
+<button class="flex-1 bg-tertiary-container border-2 border-on-surface py-sm text-on-tertiary font-label-caps text-label-caps neo-shadow hover:bg-tertiary transition-all hover:neo-shadow-active active:translate-y-1">
+                    RESIGN
+                </button>
+</div>
+</section>
+<!-- Player Info (Right Column) -->
+<aside class="lg:col-span-3 flex flex-col gap-md order-3">
+<!-- User Profile Card -->
+<div class="bg-surface border-2 border-on-surface p-sm neo-shadow rounded-xl">
+<div class="flex items-center gap-sm mb-sm">
+<div class="w-12 h-12 border-3 border-[#9333EA] rounded-lg bg-surface-container overflow-hidden">
+<img alt="You" data-alt="A portrait of a legendary status collegiate player with a calm, focused expression. The image is professional, framed with a glowing vibrant purple border. The aesthetic blends academic achievement with the intensity of competitive draughts, set in a modern university study hall atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Mj88qtGFfByXm1eWEyU6cLb7Srfr4VLMYf0KnN6K5y3Su3m_y5XnpxjIcLU5gXeTIrFpEZT03DYZiCS9tDDOV7npxkr8Hj9qW89RLhYBjWDrKxRPBMZReNHejQ80zFnsxX4C62ekPvxQ_xCzCPXAUPDIBDEU1Mr0wzXOy9yMmre_awNaJ9Imjk26xlMiPRbje6I2AsS5jqK5ca0oO-thGcDJL_GJoVUi_RCmq0ni9-31ReaVBH4KbHoOykxSu5XakWaOlrhmAQip"/>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-[#9333EA]">LEGEND TIER</p>
+<h3 class="text-headline-md font-headline-md leading-tight">Yemi_Tactics</h3>
+</div>
+</div>
+<div class="bg-primary-container p-xs border-2 border-on-surface flex justify-between items-center text-on-primary-container">
+<span class="text-label-caps font-label-caps px-2">YOUR TIMER</span>
+<span class="text-data-lg font-data-lg">06:14</span>
+</div>
+</div>
+<!-- Match Stats Module -->
+<div class="bg-secondary-container border-2 border-on-surface p-sm neo-shadow rounded-xl text-on-secondary-container">
+<h4 class="text-label-caps font-label-caps mb-sm">STADIUM STATS</h4>
+<div class="space-y-xs">
+<div class="flex justify-between border-b border-on-secondary-container/20 pb-1">
+<span class="font-label-caps text-[10px]">ELO AT STAKE</span>
+<span class="font-data-sm text-data-sm">+42 / -18</span>
+</div>
+<div class="flex justify-between border-b border-on-secondary-container/20 pb-1">
+<span class="font-label-caps text-[10px]">AVG MOVE TIME</span>
+<span class="font-data-sm text-data-sm">12s</span>
+</div>
+<div class="flex justify-between">
+<span class="font-label-caps text-[10px]">SPECTATORS</span>
+<span class="font-data-sm text-data-sm">1.2k</span>
+</div>
+</div>
+</div>
+<!-- In-game Chat (Minimal) -->
+<div class="bg-surface-container border-2 border-on-surface rounded-xl overflow-hidden flex flex-col h-40">
+<div class="bg-on-surface text-surface px-2 py-1 flex justify-between items-center">
+<span class="text-label-caps font-label-caps">STADIUM CHAT</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<div class="flex-1 p-xs space-y-1 overflow-y-auto">
+<p class="text-[10px] leading-tight"><span class="font-bold text-primary">Mod_Ade:</span> Respect the clock, guys.</p>
+<p class="text-[10px] leading-tight"><span class="font-bold text-secondary">Obi:</span> Good game so far!</p>
+</div>
+<div class="p-xs bg-surface border-t border-on-surface">
+<input class="w-full bg-transparent border-0 text-[10px] focus:ring-0 p-0 placeholder:text-outline" placeholder="Press Enter to chat..." type="text"/>
+</div>
+</div>
+</aside>
+</main>
+<!-- Bottom Navigation (Shared Component: BottomNavBar) - Mobile Only -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface-container dark:bg-inverse-surface border-t-2 border-on-surface dark:border-outline shadow-[0_-4px_0_0_rgba(0,0,0,1)] dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="text-label-caps font-label-caps">Arenas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-label-caps font-label-caps">Squads</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl p-2 border-2 border-on-surface translate-y-1" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="text-label-caps font-label-caps">Leagues</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-caps font-label-caps">Store</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-container-high" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for piece clicking
+        document.querySelectorAll('.board-grid > div').forEach(cell => {
+            cell.addEventListener('click', function() {
+                if(this.classList.contains('bg-on-surface')) {
+                    // Reset all other cell highlights
+                    document.querySelectorAll('.board-grid > div').forEach(c => c.classList.remove('ring-4', 'ring-secondary-container'));
+                    this.classList.add('ring-4', 'ring-secondary-container');
+                    
+                    // Simple interaction logic
+                    console.log('Cell selected');
+                }
+            });
+        });
+
+        // Countdown timer simulation
+        let time = 374; // 6:14 in seconds
+        const timerDisplay = document.querySelector('.bg-primary-container .text-data-lg');
+        
+        setInterval(() => {
+            if(time > 0) {
+                time--;
+                const mins = Math.floor(time / 60);
+                const secs = time % 60;
+                timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+    </script>
+</body></html>

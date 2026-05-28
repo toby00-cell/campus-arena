@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Match Settings - CampusArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#ffaeab",
+                      "surface-variant": "#e0e3de",
+                      "outline-variant": "#bfc9c0",
+                      "surface": "#f7faf5",
+                      "outline": "#707972",
+                      "on-secondary-fixed": "#291800",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eff2ec",
+                      "primary-fixed": "#a8f3c5",
+                      "surface-container-low": "#f1f4ef",
+                      "on-background": "#191d19",
+                      "on-primary-container": "#89d2a7",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#6b4500",
+                      "surface-container-high": "#e6e9e4",
+                      "on-tertiary-fixed-variant": "#743232",
+                      "error": "#ba1a1a",
+                      "tertiary": "#632526",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#803b3b",
+                      "surface-dim": "#d8dbd6",
+                      "secondary": "#835500",
+                      "tertiary-fixed": "#ffdad8",
+                      "secondary-fixed": "#ffddb4",
+                      "primary-container": "#0a5c3a",
+                      "on-primary-fixed-variant": "#005232",
+                      "on-primary-fixed": "#002111",
+                      "tertiary-fixed-dim": "#ffb3b1",
+                      "on-surface-variant": "#404942",
+                      "on-primary": "#ffffff",
+                      "secondary-container": "#feae2c",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#8dd6ab",
+                      "on-secondary-fixed-variant": "#633f00",
+                      "inverse-primary": "#8dd6ab",
+                      "on-surface": "#191d19",
+                      "surface-tint": "#206b47",
+                      "surface-container-highest": "#e0e3de",
+                      "secondary-fixed-dim": "#ffb955",
+                      "background": "#f7faf5",
+                      "inverse-surface": "#2d312e",
+                      "surface-bright": "#f7faf5",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#3c070b",
+                      "surface-container": "#ecefe9",
+                      "primary": "#004328"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "md": "24px",
+                      "xl": "80px",
+                      "margin-desktop": "40px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "gutter": "20px"
+              },
+              "fontFamily": {
+                      "data-sm": ["JetBrains Mono"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "data-lg": ["JetBrains Mono"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                      "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-brutal-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .neo-brutal-shadow-gold {
+            box-shadow: 4px 4px 0px 0px #feae2c;
+        }
+        .active-neo-press:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(25, 29, 25, 1);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 2px;
+            background: #feae2c;
+            border: 2px solid #191d19;
+            cursor: pointer;
+            margin-top: -10px;
+            box-shadow: 2px 2px 0px 0px #191d19;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            background: #ecefe9;
+            border: 2px solid #191d19;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#0D1117] text-white min-h-screen font-body-md">
+<!-- Top Navigation Bar (Shared Component Context) -->
+<header class="bg-surface dark:bg-background border-b-4 border-on-background w-full top-0 sticky shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] flex justify-between items-center px-margin-mobile py-base w-full z-50">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="sports_esports">sports_esports</span>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed uppercase tracking-tighter">CampusArena</h1>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="notifications">notifications</span>
+<div class="h-8 w-8 border-2 border-on-background bg-secondary-container rounded-full overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A stylized professional portrait of a young Nigerian gamer wearing a sleek collegiate esports jersey with vibrant team colors. The lighting is dramatic and high-contrast, reflecting the competitive atmosphere of a stadium. The background is a soft-focus gaming arena with glowing neon accents. The overall aesthetic is clean and modern, following a professional sports broadcast style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3OW20uYOJxgHjzrtdptWa-qPf8IrMYq5eM4eVDEXONSPbIt8FHfWgQueJsXHOPTYdlAKGQjShgs-FArvOV7SYIN312LfrVPGDaifR_VfPHaCf9mCVLid4qRFh-1lHRAE_OnFL-HrUQiScVSVpREbsYldmE1-e1gAPXepVKAoK0C2hqz1lCHSXlSLOG9oIWGIEyZWpRroS3m_7cfcpaGoEjuSRuq5_okstxxiPAeE2A6A-t7ydejB5atonAsItt-oJVZcO4YbtqDOU"/>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto p-margin-mobile pb-32">
+<!-- Live Stream Background (Simulation) -->
+<div class="relative w-full aspect-video border-4 border-on-background bg-black neo-brutal-shadow overflow-hidden mb-lg">
+<img class="w-full h-full object-cover opacity-60" data-alt="A high-intensity esports competition stage captured during a live broadcast, featuring professional gaming setups and large overhead displays showing game footage. The lighting is dominated by electric blues and vibrant greens, creating a stadium-ready atmosphere. Fans are visible in the background, their silhouettes blurred against the bright stage lights. The visual language is gritty, energetic, and high-contrast, emphasizing the scale of the campus tournament." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWS-gvg8UED9q6f8p00kFzqJnbDI1p-YCl-Iii6uRpxhumOmCAIv5PCUJgmpKMj7lL_vdrfAkdImI1AvITlhqtYxO_nbwjXP-cNeFAJ2JY_8qhRtD_r39B4Fw54b9tZ54BxVk5G9J4AaVgGZbYrKmLgTRYUbDmdZ5R8FpmRB7QtqwByswoa24izbfxpq46W-vWe0ro72zY9U_XxIJTmJ1cMbD3r6dfpDpJV1XcKYwwkP9CA3r77cvcky6crmq09XX-QDsx0S1S5bIV"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-red-600 px-4 py-1 border-2 border-black font-data-lg text-data-lg uppercase flex items-center gap-2 neo-brutal-shadow">
+<span class="w-3 h-3 bg-white rounded-full animate-pulse"></span>
+                    LIVE: UNILAG vs OAU
+                </div>
+</div>
+<!-- Bottom Sheet Overlay Container -->
+<div class="absolute inset-0 bg-[#0D1117]/90 z-20 flex flex-col justify-end" id="settings-overlay">
+<div class="w-full bg-[#0D1117] border-t-4 border-[#feae2c] p-md overflow-y-auto max-h-[90%]">
+<div class="flex justify-between items-center mb-md border-b-2 border-white/10 pb-sm">
+<h2 class="font-headline-md text-headline-md text-secondary-container uppercase">Match Settings</h2>
+<button class="material-symbols-outlined text-white hover:text-secondary-container transition-colors" data-icon="close">close</button>
+</div>
+<div class="space-y-lg">
+<!-- Stream Quality -->
+<section>
+<label class="font-label-caps text-label-caps text-surface-variant block mb-sm">Stream Quality</label>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-sm bg-secondary-container text-on-secondary-container border-2 border-on-background font-data-sm text-data-sm active-neo-press neo-brutal-shadow-gold">Auto</button>
+<button class="px-md py-sm bg-surface border-2 border-on-background text-on-background font-data-sm text-data-sm active-neo-press neo-brutal-shadow">1080p</button>
+<button class="px-md py-sm bg-surface border-2 border-on-background text-on-background font-data-sm text-data-sm active-neo-press neo-brutal-shadow">720p</button>
+<button class="px-md py-sm bg-surface border-2 border-on-background text-on-background font-data-sm text-data-sm active-neo-press neo-brutal-shadow opacity-60">480p</button>
+</div>
+</section>
+<!-- Audio Mix -->
+<section>
+<label class="font-label-caps text-label-caps text-surface-variant block mb-sm">Audio Mix</label>
+<div class="bg-[#1A1F26] p-md border-2 border-white/10 space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between text-data-sm font-data-sm text-white">
+<span>Game Audio</span>
+<span>85%</span>
+</div>
+<input class="w-full h-1 bg-surface-container rounded-lg appearance-none cursor-pointer" type="range" value="85"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-data-sm font-data-sm text-white">
+<span>Commentary</span>
+<span>60%</span>
+</div>
+<input class="w-full h-1 bg-surface-container rounded-lg appearance-none cursor-pointer" type="range" value="60"/>
+</div>
+</div>
+</section>
+<!-- Toggles Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-[#1A1F26] p-md border-2 border-white/10 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container" data-icon="chat">chat</span>
+<div>
+<p class="font-headline-sm font-bold text-white">Chat Overlay</p>
+<p class="text-xs text-outline">Visible over gameplay</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-on-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+</label>
+</div>
+<div class="bg-[#1A1F26] p-md border-2 border-white/10 flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary-container" data-icon="monitoring">monitoring</span>
+<div>
+<p class="font-headline-sm font-bold text-white">Live Data Feed</p>
+<p class="text-xs text-outline">Real-time K/D/A stats</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-on-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary-container"></div>
+</label>
+</div>
+</section>
+<!-- Picture in Picture -->
+<button class="w-full bg-primary-container text-white border-2 border-on-background py-md font-headline-md text-headline-md flex items-center justify-center gap-sm neo-brutal-shadow active-neo-press">
+<span class="material-symbols-outlined" data-icon="picture_in_picture_alt">picture_in_picture_alt</span>
+                            Minimize Stream (PiP)
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Meta Content (Additional Context) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="col-span-2 space-y-md">
+<div class="bg-surface border-4 border-on-background p-md neo-brutal-shadow">
+<div class="flex items-center gap-md mb-sm">
+<div class="bg-red-600 text-white px-2 py-0.5 text-xs font-bold uppercase">Live Stats</div>
+<h3 class="font-headline-sm font-bold text-on-background">Match Momentum</h3>
+</div>
+<div class="h-32 w-full bg-surface-container border-2 border-on-background flex items-end px-md gap-xs">
+<!-- Simplified Bar Chart Simulation -->
+<div class="w-full bg-secondary-container border-t-2 border-on-background" style="height: 40%"></div>
+<div class="w-full bg-secondary-container border-t-2 border-on-background" style="height: 60%"></div>
+<div class="w-full bg-secondary-container border-t-2 border-on-background" style="height: 45%"></div>
+<div class="w-full bg-primary border-t-2 border-on-background" style="height: 80%"></div>
+<div class="w-full bg-primary border-t-2 border-on-background" style="height: 70%"></div>
+<div class="w-full bg-primary border-t-2 border-on-background" style="height: 90%"></div>
+</div>
+</div>
+</div>
+<div class="space-y-md">
+<div class="bg-surface border-4 border-on-background p-md neo-brutal-shadow">
+<h3 class="font-label-caps text-label-caps text-outline mb-sm">Top Viewer</h3>
+<div class="flex items-center gap-sm">
+<div class="w-12 h-12 border-2 border-[#F5A623] p-0.5">
+<img alt="Top Fan" class="w-full h-full object-cover" data-alt="A profile illustration of a high-ranking fan in a digital sports community. The character wears a gold-rimmed VR headset and a premium collegiate hoodie. The color palette is dark with neon orange and gold highlights, symbolizing prestige and loyalty within the CampusArena esports ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBubEQEstNld4lqlwP8HvOBb33KxqmklLUkAhGR1UW1fLDyf7e8fU-jBVSHvX24ZtHCxAgM3YITv6OQMH6ILvG3Gsr3MLxHvG9MsLrzuqYYNjrOu_W0z0yTFFLXZWQz5VV_CjnO7JpdjnCfHZIYuXR493v4kQ32PzxCB49vO8XLmR24SFaUbkCGbSA0pvdeRoD861aMjqF1NjC23-KNMUW8NeGWKM36gJ4IQZnC378f8hEpw8QvZd13DbenvX1H2wd6OtuVQ1w3I8ff"/>
+</div>
+<div>
+<p class="font-data-lg text-data-lg text-on-background">Prince_Gamer</p>
+<p class="text-xs text-secondary font-bold uppercase">MVP DONOR</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Context) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-background py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline py-1 px-3 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.classList.contains('bg-surface')) {
+                    // Reset others
+                    this.parentElement.querySelectorAll('button').forEach(b => {
+                        b.classList.remove('bg-secondary-container', 'neo-brutal-shadow-gold');
+                        b.classList.add('bg-surface', 'neo-brutal-shadow');
+                    });
+                    // Select this
+                    this.classList.add('bg-secondary-container', 'neo-brutal-shadow-gold');
+                    this.classList.remove('bg-surface', 'neo-brutal-shadow');
+                }
+            });
+        });
+
+        // Close logic
+        const closeBtn = document.querySelector('[data-icon="close"]');
+        closeBtn.addEventListener('click', () => {
+            document.getElementById('settings-overlay').style.display = 'none';
+        });
+    </script>
+</body></html>

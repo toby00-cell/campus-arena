@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusArena - LIVE: UNILAG vs UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e0e3de",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "background": "#f7faf5",
+                    "surface-dim": "#d8dbd6",
+                    "on-primary-fixed-variant": "#005232",
+                    "on-primary-container": "#89d2a7",
+                    "secondary-fixed-dim": "#ffb955",
+                    "secondary-container": "#feae2c",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#404942",
+                    "tertiary": "#632526",
+                    "surface-container-low": "#f1f4ef",
+                    "on-secondary-fixed": "#291800",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e0e3de",
+                    "on-primary-fixed": "#002111",
+                    "on-background": "#191d19",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb3b1",
+                    "surface-bright": "#f7faf5",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#bfc9c0",
+                    "on-tertiary-fixed-variant": "#743232",
+                    "outline": "#707972",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#8dd6ab",
+                    "inverse-on-surface": "#eff2ec",
+                    "primary-fixed": "#a8f3c5",
+                    "on-tertiary-container": "#ffaeab",
+                    "surface-tint": "#206b47",
+                    "primary": "#004328",
+                    "tertiary-container": "#803b3b",
+                    "inverse-primary": "#8dd6ab",
+                    "tertiary-fixed": "#ffdad8",
+                    "on-secondary-container": "#6b4500",
+                    "surface-container-high": "#e6e9e4",
+                    "surface-container": "#ecefe9",
+                    "surface": "#f7faf5",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0a5c3a",
+                    "on-surface": "#191d19",
+                    "secondary": "#835500",
+                    "secondary-fixed": "#ffddb4",
+                    "on-tertiary-fixed": "#3c070b",
+                    "inverse-surface": "#2d312e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "gutter": "20px",
+                    "base": "8px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "xl": "80px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "data-sm": ["JetBrains Mono"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "data-lg": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "data-sm": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "data-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .live-pulse {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .neo-shadow-active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px rgba(25, 29, 25, 1);
+        }
+        .broadcast-booth {
+            background: linear-gradient(180deg, #191d19 0%, #002111 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #191d19; }
+        ::-webkit-scrollbar-thumb { background: #004328; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary selection:text-on-secondary">
+<!-- TopAppBar -->
+<nav class="w-full top-0 sticky bg-surface dark:bg-background border-b-4 border-on-background shadow-[4px_4px_0px_0px_rgba(25,29,25,1)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base z-50">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-headline-md">sports_esports</span>
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary uppercase tracking-tighter">CampusArena</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex gap-md font-label-caps text-label-caps uppercase text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Schedule</a>
+<a class="hover:text-primary transition-colors" href="#">Teams</a>
+<a class="hover:text-primary transition-colors" href="#">News</a>
+</div>
+<button class="material-symbols-outlined text-primary active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">notifications</button>
+</div>
+</nav>
+<main class="min-h-screen broadcast-booth text-white pb-24 md:pb-0">
+<!-- Tournament Prize Pool Ticker -->
+<div class="bg-secondary text-on-secondary-fixed py-1 border-b-2 border-on-background overflow-hidden whitespace-nowrap">
+<div class="inline-block animate-marquee font-data-sm text-data-sm uppercase tracking-widest px-md">
+                CURRENT TOURNAMENT PRIZE POOL: ₦2,500,000 • NEXT MATCH: UNILAG VS OAU @ 18:00 WAT • CHAMPIONSHIP FINALS TICKETS NOW AVAILABLE
+            </div>
+</div>
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-0 lg:h-[calc(100vh-120px)]">
+<!-- LEFT COLUMN: STREAM & STATS (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col border-r-2 border-on-background/30 h-full overflow-y-auto">
+<!-- Live Stream Player -->
+<div class="relative aspect-video bg-black w-full group">
+<img alt="Live Valorant Match" class="w-full h-full object-cover" data-alt="A high-intensity Valorant esports match displayed on a professional broadcast screen. The scene shows a first-person perspective of a tactical shooter game with vibrant neon ability effects like electric blue smokes and emerald green poison clouds. The UI includes intricate HUD elements and player health bars. The lighting is dramatic, capturing a tense competitive moment in a futuristic urban arena map, styled with high contrast and sharp details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMiKwPL9z_biXvApgVvwNcN9_On-4De6ABfU0PEu6mvPTi6onh2l_gQooT796ms5Pub76yWnF9G1fYT3s95zfVWWJSGo7zucnqFeXm5R-cY6DMjsgBU6Fv09i92A5nUv4X2vkhXkKbyHdwGHpqs5ONQm3DV1yikIZ2QkElmRztvJYBGBO1YcgqXB-SJntEJW56p1SsGE9YJCnbu8bYDxVyYqyIRVhw9MQpv5t3my4ZAsoicagf8-pxUFuekc0LQtIsxw5mbI1Xd_R"/>
+<!-- Overlays -->
+<div class="absolute top-4 left-4 flex gap-base">
+<span class="bg-error px-3 py-1 text-label-caps font-bold uppercase rounded-sm flex items-center gap-1 live-pulse">
+<span class="w-2 h-2 bg-white rounded-full"></span> LIVE
+                        </span>
+<span class="bg-on-background/80 backdrop-blur-md px-3 py-1 text-label-caps font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">visibility</span> 4.2K VIEWERS
+                        </span>
+</div>
+<!-- Stream Controls (Invisible until hover) -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-md">
+<div class="flex justify-between w-full items-center">
+<div class="flex gap-md">
+<button class="material-symbols-outlined text-white text-[32px]">play_arrow</button>
+<button class="material-symbols-outlined text-white text-[32px]">volume_up</button>
+</div>
+<div class="flex gap-md">
+<button class="material-symbols-outlined text-white text-[32px]">settings</button>
+<button class="material-symbols-outlined text-white text-[32px]">fullscreen</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Scoreboard Module -->
+<div class="p-md md:p-lg">
+<div class="grid grid-cols-3 items-center gap-md bg-on-background/50 border-4 border-on-background p-md neo-shadow mb-md">
+<!-- Team Left -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 md:w-24 md:h-24 border-4 border-primary bg-surface flex items-center justify-center rounded-sm mb-base">
+<img alt="UNILAG Logo" class="w-4/5 h-4/5 object-contain" data-alt="A minimalist and powerful university sports logo for UNILAG featuring a stylized maroon and gold crest with a torch and waves. The design is bold, geometric, and professional, rendered in a vector style suitable for a high-stakes esports broadcast. High contrast against a clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4rZvGshX-XU_9xOh3wMfYwpNYsSrJ3hKJkxGf-GQ0D8PuFyUAE_GBd78OX-V27wXT-pIHbqjI_j78OPydfc28QkikDA1ySSIvNVJI7Nx7irYLww86JgLphtGxkRZfmyDSZLyIT41C3HfMtkAK15kWDXrlgspCCxm6FK4Z6BVXTj9DhbJAPIDdnG_3rYrigywP3XB1Odr3dpfsCjFemgAgLu82VuVTuSfQlK2sltV88TsShkA9wLd5Hurw5B3r3VUP2b0UEEZuSN7G"/>
+</div>
+<h2 class="font-headline-md text-headline-md uppercase text-center text-primary-fixed">UNILAG</h2>
+<p class="font-label-caps text-on-surface-variant">MARINES</p>
+</div>
+<!-- Score Center -->
+<div class="flex flex-col items-center">
+<div class="font-data-lg text-[48px] md:text-[64px] tracking-tighter text-secondary flex items-center gap-md">
+<span>11</span>
+<span class="text-on-surface-variant text-[24px] font-bold">VS</span>
+<span>09</span>
+</div>
+<div class="bg-secondary-container/20 border-2 border-secondary px-4 py-1 mt-base">
+<span class="font-data-sm text-secondary uppercase">MATCH POINT</span>
+</div>
+</div>
+<!-- Team Right -->
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 md:w-24 md:h-24 border-4 border-tertiary bg-surface flex items-center justify-center rounded-sm mb-base">
+<img alt="UI Logo" class="w-4/5 h-4/5 object-contain" data-alt="A sophisticated university sports emblem for the University of Ibadan, featuring a heavy navy blue and silver color scheme. The icon includes an open book and a laurel wreath in a modern neo-brutalistic style with thick lines. High energy and prestigious feel for a competitive gaming event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaSmmzblBVbNo5pNcx53j2KdlbLg1897pJpf_fPYxUe26yDQiK6wP-ZO9ZiyVztfgqrzGqABzMm-JJTSCJNFDxRSVAeQfSP8eBrNQTfW-uGbywxvEJTlZ54CBFjtIgsXMB2wHjQa8sZAxYqYq6seqx0IB5wgH8Rz1gYVKsYrw6qZuy_jGZC0a2Cn6Vx9UDgECicMpRB48vVRJPkbr3g7gY1-VLPHWM9ueAYyuzeH6WW5IpVR0tToiDiOG6I60VemePLU7DRyCE3A0t"/>
+</div>
+<h2 class="font-headline-md text-headline-md uppercase text-center text-tertiary-fixed">UI</h2>
+<p class="font-label-caps text-on-surface-variant">VANGUARDS</p>
+</div>
+</div>
+<!-- Map Rotation & Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Map Selection -->
+<div class="bg-primary/20 border-2 border-primary p-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 bg-primary text-on-primary font-label-caps">MAP 3: BREEZE</div>
+<h3 class="font-headline-md text-headline-md uppercase mb-sm">CURRENT MAP</h3>
+<div class="flex gap-sm">
+<div class="w-full h-32 border-2 border-on-background relative group">
+<img alt="Map Breeze" class="w-full h-full object-cover" data-alt="An overhead cinematic shot of a tropical island fortress map called Breeze from a tactical shooter game. The scene features white sandy beaches, turquoise water, and ancient stone ruins under a bright sunny sky. The style is crisp and detailed, showing tactical points of interest for an esports map overview." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB64RcRVEAKMGRgA9cA_N-kwCCH2WuQfb6s_QbA1RJmm_wfOORe-mSZRJZST4pJh8t006ItZjAV9IWv1tSoZg-v6cTsD2eGWfNplIJFIAuzWWpVPl5pmOdpNAgpTfWsVw6vaPRYgEgSm6DrlxmtQr9mymlAwfaH1QgR6RkmfMSdFfgkmcfbrQqgU5z2TAhZcGlGas7xKx9_gyUGRFcA-VY3KieyK4K0GykuyYw_YbVdBPICiN3d2X-K8TL3LZVCz84brYDdkyTTNx4X"/>
+<div class="absolute inset-0 bg-primary/40 flex items-center justify-center font-bold text-white uppercase italic">IN PROGRESS</div>
+</div>
+</div>
+</div>
+<!-- Mini Leaderboard -->
+<div class="bg-on-background/40 border-2 border-outline p-md">
+<h3 class="font-headline-md text-headline-md uppercase mb-sm">TOP FRAGGER</h3>
+<div class="flex items-center gap-md">
+<div class="relative">
+<div class="w-16 h-16 border-4 border-[#9333EA] overflow-hidden rounded-full">
+<img alt="Player" class="w-full h-full object-cover" data-alt="A professional headshot of a focused young Nigerian gamer wearing high-end gaming headphones and a team jersey. The lighting is dramatic and moody with purple rim-light. He has a determined expression. High-quality photography for an esports athlete profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMuBXaJsQbuc_frje7J2ddcEIzmRrrujIN0XZx6ULqC0Dk4bhTGFULCTdaSmegq_7XFC6qpu0pYGW8DjuOKjzjK_M2Ci2XxwGrFxnVOdGDr0jY5RTLj6mtx7mjD8g6VhHAehRFXOtiJfLiFJ1HXtW6aWMLNDuIroLsZi-YSZd7TY9NDUwUd1auJfSkunpSIeGjCDv3IGNH0L9clWyAMmOMX4v-m8Pn6w3UIbNsflRIWWmfz32g47oscOu-Ig-DA6lKwc0sxZCY_HlY"/>
+</div>
+<span class="absolute -bottom-1 -right-1 bg-[#9333EA] text-white text-[10px] font-bold px-1 uppercase">LEGEND</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary-fixed">T0bi_Viper</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant uppercase">K/D: 24 / 12 / 05</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: CHAT (4 Cols) -->
+<div class="lg:col-span-4 bg-on-background/20 flex flex-col h-full border-l-2 border-on-background/30">
+<div class="p-md border-b-2 border-on-background/30 bg-on-background/40 flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md uppercase">ARENA CHAT</h3>
+<div class="flex gap-sm">
+<button class="material-symbols-outlined text-outline">group</button>
+<button class="material-symbols-outlined text-outline">settings</button>
+</div>
+</div>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-md space-y-md" id="chat-container">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-base">
+<span class="font-bold text-secondary text-label-caps uppercase">System:</span>
+<span class="text-body-md text-on-surface-variant italic">Welcome to the Grand Finals Live Chat! Keep it respectful.</span>
+</div>
+</div>
+<!-- Chat Entry 1 -->
+<div class="group flex gap-sm items-start">
+<div class="w-8 h-8 rounded-full border-2 border-secondary overflow-hidden shrink-0">
+<img alt="User" class="w-full h-full object-cover" data-alt="A portrait of a smiling young university student wearing a tech-focused hoodie, styled as a circular profile avatar with high-key lighting and a vibrant yellow background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4L19qcJ3E_K7zDZpFXyCxAsrE9C_KBzoYGRjP3nu9FdLgpAeiDM5YmH2vekG1cKUlJCfgC8SLBNMpJPggbtyApGuADJbPsm8ZXFiB6Mr6LX1-NKL0rCrELL6voaMW14pgj-mh6WVHOo9JHFUjRQkJ9zJhuhmJQtzjwtyRUZONdjlz-qEF28QyoNh9--VZYQDmfuscwCd2jRNM39EEOGBx2Mivybrl7QUny5ZdTSX-_nO1A8PwxMaUzvUuKYbLmdmBF7A8LWqyj8u2"/>
+</div>
+<div>
+<p class="font-bold text-secondary-fixed text-label-caps">Lekan_Gamer</p>
+<p class="text-body-md bg-on-background/40 p-2 rounded-sm border-l-2 border-secondary mt-xs">UNILAG Marines going all the way! 🌊🔱</p>
+</div>
+</div>
+<!-- Chat Entry 2 -->
+<div class="group flex gap-sm items-start">
+<div class="w-8 h-8 rounded-full border-2 border-tertiary overflow-hidden shrink-0">
+<img alt="User" class="w-full h-full object-cover" data-alt="A close-up profile picture of a young woman with a focused expression, wearing colorful esports team apparel. Cinematic lighting with teal and orange highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW2V6M9HwV45d4-Afdxg-94NV2ojIp6JsPBWvxidbxX_uVkuBeyQWjNBe_vxDNoAemt9t0gfDgwEC5VNl8BEYUPRF0lKZflSxKSPS82fZpZuleXx9t_Gds1zbn-XOCdEYTdGqMehKX24QqzaT8KupvJmsNc9nG9SbpnHoTUh_8YOX0sT65Y1KzsFY9HANRJr-QSBxnYZ_rLYVlUn7WnLRP3RBs7LNxrBhdDQadikR_bStfiAnNz1GZ9R-UleUitYi-Wf4vaLK6Jq4b"/>
+</div>
+<div>
+<p class="font-bold text-tertiary-fixed text-label-caps">IbadanQueen</p>
+<p class="text-body-md bg-on-background/40 p-2 rounded-sm border-l-2 border-tertiary mt-xs">Vanguards never retreat! Let's go UI! 🛡️</p>
+</div>
+</div>
+<!-- Chat Entry 3 (Reaction) -->
+<div class="group flex gap-sm items-start">
+<div class="w-8 h-8 rounded-full border-2 border-primary overflow-hidden shrink-0">
+<img alt="User" class="w-full h-full object-cover" data-alt="A sharp profile shot of a young man with a modern hairstyle against a dark background with blue neon lights, professional and clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwLGVrDhjT8tLBULt38DBXi2_twy7i69kBdrPleblcQ3l-UuiheMu3UmWQrMp-PyqdYptqyu5UXOsPajes-BGCrK_uIqOwIuotsZg0tD6rZF1L7AH8dUNBHopYHIAnp-DuTuVPshBqlT9WlTx-GpD1Q4WSkmOQwSFLZs_RoF3lLijEtmFTMglOEZUJs_X2a-5iJdxg761XcRgY8PBE_Btz1XewzzQPebhBeFj2eN4xdZxoZ0Io0xDf1x7iFB3jLRHCFWybgy6hs6yp"/>
+</div>
+<div>
+<p class="font-bold text-primary-fixed text-label-caps">CampusMVP</p>
+<p class="text-body-md bg-on-background/40 p-2 rounded-sm border-l-2 border-primary mt-xs">Tobi is cracked today! That clutch was insane! 🔥🔥</p>
+</div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-md bg-on-background/40 border-t-2 border-on-background/30">
+<div class="flex flex-wrap gap-sm mb-sm">
+<button class="bg-on-background px-3 py-1 text-[18px] border border-outline hover:border-primary transition-all active:scale-90">🔥</button>
+<button class="bg-on-background px-3 py-1 text-[18px] border border-outline hover:border-primary transition-all active:scale-90">🏆</button>
+<button class="bg-on-background px-3 py-1 text-[18px] border border-outline hover:border-primary transition-all active:scale-90">😱</button>
+<button class="bg-on-background px-3 py-1 text-[18px] border border-outline hover:border-primary transition-all active:scale-90">GG</button>
+</div>
+<div class="flex items-center gap-sm">
+<input class="flex-1 bg-on-background border-2 border-outline focus:border-primary focus:ring-0 text-white font-body-md px-md py-sm" placeholder="Send a message..." type="text"/>
+<button class="bg-primary text-on-primary p-sm neo-shadow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-background py-2 px-margin-mobile border-t-4 border-on-background z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-background py-1 px-3 rounded-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-label-caps text-label-caps">Games</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-caps text-label-caps">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-1 px-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Ticker Animation Reset
+        const ticker = document.querySelector('.animate-marquee');
+        let tickerPos = 0;
+        function updateTicker() {
+            tickerPos -= 1;
+            if (tickerPos < -ticker.offsetWidth) {
+                tickerPos = window.innerWidth;
+            }
+            ticker.style.transform = `translateX(${tickerPos}px)`;
+            requestAnimationFrame(updateTicker);
+        }
+        updateTicker();
+
+        // Chat Interaction Simulation
+        const chatInput = document.querySelector('input[type="text"]');
+        const chatBtn = document.querySelector('button .material-symbols-outlined:contains("send")')?.parentElement || document.querySelector('button:has(.material-symbols-outlined)');
+        const chatContainer = document.getElementById('chat-container');
+
+        if(chatBtn) {
+            chatBtn.addEventListener('click', () => {
+                const text = chatInput.value.trim();
+                if (text) {
+                    const message = document.createElement('div');
+                    message.className = 'group flex gap-sm items-start opacity-0 translate-y-4 transition-all duration-300';
+                    message.innerHTML = `
+                        <div class="w-8 h-8 rounded-full border-2 border-primary overflow-hidden shrink-0">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-primary-fixed text-label-caps">You</p>
+                            <p class="text-body-md bg-on-background/40 p-2 rounded-sm border-l-2 border-primary mt-xs">${text}</p>
+                        </div>
+                    `;
+                    chatContainer.appendChild(message);
+                    chatInput.value = '';
+                    setTimeout(() => {
+                        message.classList.remove('opacity-0', 'translate-y-4');
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                    }, 50);
+                }
+            });
+        }
+
+        // Emoji buttons interaction
+        document.querySelectorAll('.mb-sm button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                chatInput.value += btn.textContent;
+                chatInput.focus();
+            });
+        });
+
+        // Sticky Header Drop Shadow interaction
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body></html>
