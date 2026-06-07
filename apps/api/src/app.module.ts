@@ -12,6 +12,8 @@ import { LeaderboardModule } from './modules/leaderboard/leaderboard.module';
 import { RatingsModule } from './modules/ratings/ratings.module';
 import { TournamentsModule } from './modules/tournaments/tournaments.module';
 import { GameModule } from './modules/game/game.module';
+import { WhotModule } from './modules/games/whot/whot.module';
+import { HealthController } from './health/health.controller';
 
 @Module({
   imports: [
@@ -27,6 +29,8 @@ import { GameModule } from './modules/game/game.module';
     RatingsModule,
     TournamentsModule,
     GameModule,
+    WhotModule,
   ],
+  controllers: [HealthController],
 })
 export class AppModule {}

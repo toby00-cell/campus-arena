@@ -1,41 +1,18 @@
-# CampusArena Monorepo
+# CampusArena
 
-Multi-campus gaming & leaderboard platform for Nigerian universities.
+Nigerian university multi-campus gaming platform.
 
-> ⚠️ **This scaffold is generated as source files only.** It is not executed by the
-> Lovable preview (which runs TanStack Start). Clone the repo locally and run it
-> with the commands below.
+## Prerequisites
 
-## Stack
+- Node 18+
+- Bun
+- Docker Desktop
 
-- **Monorepo:** Turborepo + pnpm workspaces
-- **Backend:** NestJS 10, TypeORM, PostgreSQL 15, Redis 7, BullMQ, Socket.IO
-- **Web:** Next.js 14 (App Router), Tailwind CSS, TanStack Query
-- **Mobile:** Expo (React Native 0.74), Expo Router
-- **Shared:** TypeScript types, ESLint, Prettier
-
-## Layout
-
-```
-campusarena/
-├── apps/
-│   ├── api/          # NestJS backend
-│   ├── web/          # Next.js 14 web app
-│   └── mobile/       # Expo React Native app
-├── packages/
-│   ├── shared/       # Shared TS types & DTOs
-│   ├── eslint-config/
-│   └── tsconfig/
-├── turbo.json
-├── pnpm-workspace.yaml
-└── package.json
-```
-
-## Quick start (local)
+## Quick Start
 
 ```bash
-# 1. Install
-corepack enable && pnpm install
+# 1. Install dependencies
+bun install
 
 # 2. Start Postgres + Redis
 docker compose up -d
@@ -45,23 +22,109 @@ cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env.local
 cp apps/mobile/.env.example apps/mobile/.env
 
-# 4. Migrate database (creates users, universities, game_ratings, matches)
-pnpm --filter @campusarena/api migration:run
+# 4. Run database migrations
+cd apps/api && bun run migration:run && cd ../..
 
-# 5. Run everything
-pnpm dev
+# 5. Start all services
+bun run dev
 ```
 
-API: http://localhost:4000 · Web: http://localhost:3000 · Mobile: `pnpm --filter mobile start`
+API: http://localhost:4000 · Web: http://localhost:3000
 
-## What's included in v0 scaffold
+## Environment Variables
 
-- Folder structure for all three apps
-- NestJS bootstrap with `users`, `universities`, `game-ratings`, `matches` modules
-- TypeORM entities + a single initial migration matching PRD §13
-- Next.js 14 app skeleton with auth/profile/leaderboard route stubs
-- Expo app skeleton with tab navigation stubs
-- Docker Compose for Postgres + Redis
-- Shared types package
+### API (apps/api/.env)
+| Variable | Description | Default |
+|----------|-------------|---------|
+| NODE_ENV | Environment | production |
+| PORT | Server port | 4000 |
+| DATABASE_URL | PostgreSQL connection string | postgres://campusarena:campusarena@localhost:5432/campusarena |
+| REDIS_URL | Redis connection string | redis://localhost:6379 |
+| JWT_SECRET | JWT signing secret | change-me-in-production |
+| JWT_REFRESH_SECRET | JWT refresh token secret | change-me-in-production |
+| JWT_EXPIRES_IN | Access token expiry | 15m |
+| JWT_REFRESH_EXPIRES_IN | Refresh token expiry | 30d |
+| GOOGLE_CLIENT_ID | Google OAuth client ID | |
+| GOOGLE_CLIENT_SECRET | Google OAuth client secret | |
 
-Design reference (Stitch screens) lives in `/design-reference/`.
+### Web (apps/web/.env.local)
+| Variable | Description | Default |
+|----------|-------------|---------|
+| NEXT_PUBLIC_API_URL | API base URL | http://localhost:4000/api/v1 |
+| NEXT_PUBLIC_WS_URL | WebSocket URL | ws://localhost:4000 |
+
+### Mobile (apps/mobile/.env)
+| Variable | Description | Default |
+|----------|-------------|---------|
+| EXPO_PUBLIC_API_URL | API base URL | http://localhost:4000/api/v1 |
+| EXPO_PUBLIC_WS_URL | WebSocket URL | ws://localhost:4000 |
+
+## API Endpoints
+
+### Health
+- `GET /api/v1/health` - Health check
+
+### Auth
+- `POST /api/v1/auth/register` - Register new user
+- `POST /api/v1/auth/login` - Login user
+- `POST /api/v1/auth/refresh` - Refresh access token
+- `GET /api/v1/auth/me` - Get current user profile
+
+### Users
+- `GET /api/v1/users/:id` - Get user by ID
+- `PUT /api/v1/users/:id` - Update user profile
+
+### Universities
+- `GET /api/v1/universities` - List all universities
+- `GET /api/v1/universities/:id` - Get university by ID
+
+### Leaderboard
+- `GET /api/v1/leaderboard/global` - Global leaderboard
+- `GET /api/v1/leaderboard/university/:id` - University leaderboard
+- `GET /api/v1/leaderboard/nearby` - Nearby players
+
+### Matches
+- `GET /api/v1/matches` - List matches
+- `GET /api/v1/matches/:id` - Get match by ID
+- `POST /api/v1/matches` - Create match
+- `PUT /api/v1/matches/:id` - Update match
+
+### Tournaments
+- `GET /api/v1/tournaments` - List tournaments
+- `GET /api/v1/tournaments/:id` - Get tournament by ID
+- `POST /api/v1/tournaments` - Create tournament
+- `POST /api/v1/tournaments/:id/register` - Register for tournament
+
+## Architecture
+
+```
+┌─────────────┐
+│   Web App   │ (Next.js 14)
+│  (Port 3000)│
+└──────┬──────┘
+       │ HTTP/WS
+       ↓
+┌─────────────┐
+│   API Server│ (NestJS 10)
+│  (Port 4000)│
+└──────┬──────┘
+       │
+   ┌───┴───┐
+   ↓       ↓
+┌─────┐ ┌─────┐
+│PostgreSQL│ │Redis│
+│ :5432│ │ :6379│
+└─────┘ └─────┘
+```
+
+## Game Catalog
+
+- **Chess** - Classic chess with real-time gameplay
+- **Whot!** - Nigerian card game
+- **Ludo** - Classic board game
+- **CoD Hub** - Call of Duty coordination hub
+- **Free Fire Hub** - Free Fire coordination hub
+- **FIFA Hub** - FIFA coordination hub
+- **Scrabble** - Word game
+- **Draughts** - Checkers
+- **Campus Wordle** - Campus-themed word puzzle

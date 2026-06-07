@@ -1,4 +1,16 @@
 import { Stack } from 'expo-router';
+import { useAuthStore } from '../src/store/auth.store';
+
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerStyle: { backgroundColor: '#0a0a0a' }, headerTintColor: '#fff' }} />;
+  const token = useAuthStore((state) => state.token);
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="auth/login" options={{ headerShown: false }} />
+      <Stack.Screen name="auth/register" options={{ headerShown: false }} />
+      <Stack.Screen name="game/find-match" options={{ headerShown: false }} />
+      <Stack.Screen name="game/chess/[match_id]" options={{ headerShown: false }} />
+    </Stack>
+  );
 }

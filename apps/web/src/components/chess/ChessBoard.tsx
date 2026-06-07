@@ -12,7 +12,7 @@ interface ChessBoardProps {
   isMyTurn: boolean;
 }
 
-const PIECE_SYMBOLS: Record<string, string> = {
+const PIECE_SYMBOLS: Record<string, Record<string, string>> = {
   w: { p: '♙', n: '♘', b: '♗', r: '♖', q: '♕', k: '♔' },
   b: { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' },
 };
@@ -36,7 +36,7 @@ export default function ChessBoard({
 
     if (selectedSquare) {
       if (validMoves.includes(square)) {
-        const piece = chess.get(selectedSquare);
+        const piece = chess.get(selectedSquare as any);
         if (piece?.type === 'p' && (square[1] === '8' || square[1] === '1')) {
           onMove(selectedSquare, square, 'q');
         } else {
@@ -45,22 +45,22 @@ export default function ChessBoard({
         setSelectedSquare(null);
         setValidMoves([]);
       } else {
-        const piece = chess.get(square);
+        const piece = chess.get(square as any);
         if (piece && piece.color === (orientation === 'white' ? 'w' : 'b')) {
           setSelectedSquare(square);
-          const moves = chess.moves({ square, verbose: true });
-          setValidMoves(moves.map((m) => m.to));
+          const moves = chess.moves({ square: square as any, verbose: true });
+          setValidMoves(moves.map((m: any) => m.to));
         } else {
           setSelectedSquare(null);
           setValidMoves([]);
         }
       }
     } else {
-      const piece = chess.get(square);
+      const piece = chess.get(square as any);
       if (piece && piece.color === (orientation === 'white' ? 'w' : 'b')) {
         setSelectedSquare(square);
-        const moves = chess.moves({ square, verbose: true });
-        setValidMoves(moves.map((m) => m.to));
+        const moves = chess.moves({ square: square as any, verbose: true });
+        setValidMoves(moves.map((m: any) => m.to));
       }
     }
   };

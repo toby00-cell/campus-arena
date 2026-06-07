@@ -25,11 +25,12 @@ export class ChessAnalysisService {
       throw new Error('Match not found or not a chess game');
     }
 
-    const chess = new Chess();
-    const pgnMoves = chess.loadPgn(match.pgn);
-    if (!pgnMoves) {
+    if (!match.pgn || match.pgn.trim() === '') {
       throw new Error('Invalid PGN');
     }
+
+    const chess = new Chess();
+    chess.loadPgn(match.pgn);
 
     const moveLog = match.move_log as Array<{
       from: string;
@@ -110,8 +111,8 @@ export class ChessAnalysisService {
 
   private evaluateMove(chess: Chess, from: string, to: string): number {
     const beforeFen = chess.fen();
-    
-    const piece = chess.get(from);
+
+    const piece = chess.get(from as import('chess.js').Square);
     if (!piece) return 0;
 
     const pieceValues: Record<string, number> = {
@@ -123,7 +124,7 @@ export class ChessAnalysisService {
       k: 20000,
     };
 
-    const toPiece = chess.get(to);
+    const toPiece = chess.get(to as import('chess.js').Square);
     const captureValue = toPiece ? pieceValues[toPiece.type] : 0;
 
     const moveResult = chess.move({ from, to });
