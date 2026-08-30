@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { useAuthStore } from '../src/store/auth.store';
 
 export default function RootLayout() {
-  const token = useAuthStore((state) => state.token);
+  const token = useAuthStore((state: any) => state.token);
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

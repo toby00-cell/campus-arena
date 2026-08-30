@@ -5,6 +5,7 @@ export class Match {
   @PrimaryGeneratedColumn('uuid') id!: string;
   @Column({ length: 30 }) game_type!: string;
   @Column({ length: 20, nullable: true }) time_control?: string;
+  @Column({ length: 20, nullable: true }) status?: string;
   @Column('uuid', { nullable: true }) player_1_id?: string;
   @Column('uuid', { nullable: true }) player_2_id?: string;
   @Column({ length: 20, nullable: true }) result?: string;

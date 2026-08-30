@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useAuthStore } from '../../../src/store/auth.store';
+import { useAuthStore } from '../../src/store/auth.store';
 
 export default function ProfileScreen() {
   const router = useRouter();

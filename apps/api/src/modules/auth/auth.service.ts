@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { User } from '../users/user.entity';
 import { University } from '../universities/university.entity';
+import { UsersService } from '../users/users.service';
 
 @Injectable()
 export class AuthService {
@@ -14,6 +15,7 @@ export class AuthService {
     @InjectRepository(University)
     private universitiesRepository: Repository<University>,
     private jwtService: JwtService,
+    private usersService: UsersService,
   ) {}
 
   async register(registerDto: {
@@ -25,19 +27,6 @@ export class AuthService {
   }) {
     const { email, username, password, university_id, student_level } = registerDto;
 
-    // Check if user already exists
-    const existingUser = await this.usersRepository.findOne({
-      where: [{ email }, { username }],
-    });
-    if (existingUser) {
-      if (existingUser.email === email) {
-        throw new ConflictException('Email already registered');
-      }
-      if (existingUser.username === username) {
-        throw new ConflictException('Username already taken');
-      }
-    }
-
     // Check if university exists
     const university = await this.universitiesRepository.findOne({
       where: { id: university_id },
@@ -46,10 +35,22 @@ export class AuthService {
       throw new NotFoundException('University not found');
     }
 
-    // Hash password
+    // Check for duplicate email
+    const existingEmail = await this.usersService.findByEmail(email);
+    if (existingEmail) {
+      throw new ConflictException('Email already registered');
+    }
+
+    // Check for duplicate username
+    const existingUsername = await this.usersService.findByUsername(username);
+    if (existingUsername) {
+      throw new ConflictException('Username already taken');
+    }
+
+    // Hash password with bcrypt cost 12
     const password_hash = await bcrypt.hash(password, 12);
 
-    // Create user
+    // Create user with hashed password
     const user = this.usersRepository.create({
       email,
       username,
@@ -74,27 +75,41 @@ export class AuthService {
     };
   }
 
+  async validateUser(email: string, password: string) {
+    const user = await this.usersService.findByEmail(email);
+    if (!user || !user.password_hash) throw new UnauthorizedException('Invalid email or password');
+
+    // Must compare against password_hash column
+    const isValid = await bcrypt.compare(password, user.password_hash);
+    if (!isValid) throw new UnauthorizedException('Invalid email or password');
+
+    return user;
+  }
+
   async login(loginDto: { email: string; password: string }) {
     const { email, password } = loginDto;
 
-    // Find user by email
-    const user = await this.usersRepository.findOne({
-      where: { email },
-      relations: ['university'],
-    });
+    // Find user by email (includes password_hash)
+    const user = await this.usersService.findByEmail(email);
 
     if (!user || !user.password_hash) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Invalid email or password');
     }
 
     // Verify password
     const isPasswordValid = await bcrypt.compare(password, user.password_hash);
     if (!isPasswordValid) {
-      throw new UnauthorizedException('Invalid credentials');
+      throw new UnauthorizedException('Invalid email or password');
     }
 
+    // Load university relation
+    const userWithRelations = await this.usersRepository.findOne({
+      where: { id: user.id },
+      relations: ['university'],
+    });
+
     // Generate tokens
-    const tokens = await this.generateTokens(user);
+    const tokens = await this.generateTokens(userWithRelations || user);
 
     // Save refresh token
     user.refresh_token = tokens.refresh_token;
@@ -103,7 +118,7 @@ export class AuthService {
     return {
       access_token: tokens.access_token,
       refresh_token: tokens.refresh_token,
-      user: this.sanitizeUser(user),
+      user: this.sanitizeUser(userWithRelations || user),
     };
   }
 
@@ -142,17 +157,11 @@ export class AuthService {
     }
   }
 
-  async validateUser(userId: string) {
-    const user = await this.usersRepository.findOne({
-      where: { id: userId },
-      relations: ['university'],
-    });
-
-    if (!user) {
-      throw new UnauthorizedException('User not found');
-    }
-
-    return this.sanitizeUser(user);
+  async getMe(userId: string) {
+    const user = await this.usersService.findById(userId);
+    if (!user) throw new NotFoundException('User not found');
+    const { password_hash, refresh_token, ...safeUser } = user as any;
+    return safeUser;
   }
 
   private async generateTokens(user: User) {

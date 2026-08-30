@@ -62,14 +62,16 @@ export function setupNotificationListeners() {
       shouldShowAlert: true,
       shouldPlaySound: true,
       shouldSetBadge: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
     }),
   });
 
-  Notifications.addNotificationReceivedListener((notification) => {
+  Notifications.addNotificationReceivedListener((notification: any) => {
     console.log('Notification received:', notification);
   });
 
-  Notifications.addNotificationResponseReceivedListener((response) => {
+  Notifications.addNotificationResponseReceivedListener((response: any) => {
     console.log('Notification response:', response);
     // Handle navigation based on notification data
     const data = response.notification.request.content.data;

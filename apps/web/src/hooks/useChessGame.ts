@@ -32,26 +32,30 @@ export function useChessGame({ matchId, userId }: UseChessGameProps) {
   const [capturedByBlack, setCapturedByBlack] = useState<string[]>([]);
   const reconnectTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+  const API_URL = process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:4000';
 
   useEffect(() => {
+    const token = localStorage.getItem('access_token');
     const newSocket = io(API_URL, {
-      transports: ['websocket'],
-      query: { match_id: matchId, user_id: userId },
+      path: '/socket.io',
+      auth: { token },
+      transports: ['websocket', 'polling'],
     });
 
     newSocket.on('connect', () => {
       console.log('Connected to game server');
+      newSocket.emit('join_game', { match_id: matchId });
       setSocket(newSocket);
     });
 
-    newSocket.on('joined', (data) => {
-      console.log('Joined game:', data);
+    newSocket.on('game_started', (data) => {
+      console.log('Game started:', data);
+      setMyColor(data.your_color);
       setChess(new Chess(data.fen));
       setGameState({
         fen: data.fen,
         pgn: data.pgn,
-        clocks: { player1_ms: 600000, player2_ms: 600000 },
+        clocks: data.clocks,
         next_turn: 1,
         check: false,
         game_over: false,
@@ -77,7 +81,6 @@ export function useChessGame({ matchId, userId }: UseChessGameProps) {
 
     newSocket.on('error', (data) => {
       console.error('Game error:', data.message);
-      alert(data.message);
     });
 
     newSocket.on('disconnect', () => {
@@ -113,23 +116,15 @@ export function useChessGame({ matchId, userId }: UseChessGameProps) {
     (from: string, to: string, promotion?: string) => {
       if (!socket) return;
 
-      const moveResult = chess.move({ from, to, promotion });
-      if (moveResult) {
-        setChess(new Chess(chess.fen()));
-        setLastMove({ from, to });
-        setMoveHistory((prev) => [...prev, moveResult.san]);
-
-        socket.emit('make_move', {
-          match_id: matchId,
-          from,
-          to,
-          promotion,
-        });
-      } else {
-        chess.undo();
-      }
+      console.log(`Emitting move: ${from} -> ${to}`);
+      socket.emit('make_move', {
+        match_id: matchId,
+        from,
+        to,
+        promotion,
+      });
     },
-    [socket, chess, matchId]
+    [socket, matchId]
   );
 
   const offerDraw = useCallback(() => {

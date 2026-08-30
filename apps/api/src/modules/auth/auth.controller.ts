@@ -1,5 +1,6 @@
-import { Controller, Post, Get, Body, UseGuards, Request } from '@nestjs/common';
+import { Controller, Post, Get, Body, UseGuards, Request, NotFoundException } from '@nestjs/common';
 import { AuthService } from './auth.service';
+import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshDto } from './dto/refresh.dto';
@@ -7,7 +8,7 @@ import { JwtAuthGuard } from './guards/jwt-auth.guard';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) {}
+  constructor(private authService: AuthService, private usersService: UsersService) {}
 
   @Post('register')
   async register(@Body() registerDto: RegisterDto) {
@@ -26,7 +27,16 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  async getProfile(@Request() req: any) {
-    return req.user;
+  async getMe(@Request() req: any) {
+    try {
+      const userId = req.user?.sub || req.user?.id;
+      const user = await this.usersService.findById(userId);
+      if (!user) throw new NotFoundException('User not found');
+      const { password_hash, refresh_token, ...safe } = user as any;
+      return safe;
+    } catch (err: any) {
+      console.error('getMe failed:', err.message);
+      throw err;
+    }
   }
 }

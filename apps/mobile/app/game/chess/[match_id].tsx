@@ -7,7 +7,7 @@ export default function ChessGameScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const matchId = params.match_id as string;
-  const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state: any) => state.user);
 
   const [fen, setFen] = useState('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
   const [player1Time, setPlayer1Time] = useState(600);

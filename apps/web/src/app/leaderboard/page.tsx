@@ -107,6 +107,26 @@ export default function LeaderboardPage() {
   const universityEntries = universityLeaderboard || [];
   const myUniversityEntries = myUniversityLeaderboard || [];
 
+  // Helper function for safe number formatting
+  const safeFormatNumber = (num: number | null | undefined): string => {
+    if (num === null || num === undefined) return '0';
+    try {
+      return num.toLocaleString();
+    } catch {
+      return '0';
+    }
+  };
+
+  // Helper function for safe string operations
+  const safeSlice = (str: string | null | undefined, start: number, end?: number): string => {
+    if (!str) return 'NA';
+    try {
+      return str.slice(start, end).toUpperCase();
+    } catch {
+      return 'NA';
+    }
+  };
+
   const renderGlobalLeaderboard = () => (
     <div className="border-4 border-[#191d19] bg-[#f7faf5] shadow-none overflow-hidden">
       <div className="grid grid-cols-12 bg-[#191d19] text-white py-3 px-4 text-xs font-bold uppercase tracking-widest">
@@ -117,7 +137,13 @@ export default function LeaderboardPage() {
         <div className="col-span-2 text-right">Rating</div>
       </div>
       <div className="divide-y-2 divide-[#191d19]">
-        {globalEntries.map((entry, index) => {
+        {globalEntries.length === 0 ? (
+          <div className="py-12 text-center text-[#404942]">
+            <p className="text-lg font-bold">No players yet.</p>
+            <p className="text-sm mt-2">Be the first to play!</p>
+          </div>
+        ) : (
+          globalEntries.map((entry, index) => {
           const isTop3 = index < 3;
           const podiumColor = index === 0 ? '#F5A623' : index === 1 ? '#C0C0C0' : index === 2 ? '#CD7F32' : undefined;
           const bgColor = isTop3 ? 'bg-[#f7faf5]' : index % 2 === 0 ? 'bg-[#f1f4ef]' : 'bg-[#e0e3de]';
@@ -141,7 +167,7 @@ export default function LeaderboardPage() {
                   {entry.avatar_url ? (
                     <img src={entry.avatar_url} alt={entry.username} className="w-full h-full object-cover" />
                   ) : (
-                    entry.username.slice(0, 2).toUpperCase()
+                    safeSlice(entry.username, 0, 2)
                   )}
                 </div>
                 <div>
@@ -158,20 +184,20 @@ export default function LeaderboardPage() {
                 </span>
               </div>
               <div className="col-span-1 text-center font-mono text-sm">
-                {entry.wins}/{entry.losses}
+                {(entry.wins ?? 0)}/{(entry.losses ?? 0)}
               </div>
               <div className="col-span-2 flex flex-col items-end">
-                <span className="text-lg font-mono font-bold">{entry.rating}</span>
-                <div className={`flex items-center gap-1 text-xs ${entry.trend >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
+                <span className="text-lg font-mono font-bold">{entry.rating ?? 0}</span>
+                <div className={`flex items-center gap-1 text-xs ${(entry.trend ?? 0) >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
                   <span className="material-symbols-outlined text-sm">
-                    {entry.trend > 0 ? 'trending_up' : entry.trend < 0 ? 'trending_down' : 'horizontal_rule'}
+                    {(entry.trend ?? 0) > 0 ? 'trending_up' : (entry.trend ?? 0) < 0 ? 'trending_down' : 'horizontal_rule'}
                   </span>
-                  <span className="font-mono">{entry.trend > 0 ? '+' : ''}{entry.trend}</span>
+                  <span className="font-mono">{(entry.trend ?? 0) > 0 ? '+' : ''}{entry.trend ?? 0}</span>
                 </div>
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
       {hasGlobalNext && (
         <button
@@ -192,7 +218,13 @@ export default function LeaderboardPage() {
         <div className="col-span-4 text-right">Points / Trend</div>
       </div>
       <div className="divide-y-2 divide-[#191d19]">
-        {universityEntries.map((entry, index) => {
+        {universityEntries.length === 0 ? (
+          <div className="py-12 text-center text-[#404942]">
+            <p className="text-lg font-bold">No universities yet.</p>
+            <p className="text-sm mt-2">Be the first to represent your school!</p>
+          </div>
+        ) : (
+          universityEntries.map((entry, index) => {
           const isTop3 = index < 3;
           const podiumColor = index === 0 ? '#F5A623' : index === 1 ? '#C0C0C0' : index === 2 ? '#CD7F32' : undefined;
           const bgColor = isTop3 ? 'bg-[#f7faf5]' : index % 2 === 0 ? 'bg-[#f1f4ef]' : 'bg-[#e0e3de]';
@@ -218,22 +250,22 @@ export default function LeaderboardPage() {
                   <h3 className="font-bold text-lg leading-none">{entry.name}</h3>
                   <p className="text-xs font-bold text-[#404942] mt-1 uppercase">{entry.state}, NG</p>
                   <p className="text-xs text-[#404942] mt-1">
-                    {entry.active_players} players • Top: {entry.top_player?.username} ({entry.top_player?.rating})
+                    {(entry.active_players ?? 0)} players • Top: {entry.top_player?.username ?? 'N/A'} ({entry.top_player?.rating ?? 0})
                   </p>
                 </div>
               </div>
               <div className="col-span-4 flex flex-col items-end">
-                <span className="text-xl font-mono font-bold">{entry.total_points.toLocaleString()}</span>
-                <div className={`flex items-center gap-1 ${entry.trend >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
+                <span className="text-xl font-mono font-bold">{safeFormatNumber(entry.total_points)}</span>
+                <div className={`flex items-center gap-1 ${(entry.trend ?? 0) >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
                   <span className="material-symbols-outlined text-sm font-bold">
-                    {entry.trend > 0 ? 'trending_up' : entry.trend < 0 ? 'trending_down' : 'horizontal_rule'}
+                    {(entry.trend ?? 0) > 0 ? 'trending_up' : (entry.trend ?? 0) < 0 ? 'trending_down' : 'horizontal_rule'}
                   </span>
-                  <span className="text-xs font-bold uppercase">{entry.trend > 0 ? '+' : ''}{entry.trend}</span>
+                  <span className="text-xs font-bold uppercase">{(entry.trend ?? 0) > 0 ? '+' : ''}{entry.trend ?? 0}</span>
                 </div>
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
     </div>
   );
@@ -248,7 +280,13 @@ export default function LeaderboardPage() {
         <div className="col-span-2 text-right">Rating</div>
       </div>
       <div className="divide-y-2 divide-[#191d19]">
-        {myUniversityEntries.map((entry, index) => {
+        {myUniversityEntries.length === 0 ? (
+          <div className="py-12 text-center text-[#404942]">
+            <p className="text-lg font-bold">No players in your university yet.</p>
+            <p className="text-sm mt-2">Be the first to play!</p>
+          </div>
+        ) : (
+          myUniversityEntries.map((entry, index) => {
           const bgColor = index % 2 === 0 ? 'bg-[#f1f4ef]' : 'bg-[#e0e3de]';
           
           return (
@@ -267,7 +305,7 @@ export default function LeaderboardPage() {
                   {entry.avatar_url ? (
                     <img src={entry.avatar_url} alt={entry.username} className="w-full h-full object-cover" />
                   ) : (
-                    entry.username.slice(0, 2).toUpperCase()
+                    safeSlice(entry.username, 0, 2)
                   )}
                 </div>
                 <div>
@@ -283,20 +321,20 @@ export default function LeaderboardPage() {
                 </span>
               </div>
               <div className="col-span-1 text-center font-mono text-sm">
-                {entry.wins}/{entry.losses}
+                {(entry.wins ?? 0)}/{(entry.losses ?? 0)}
               </div>
               <div className="col-span-2 flex flex-col items-end">
-                <span className="text-lg font-mono font-bold">{entry.rating}</span>
-                <div className={`flex items-center gap-1 text-xs ${entry.trend >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
+                <span className="text-lg font-mono font-bold">{entry.rating ?? 0}</span>
+                <div className={`flex items-center gap-1 text-xs ${(entry.trend ?? 0) >= 0 ? 'text-[#004328]' : 'text-[#ba1a1a]'}`}>
                   <span className="material-symbols-outlined text-sm">
-                    {entry.trend > 0 ? 'trending_up' : entry.trend < 0 ? 'trending_down' : 'horizontal_rule'}
+                    {(entry.trend ?? 0) > 0 ? 'trending_up' : (entry.trend ?? 0) < 0 ? 'trending_down' : 'horizontal_rule'}
                   </span>
-                  <span className="font-mono">{entry.trend > 0 ? '+' : ''}{entry.trend}</span>
+                  <span className="font-mono">{(entry.trend ?? 0) > 0 ? '+' : ''}{entry.trend ?? 0}</span>
                 </div>
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
     </div>
   );
@@ -453,30 +491,6 @@ export default function LeaderboardPage() {
           </div>
         </div>
       </div>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 bg-[#e0e3de] border-t-4 border-[#191d19]">
-        <button className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-all duration-150">
-          <span className="material-symbols-outlined">home</span>
-          <span className="text-[10px] font-bold uppercase">Home</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-all duration-150">
-          <span className="material-symbols-outlined">sports_esports</span>
-          <span className="text-[10px] font-bold uppercase">Games</span>
-        </button>
-        <button className="flex flex-col items-center justify-center bg-[#feae2c] text-[#291800] rounded-full px-4 py-1 border-2 border-[#191d19] active:scale-90 transition-all duration-150">
-          <span className="material-symbols-outlined">leaderboard</span>
-          <span className="text-[10px] font-bold uppercase">Ranking</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-all duration-150">
-          <span className="material-symbols-outlined">emoji_events</span>
-          <span className="text-[10px] font-bold uppercase">Events</span>
-        </button>
-        <button className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-all duration-150">
-          <span className="material-symbols-outlined">person</span>
-          <span className="text-[10px] font-bold uppercase">Profile</span>
-        </button>
-      </nav>
     </div>
   );
 }

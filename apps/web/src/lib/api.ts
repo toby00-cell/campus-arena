@@ -30,7 +30,16 @@ export async function apiFetch(
   }
 
   if (!response.ok) {
-    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+    let errorMessage = `API Error: ${response.status} ${response.statusText}`;
+    try {
+      const errorData = await response.json();
+      if (errorData.message) {
+        errorMessage = errorData.message;
+      }
+    } catch (e) {
+      // If we can't parse the error body, use the status text
+    }
+    throw new Error(errorMessage);
   }
 
   return response;

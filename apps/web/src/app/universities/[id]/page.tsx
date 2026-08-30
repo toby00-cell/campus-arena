@@ -392,32 +392,6 @@ export default function UniversityHubPage({ params }: { params: { id: string } }
           </section>
         </div>
       </main>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-[#e0e3de] border-t-4 border-[#191d19]">
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="/">
-          <span className="material-symbols-outlined">home</span>
-          <span className="text-[10px] font-bold">Home</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="/lobby">
-          <span className="material-symbols-outlined">sports_esports</span>
-          <span className="text-[10px] font-bold">Games</span>
-        </a>
-        <a className="flex flex-col items-center justify-center bg-[#feae2c] text-[#291800] rounded-full px-4 py-1 border-2 border-[#191d19] active:scale-90 transition-transform duration-150" href="/leaderboard">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: 'FILL 1' }}>
-            leaderboard
-          </span>
-          <span className="text-[10px] font-bold">Ranking</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="#">
-          <span className="material-symbols-outlined">emoji_events</span>
-          <span className="text-[10px] font-bold">Events</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="/profile">
-          <span className="material-symbols-outlined">person</span>
-          <span className="text-[10px] font-bold">Profile</span>
-        </a>
-      </nav>
     </div>
   );
 }

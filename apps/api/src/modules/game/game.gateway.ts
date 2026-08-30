@@ -8,12 +8,22 @@ import {
   ConnectedSocket,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { JwtService } from '@nestjs/jwt';
 import { Match } from '../matches/match.entity';
 import { Chess } from 'chess.js';
 import { WhotService, WhotGameState, Card } from '../games/whot/whot.service';
+
+interface QueuedPlayer {
+  userId: string;
+  username: string;
+  socket: Socket;
+  gameType: string;
+  timeControl: string | null;
+  joinedAt: Date;
+}
 
 interface GameRoom {
   match_id: string;
@@ -55,24 +65,145 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
   server!: Server;
 
   private rooms = new Map<string, GameRoom>();
+  private matchmakingQueue = new Map<string, QueuedPlayer[]>(); // game_type -> players
 
   constructor(
     @InjectRepository(Match) private readonly matchRepo: Repository<Match>,
     private readonly whotService: WhotService,
+    private readonly jwtService: JwtService,
   ) {}
 
   async handleConnection(client: Socket) {
-    const user_id = client.handshake.query.user_id as string;
-    const match_id = client.handshake.query.match_id as string;
+    try {
+      const token = client.handshake.auth?.token;
+      if (!token) {
+        console.log('Connection rejected: No token provided');
+        client.disconnect();
+        return;
+      }
 
-    if (!user_id || !match_id) {
+      const payload = this.jwtService.verify(token);
+      client.data.userId = payload.sub;
+      client.data.username = payload.username;
+      console.log(`Player ${payload.username} connected with ID ${payload.sub}`);
+    } catch (err) {
+      console.log('Connection rejected: Invalid token', (err as Error).message);
       client.disconnect();
+    }
+  }
+
+  handleDisconnect(client: Socket) {
+    const userId = client.data.userId;
+    const username = client.data.username;
+    
+    console.log(`Player ${username} disconnected`);
+
+    // Remove from matchmaking queue
+    for (const [gameType, queue] of this.matchmakingQueue.entries()) {
+      const index = queue.findIndex(p => p.userId === userId);
+      if (index !== -1) {
+        queue.splice(index, 1);
+        console.log(`Removed ${username} from ${gameType} queue`);
+      }
+    }
+
+    // Handle game room disconnect
+    for (const [matchId, room] of this.rooms.entries()) {
+      if (userId === room.player_1_id) {
+        room.player_1_socket = undefined;
+      } else if (userId === room.player_2_id) {
+        room.player_2_socket = undefined;
+      }
+
+      if (!room.player_1_socket && !room.player_2_socket) {
+        this.rooms.delete(matchId);
+        console.log(`Game room ${matchId} deleted (both players disconnected)`);
+      }
+    }
+  }
+
+  @SubscribeMessage('join_queue')
+  async handleJoinQueue(
+    @MessageBody() payload: { game_type: string; time_control?: string },
+    @ConnectedSocket() client: Socket,
+  ) {
+    const { game_type, time_control } = payload;
+    const userId = client.data.userId;
+    const username = client.data.username;
+
+    if (!userId || !username) {
+      client.emit('error', { message: 'Not authenticated' });
       return;
     }
 
+    console.log(`Player ${username} joined queue for ${game_type} with time_control ${time_control || 'none'}`);
+
+    // Check if already in queue
+    const queue = this.matchmakingQueue.get(game_type) || [];
+    const existingIndex = queue.findIndex(p => p.userId === userId);
+    if (existingIndex !== -1) {
+      queue.splice(existingIndex, 1);
+    }
+
+    // Look for opponent
+    const opponentIndex = queue.findIndex(
+      p => p.userId !== userId && p.timeControl === time_control
+    );
+
+    if (opponentIndex !== -1) {
+      const opponent = queue[opponentIndex];
+      queue.splice(opponentIndex, 1);
+      this.matchmakingQueue.set(game_type, queue);
+
+      console.log(`Match found! Creating game room for ${username} vs ${opponent.username}`);
+      await this.createMatchAndRoom(opponent, { userId, username, socket: client, gameType: game_type, timeControl: time_control || null, joinedAt: new Date() });
+    } else {
+      // Add to queue
+      queue.push({ userId, username, socket: client, gameType: game_type, timeControl: time_control || null, joinedAt: new Date() });
+      this.matchmakingQueue.set(game_type, queue);
+      
+      const position = queue.length;
+      client.emit('queue_joined', { position, estimated_wait: 30 });
+      console.log(`${username} added to ${game_type} queue at position ${position}`);
+    }
+  }
+
+  @SubscribeMessage('leave_queue')
+  async handleLeaveQueue(@ConnectedSocket() client: Socket) {
+    const userId = client.data.userId;
+    const username = client.data.username;
+
+    for (const [gameType, queue] of this.matchmakingQueue.entries()) {
+      const index = queue.findIndex(p => p.userId === userId);
+      if (index !== -1) {
+        queue.splice(index, 1);
+        this.matchmakingQueue.set(gameType, queue);
+        console.log(`${username} left ${gameType} queue`);
+        client.emit('queue_left');
+        return;
+      }
+    }
+  }
+
+  @SubscribeMessage('join_game')
+  async handleJoinGame(
+    @MessageBody() payload: { match_id: string },
+    @ConnectedSocket() client: Socket,
+  ) {
+    const { match_id } = payload;
+    const userId = client.data.userId;
+    const username = client.data.username;
+
+    if (!userId || !username) {
+      client.emit('error', { message: 'Not authenticated' });
+      return;
+    }
+
+    console.log(`Player ${username} joining game room ${match_id}`);
+
     const match = await this.matchRepo.findOne({ where: { id: match_id } });
     if (!match) {
-      client.disconnect();
+      client.emit('error', { message: 'Match not found' });
       return;
     }
 
@@ -99,47 +230,117 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
       }
 
       this.rooms.set(match_id, room);
+      console.log(`Game room ${match_id} created`);
     }
 
-    if (user_id === room.player_1_id) {
+    if (userId === room.player_1_id) {
       room.player_1_socket = client;
-    } else if (user_id === room.player_2_id) {
+    } else if (userId === room.player_2_id) {
       room.player_2_socket = client;
     } else {
-      client.disconnect();
+      client.emit('error', { message: 'Not a player in this match' });
       return;
     }
 
     client.join(match_id);
-    if (room.game_type === 'whot' && room.whot_state) {
-      const isPlayer1 = user_id === room.player_1_id;
-      client.emit('joined', {
-        match_id,
-        whot_state: room.whot_state,
-        your_hand: isPlayer1 ? room.whot_state.hands.player1 : room.whot_state.hands.player2,
-        opponent_card_count: isPlayer1 ? room.whot_state.hands.player2.length : room.whot_state.hands.player1.length,
-      });
-    } else {
-      client.emit('joined', { match_id, fen: room.fen, pgn: room.pgn });
+    const isPlayer1 = userId === room.player_1_id;
+    const yourColor = isPlayer1 ? 'white' : 'black';
+
+    client.emit('game_started', {
+      match_id,
+      fen: room.fen,
+      pgn: room.pgn,
+      your_color: yourColor,
+      white_player: room.player_1_id,
+      black_player: room.player_2_id,
+      time_control: match.time_control,
+      clocks: {
+        player1_ms: room.player_1_clock_ms,
+        player2_ms: room.player_2_clock_ms,
+      },
+    });
+
+    console.log(`Player ${username} joined game room ${match_id} as ${yourColor}`);
+
+    // Check if both players are connected
+    if (room.player_1_socket && room.player_2_socket) {
+      console.log(`Both players connected in ${match_id}, game starting`);
     }
   }
 
-  handleDisconnect(client: Socket) {
-    const user_id = client.handshake.query.user_id as string;
-    const match_id = client.handshake.query.match_id as string;
+  private async createMatchAndRoom(player1: QueuedPlayer, player2: QueuedPlayer) {
+    const match = this.matchRepo.create({
+      player_1_id: player1.userId,
+      player_2_id: player2.userId,
+      game_type: player1.gameType,
+      time_control: player1.timeControl ?? undefined,
+      status: 'active',
+      started_at: new Date(),
+      fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+      pgn: '',
+    } as any);
 
-    const room = this.rooms.get(match_id);
-    if (room) {
-      if (user_id === room.player_1_id) {
-        room.player_1_socket = undefined;
-      } else if (user_id === room.player_2_id) {
-        room.player_2_socket = undefined;
-      }
+    const savedResult = await this.matchRepo.save(match);
+    const savedMatch = Array.isArray(savedResult) ? savedResult[0] : savedResult;
+    console.log(`Match ${savedMatch.id} created in database`);
 
-      if (!room.player_1_socket && !room.player_2_socket) {
-        this.rooms.delete(match_id);
-      }
+    // Create game room
+    const room: GameRoom = {
+      match_id: savedMatch.id,
+      player_1_id: player1.userId,
+      player_2_id: player2.userId,
+      player_1_socket: player1.socket,
+      player_2_socket: player2.socket,
+      game_type: player1.gameType,
+      fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+      pgn: '',
+      player_1_clock_ms: this.parseTimeControl(player1.timeControl || '10+0'),
+      player_2_clock_ms: this.parseTimeControl(player1.timeControl || '10+0'),
+      current_turn: 1,
+      move_count: 0,
+      move_times_ms: [],
+    };
+
+    if (player1.gameType === 'chess') {
+      room.chess_instance = new Chess(room.fen);
+    } else if (player1.gameType === 'whot') {
+      room.whot_state = this.whotService.createGame();
     }
+
+    this.rooms.set(savedMatch.id, room);
+    console.log(`Game room ${savedMatch.id} created in memory`);
+
+    // Notify both players
+    player1.socket.emit('game_started', {
+      match_id: savedMatch.id,
+      fen: room.fen,
+      pgn: room.pgn,
+      your_color: 'white',
+      white_player: player1.userId,
+      black_player: player2.userId,
+      time_control: player1.timeControl,
+      clocks: {
+        player1_ms: room.player_1_clock_ms,
+        player2_ms: room.player_2_clock_ms,
+      },
+    });
+
+    player2.socket.emit('game_started', {
+      match_id: savedMatch.id,
+      fen: room.fen,
+      pgn: room.pgn,
+      your_color: 'black',
+      white_player: player1.userId,
+      black_player: player2.userId,
+      time_control: player1.timeControl,
+      clocks: {
+        player1_ms: room.player_1_clock_ms,
+        player2_ms: room.player_2_clock_ms,
+      },
+    });
+
+    player1.socket.join(savedMatch.id);
+    player2.socket.join(savedMatch.id);
   }
 
   @SubscribeMessage('make_move')
@@ -148,7 +349,9 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const { match_id, from, to, promotion } = payload;
-    const user_id = client.handshake.query.user_id as string;
+    const user_id = client.data.userId;
+
+    console.log(`Move made in ${match_id}: ${from} -> ${to} by user ${user_id}`);
 
     const room = this.rooms.get(match_id);
     if (!room) {
@@ -258,7 +461,7 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
       room.current_turn = room.current_turn === 1 ? 2 : 1;
 
-      this.server.to(match_id).emit('move_made', {
+      const moveData = {
         match_id,
         move: {
           from,
@@ -275,8 +478,28 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
         },
         next_turn: room.current_turn,
         game_over: isCheckmate || isDraw,
-        result: isCheckmate ? (isPlayer1 ? 'win' : 'loss') : isDraw ? 'draw' : null,
-      });
+      };
+
+      if (isCheckmate || isDraw) {
+        // Send personalized result to each player
+        if (room.player_1_socket) {
+          room.player_1_socket.emit('move_made', {
+            ...moveData,
+            result: isDraw ? 'draw' : isPlayer1 ? 'win' : 'loss',
+          });
+        }
+        if (room.player_2_socket) {
+          room.player_2_socket.emit('move_made', {
+            ...moveData,
+            result: isDraw ? 'draw' : isPlayer1 ? 'loss' : 'win',
+          });
+        }
+      } else {
+        this.server.to(match_id).emit('move_made', {
+          ...moveData,
+          result: null,
+        });
+      }
     } else if (room.game_type === 'whot' && room.whot_state && payload.card) {
       const player = isPlayer1 ? 'player1' : 'player2';
       
@@ -359,7 +582,7 @@ export class GameGateway implements OnGatewayConnection, OnGatewayDisconnect {
   private parseTimeControl(timeControl: string): number {
     const match = timeControl.match(/^(\d+)\+(\d+)$/);
     if (match) {
-      return parseInt(match[1]) * 1000;
+      return parseInt(match[1]) * 60 * 1000;
     }
     return 600000;
   }

@@ -3,7 +3,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { get } from '@/lib/api';
 import { useWhotGame } from '@/hooks/useWhotGame';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface Card {
   suit: 'circle' | 'triangle' | 'cross' | 'square' | 'star' | 'whot';
@@ -47,6 +48,19 @@ const SUIT_ICONS: Record<string, string> = {
 };
 
 export default function WhotGamePage({ params }: { params: { match_id: string } }) {
+  const router = useRouter();
+
+  // Redirect if match_id is 'find'
+  useEffect(() => {
+    if (params.match_id === 'find') {
+      router.push('/game/whot/find');
+    }
+  }, [params.match_id, router]);
+
+  if (params.match_id === 'find') {
+    return null;
+  }
+
   const { data: match } = useQuery<Match>({
     queryKey: ['match', params.match_id],
     queryFn: () => get<Match>(`/api/v1/matches/${params.match_id}`),

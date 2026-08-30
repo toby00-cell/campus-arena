@@ -20,7 +20,7 @@ export default function BottomNav() {
 
   const navItems = [
     { path: '/', label: 'Home', icon: 'home' },
-    { path: '/lobby', label: 'Games', icon: 'videogame_asset' },
+    { path: '/games', label: 'Games', icon: 'videogame_asset' },
     { path: '/leaderboard', label: 'Ranking', icon: 'leaderboard' },
     { path: '/tournaments', label: 'Events', icon: 'event' },
     { path: '/profile', label: 'Profile', icon: 'person' },

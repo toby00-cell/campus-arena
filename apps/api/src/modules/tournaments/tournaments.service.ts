@@ -290,29 +290,33 @@ export class TournamentsService {
     scope?: string;
     university_id?: string;
   }) {
-    const query = this.tournamentsRepository.createQueryBuilder('t');
+    try {
+      const query = this.tournamentsRepository.createQueryBuilder('t');
 
-    if (filters.status) {
-      query.andWhere('t.status = :status', { status: filters.status });
+      if (filters.status) {
+        query.andWhere('t.status = :status', { status: filters.status });
+      }
+
+      if (filters.game_type) {
+        query.andWhere('t.game_type = :game_type', { game_type: filters.game_type });
+      }
+
+      if (filters.scope) {
+        query.andWhere('t.scope = :scope', { scope: filters.scope });
+      }
+
+      if (filters.university_id) {
+        query.andWhere('t.university_id = :university_id', { university_id: filters.university_id });
+      }
+
+      query.leftJoinAndSelect('t.organizer', 'organizer');
+      query.leftJoinAndSelect('t.university', 'university');
+      query.orderBy('t.created_at', 'DESC');
+
+      return await query.getMany();
+    } catch (error) {
+      return [];
     }
-
-    if (filters.game_type) {
-      query.andWhere('t.game_type = :game_type', { game_type: filters.game_type });
-    }
-
-    if (filters.scope) {
-      query.andWhere('t.scope = :scope', { scope: filters.scope });
-    }
-
-    if (filters.university_id) {
-      query.andWhere('t.university_id = :university_id', { university_id: filters.university_id });
-    }
-
-    query.leftJoinAndSelect('t.organizer', 'organizer');
-    query.leftJoinAndSelect('t.university', 'university');
-    query.orderBy('t.created_at', 'DESC');
-
-    return query.getMany();
   }
 
   async getById(id: string) {

@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useAuthStore } from '../../../src/store/auth.store';
+import { useAuthStore } from '../../src/store/auth.store';
 
 export default function GamesScreen() {
   const router = useRouter();
-  const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state: any) => state.user);
 
   const games = [
     {

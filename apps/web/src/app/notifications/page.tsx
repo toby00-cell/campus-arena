@@ -284,40 +284,6 @@ export default function NotificationsPage() {
           </div>
         </div>
       </main>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 left-0 w-full bg-[#e0e3de] flex justify-around items-center px-4 pb-4 pt-2 border-t-4 border-[#191d19] shadow-[0px_-4px_0px_0px_rgba(0,0,0,1)] z-50">
-        <a className="flex flex-col items-center justify-center text-[#404942] opacity-70 hover:text-[#004328] transition-all active:translate-y-1" href="/">
-          <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>
-            home
-          </span>
-          <span className="text-[10px] font-bold mt-1">Home</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] opacity-70 hover:text-[#004328] transition-all active:translate-y-1" href="/lobby">
-          <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>
-            videogame_asset
-          </span>
-          <span className="text-[10px] font-bold mt-1">Games</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] opacity-70 hover:text-[#004328] transition-all active:translate-y-1" href="/leaderboard">
-          <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>
-            leaderboard
-          </span>
-          <span className="text-[10px] font-bold mt-1">Ranking</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] opacity-70 hover:text-[#004328] transition-all active:translate-y-1" href="#">
-          <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>
-            event
-          </span>
-          <span className="text-[10px] font-bold mt-1">Events</span>
-        </a>
-        <a className="flex flex-col items-center justify-center bg-[#feae2c] text-[#291800] border-2 border-[#191d19] rounded-xl py-1 px-3 scale-110 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]" href="/profile">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: 'FILL 1', fontSize: '24px' }}>
-            person
-          </span>
-          <span className="text-[10px] font-bold mt-1">Profile</span>
-        </a>
-      </nav>
     </div>
   );
 }

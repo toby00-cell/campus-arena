@@ -7,7 +7,7 @@ import api from '../../src/lib/api';
 export default function FindMatchScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
-  const user = useAuthStore((state) => state.user);
+  const user = useAuthStore((state: any) => state.user);
   const game = params.game as string || 'chess';
 
   const [selectedTimeControl, setSelectedTimeControl] = useState('10+0');
@@ -65,7 +65,7 @@ export default function FindMatchScreen() {
       // Simulate match found after 3 seconds
       setTimeout(() => {
         setIsSearching(false);
-        router.push(`/game/chess/${response.match_id}`);
+        router.push(`/game/chess/${(response as any).match_id}`);
       }, 3000);
     } catch (error: any) {
       setIsSearching(false);

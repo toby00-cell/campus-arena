@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 
 export default function TabLayout() {
-  const token = useAuthStore((state) => state.token);
+  const token = useAuthStore((state: any) => state.token);
   const router = useRouter();
 
   useEffect(() => {

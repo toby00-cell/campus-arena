@@ -8,12 +8,17 @@ interface User {
   username: string;
   display_name: string | null;
   avatar_url: string | null;
-  university: {
-    id: string;
-    name: string;
-    short_name: string;
-  } | null;
-  account_type: string;
+  university_id: string | null;
+  student_level: string | null;
+  account_type: string | null;
+  bio: string | null;
+  created_at: string;
+}
+
+interface University {
+  id: string;
+  name: string;
+  short_name: string;
 }
 
 interface GameRating {
@@ -75,6 +80,11 @@ export default function ProfilePage() {
     queryFn: () => get<User>('/api/v1/auth/me'),
   });
 
+  const { data: universities } = useQuery({
+    queryKey: ['universities'],
+    queryFn: () => get<University[]>('/api/v1/universities'),
+  });
+
   const { data: chessRating } = useQuery({
     queryKey: ['rating', 'chess'],
     queryFn: () => get<GameRating>('/api/v1/game-ratings/user/chess'),
@@ -89,13 +99,15 @@ export default function ProfilePage() {
 
   const tier = chessRating ? getTierFromRating(chessRating.rating) : 'bronze';
 
+  const userUniversity = universities?.find(u => u.id === user?.university_id);
+
   return (
     <div className="min-h-screen bg-[#f7faf5] text-[#191d19] pb-32">
       {/* TopAppBar */}
       <header className="flex justify-between items-center px-4 py-2 w-full sticky top-0 z-50 bg-[#004328] text-[#feae2c] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-b-4 border-[#191d19]">
         <div className="flex items-center gap-2">
           <div className="w-10 h-10 rounded-full border-2 border-[#191d19] bg-[#feae2c] flex items-center justify-center">
-            <span className="text-xs font-bold text-[#004328]">{user?.university?.short_name || 'CA'}</span>
+            <span className="text-xs font-bold text-[#004328]">{userUniversity?.short_name || 'CA'}</span>
           </div>
           <span className="text-2xl font-bold text-white tracking-tighter uppercase">CampusArena</span>
         </div>
@@ -131,7 +143,7 @@ export default function ProfilePage() {
               <div className="text-center">
                 <h1 className="text-2xl md:text-3xl font-bold text-white">{user?.display_name || user?.username || 'Player'}</h1>
                 <p className="text-xs font-bold uppercase text-[#8dd6ab] opacity-90">
-                  {user?.university?.name || 'University'} • Season 4 Pro
+                  {userUniversity?.name || 'University'} • Season 4 Pro
                 </p>
               </div>
             </div>
@@ -175,10 +187,10 @@ export default function ProfilePage() {
         <section className="border-3 border-[#191d19] bg-[#0a5c3a] text-[#89d2a7] p-4 flex items-center justify-between rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex items-center gap-2">
             <div className="w-14 h-14 bg-[#f7faf5] rounded-lg border-2 border-[#191d19] flex items-center justify-center">
-              <span className="text-xs font-bold text-[#004328]">{user?.university?.short_name || 'UNI'}</span>
+              <span className="text-xs font-bold text-[#004328]">{userUniversity?.short_name || 'UNI'}</span>
             </div>
             <div>
-              <h3 className="text-lg font-bold leading-tight">{user?.university?.name || 'University'} Squad</h3>
+              <h3 className="text-lg font-bold leading-tight">{userUniversity?.name || 'University'} Squad</h3>
               <p className="text-xs font-bold text-[#8dd6ab] opacity-80">Official Academic Squad</p>
             </div>
           </div>
@@ -244,30 +256,6 @@ export default function ProfilePage() {
           </div>
         </section>
       </main>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 bg-[#e0e3de] border-t-4 border-[#191d19]">
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="/">
-          <span className="material-symbols-outlined">home</span>
-          <span className="text-[10px] font-bold uppercase">Home</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="#">
-          <span className="material-symbols-outlined">sports_esports</span>
-          <span className="text-[10px] font-bold uppercase">Games</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="/leaderboard">
-          <span className="material-symbols-outlined">leaderboard</span>
-          <span className="text-[10px] font-bold uppercase">Ranking</span>
-        </a>
-        <a className="flex flex-col items-center justify-center text-[#404942] hover:text-[#004328] active:scale-90 transition-transform duration-150" href="#">
-          <span className="material-symbols-outlined">emoji_events</span>
-          <span className="text-[10px] font-bold uppercase">Events</span>
-        </a>
-        <a className="flex flex-col items-center justify-center bg-[#feae2c] text-[#291800] rounded-full px-4 py-1 border-2 border-[#191d19] active:scale-90 transition-transform duration-150" href="/profile">
-          <span className="material-symbols-outlined">person</span>
-          <span className="text-[10px] font-bold uppercase">Profile</span>
-        </a>
-      </nav>
     </div>
   );
 }

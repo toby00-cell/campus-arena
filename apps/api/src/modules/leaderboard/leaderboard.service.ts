@@ -58,45 +58,49 @@ export class LeaderboardService {
   }
 
   async getGlobalLeaderboard(game_type: string, page: number = 1, limit: number = 20) {
-    const globalKey = `leaderboard:global:${game_type}`;
-    const start = (page - 1) * limit;
-    const end = start + limit - 1;
+    try {
+      const globalKey = `leaderboard:global:${game_type}`;
+      const start = (page - 1) * limit;
+      const end = start + limit - 1;
 
-    const rankedUsers = await this.redis.zrevrange(globalKey, start, end, 'WITHSCORES');
-    
-    if (rankedUsers.length === 0) {
+      const rankedUsers = await this.redis.zrevrange(globalKey, start, end, 'WITHSCORES');
+      
+      if (rankedUsers.length === 0) {
+        return { data: [], total: 0, page, limit };
+      }
+
+      const userIds: string[] = [];
+      const scores: Record<string, number> = {};
+
+      for (let i = 0; i < rankedUsers.length; i += 2) {
+        const userId = rankedUsers[i];
+        const score = parseFloat(rankedUsers[i + 1]);
+        userIds.push(userId);
+        scores[userId] = score;
+      }
+
+      const users = await this.usersRepository
+        .createQueryBuilder('user')
+        .leftJoinAndSelect('user.university', 'university')
+        .where('user.id IN (:...userIds)', { userIds })
+        .getMany();
+
+      const total = await this.redis.zcard(globalKey);
+
+      const leaderboard = users.map((user) => ({
+        rank: start + userIds.indexOf(user.id) + 1,
+        user_id: user.id,
+        username: user.username,
+        display_name: user.display_name,
+        avatar_url: user.avatar_url,
+        university: user.university,
+        rating: scores[user.id],
+      }));
+
+      return { data: leaderboard, total, page, limit };
+    } catch (error) {
       return { data: [], total: 0, page, limit };
     }
-
-    const userIds: string[] = [];
-    const scores: Record<string, number> = {};
-
-    for (let i = 0; i < rankedUsers.length; i += 2) {
-      const userId = rankedUsers[i];
-      const score = parseFloat(rankedUsers[i + 1]);
-      userIds.push(userId);
-      scores[userId] = score;
-    }
-
-    const users = await this.usersRepository
-      .createQueryBuilder('user')
-      .leftJoinAndSelect('user.university', 'university')
-      .where('user.id IN (:...userIds)', { userIds })
-      .getMany();
-
-    const total = await this.redis.zcard(globalKey);
-
-    const leaderboard = users.map((user) => ({
-      rank: start + userIds.indexOf(user.id) + 1,
-      user_id: user.id,
-      username: user.username,
-      display_name: user.display_name,
-      avatar_url: user.avatar_url,
-      university: user.university,
-      rating: scores[user.id],
-    }));
-
-    return { data: leaderboard, total, page, limit };
   }
 
   async getUniversityLeaderboard(university_id: string, game_type: string, page: number = 1, limit: number = 20) {

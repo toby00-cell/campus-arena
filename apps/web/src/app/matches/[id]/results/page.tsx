@@ -236,34 +236,6 @@ export default function MatchResultsPage({ params }: { params: { id: string } })
           </button>
         </section>
       </main>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 w-full z-50 bg-[#f7faf5] border-t-4 border-[#191d19]">
-        <div className="flex justify-around items-center bg-[#f7faf5] py-4 px-2 w-full">
-          <a className="flex flex-col items-center justify-center text-[#404942] p-2 active:scale-95 transition-transform hover:text-[#004328]" href="/">
-            <span className="material-symbols-outlined">home</span>
-            <span className="text-[10px] font-bold">Home</span>
-          </a>
-          <a className="flex flex-col items-center justify-center bg-[#feae2c] text-[#291800] border-2 border-[#191d19] rounded-xl p-2 active:scale-95 transition-transform" href="/lobby">
-            <span className="material-symbols-outlined" style={{ fontVariationSettings: 'FILL 1' }}>
-              sports_esports
-            </span>
-            <span className="text-[10px] font-bold">Arena</span>
-          </a>
-          <a className="flex flex-col items-center justify-center text-[#404942] p-2 active:scale-95 transition-transform hover:text-[#004328]" href="/leaderboard">
-            <span className="material-symbols-outlined">leaderboard</span>
-            <span className="text-[10px] font-bold">Leaderboard</span>
-          </a>
-          <a className="flex flex-col items-center justify-center text-[#404942] p-2 active:scale-95 transition-transform hover:text-[#004328]" href="#">
-            <span className="material-symbols-outlined">group</span>
-            <span className="text-[10px] font-bold">Social</span>
-          </a>
-          <a className="flex flex-col items-center justify-center text-[#404942] p-2 active:scale-95 transition-transform hover:text-[#004328]" href="/profile">
-            <span className="material-symbols-outlined">person</span>
-            <span className="text-[10px] font-bold">Profile</span>
-          </a>
-        </div>
-      </nav>
     </div>
   );
 }
